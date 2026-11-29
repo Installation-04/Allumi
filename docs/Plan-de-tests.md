@@ -7,6 +7,7 @@
 - **Deux filets indépendants.** Chaque règle comptable est testée dans le domaine (TypeScript pur) **et** dans la base. Les deux doivent refuser le même cas.
 - **Propriétés plutôt qu'exemples** pour le moteur : on génère des milliers de cas aléatoires et on vérifie des invariants.
 - **Reproductible.** Toute graine (`seed`) d'un échec est affichée; on l'ajoute aux exemples fixes du test.
+- **Navigation terminée avant saisie.** Un lien qui recharge la même URL ne donne pas de nouvelle URL à attendre. Le parcours des budgets de projet attend la valeur du formulaire serveur révisé avant de saisir les objectifs suivants, afin qu’une réponse de navigation en vol ne remplace pas les valeurs du test. Les gardes de révision et de changement restent actives; aucun délai fixe ni relance automatique ne masque un échec.
 
 ## Niveaux
 | Niveau | Outil | Cible | Où |
