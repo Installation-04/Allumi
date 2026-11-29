@@ -52,3 +52,5 @@ La mise à jour ajoute le registre et une référence facultative aux heures. Au
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/projets-lies-en-dark-mobile.png" alt="Project on mobile in English" width="412">
 
 Toutes les captures sont centrées sur la fiche et utilisent des données fictives, sur les formats ordinateur et mobile.
+
+[[Budgets-des-projets]] ajoute des scénarios nommés par période et des cibles revenus/charges facultatives, avec comparaison du réel explicitement classé. Aucune valorisation des heures ou marge complète automatique.

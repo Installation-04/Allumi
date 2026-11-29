@@ -93,3 +93,5 @@ Les [[Contrats-et-signatures]] utilisent Ventes : lecture pour les documents et 
 [[Contribution-financiere-des-projets]] : Comptabilité lecture pour rapport/aperçu/CSV/impression, écriture pour classer/déplacer/détacher une écriture entière après confirmation. L’écran de préparation demande écriture. Les permissions Contacts/Ventes/Taxes/Audit ne sont pas nécessaires; aucun mémo, coordonnée ou contenu de pièce n’est renvoyé par ces vues. Lecture seule reste plafonnée, RLS et révisions sont contrôlées à chaque action.
 
 [[Classement-des-projets-depuis-le-journal]] réutilise Comptabilité lecture pour voir l’affectation courante, écriture pour préparer/confirmer la destination et détacher. Les contre-passations renvoient à leur originale; aucune permission Contacts/Ventes/Taxes/Audit nouvelle ni modification des droits du journal.
+
+[[Budgets-des-projets]] : Comptabilité lecture pour liste/comparaison/CSV/impression; écriture pour créer/modifier sur un projet actif, lecture seule plafonnée. Aucun droit Contacts/Ventes/Taxes/Audit supplémentaire. Projets archivés en consultation, dates/projet fixes, révisions et audit sans suppression.

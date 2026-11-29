@@ -35,7 +35,7 @@ Au-delà d’un plafond, aucune copie partielle n’est présentée comme compl�
 
 **Comptabilité en lecture** suffit pour consulter, exporter et imprimer. Les changements demandent Comptabilité en écriture; le rôle lecture seule reste plafonné même avec une surcharge. Aucune permission Contacts, Ventes, Taxes ou Audit supplémentaire n’est nécessaire pour ce rapport. Les noms/coordonnées clients, mémos, descriptions des lignes et contenus des pièces n’y sont pas renvoyés. L’isolation par entreprise reste vérifiée en service et par RLS.
 
-La contribution ne valorise pas les heures et ne représente pas une rentabilité complète : pas de tarifs/coûts de main-d’œuvre, budget de projet, ventilation d’une écriture entre projets, encaissements prévisionnels ou attribution automatique. Seuls les revenus et charges des écritures explicitement classées sont inclus. Voir [[Projets-et-heures-liees]] et [[Carnet-de-temps]].
+La contribution ne valorise pas les heures et ne représente pas une rentabilité complète : pas de tarifs/coûts de main-d’œuvre, ventilation d’une écriture entre projets, encaissements prévisionnels ou attribution automatique. Seuls les revenus et charges des écritures explicitement classées sont inclus. Voir [[Projets-et-heures-liees]] et [[Carnet-de-temps]]. Les objectifs de période sont comparés dans [[Budgets-des-projets]].
 
 La mise à jour ajoute une table de classement analytique et ses gardes, sans modification des écritures existantes, sans reprise automatique, dépendance ou variable nouvelle. Utilise la [[Mise-a-jour]] serveur habituelle. Aucun déploiement sur ton serveur n’est effectué par la publication; les essais physiques Windows, Safari/iPhone et Proxmox restent distincts.
 
@@ -50,3 +50,5 @@ La mise à jour ajoute une table de classement analytique et ses gardes, sans mo
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/contribution-projets-en-dark-mobile.png" alt="Project contribution on mobile in English" width="412">
 
 Captures réelles de l’interface, centrées sur le rapport et utilisant uniquement des données fictives.
+
+Pour comparer le réel à des objectifs de période, ouvre [[Budgets-des-projets]]. Le réel y est arrêté à aujourd’hui et les objectifs ne sont pas proratisés; les budgets d’entreprise restent distincts.

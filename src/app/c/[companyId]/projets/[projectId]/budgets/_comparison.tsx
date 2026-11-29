@@ -1,0 +1,9 @@
+import { projectBudgetComparison,type ProjectBudgetReport } from '@/modules/projects';
+import { formatMoney,type Locale } from '@/modules/ledger';
+import { getTranslations } from '@/platform/i18n/server';
+import { TABLE_CLASS,TH_CLASS,TD_CLASS } from '@/app/_components/table';
+export async function ProjectBudgetComparison({budget,locale,print=false}:{budget:ProjectBudgetReport;locale:Locale;print?:boolean}){
+ const t=await getTranslations('projectBudget'),rows=projectBudgetComparison(budget),money=(v:bigint|null)=>v===null?t('undefined'):formatMoney(v,locale);
+ const table=<table className={`${TABLE_CLASS} table-fixed [overflow-wrap:anywhere]`}><caption className="sr-only">{t('comparison')}</caption><thead><tr>{(['measure','target','actual','difference'] as const).map(k=><th scope="col" className={TH_CLASS} key={k}>{t(k)}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.key}><th scope="row" className={`${TD_CLASS} text-left`}>{t(r.key)}</th><td className={`${TD_CLASS} tabular-nums`}>{money(r.target)}</td><td className={`${TD_CLASS} tabular-nums`}>{money(r.actual)}</td><td className={`${TD_CLASS} tabular-nums`}>{money(r.difference)}</td></tr>)}</tbody></table>;
+ return <section aria-label={t('comparison')} className="space-y-3"><h2 className="text-lg font-semibold">{t('comparison')}</h2>{!print&&<div className="space-y-3 sm:hidden">{rows.map(r=><section aria-label={t(r.key)} key={r.key} className="space-y-3 rounded border p-4"><h3 className="font-semibold">{t(r.key)}</h3><dl>{([['target',r.target],['actual',r.actual],['difference',r.difference]] as const).map(([k,v])=><div className="flex flex-wrap justify-between gap-2" key={k}><dt>{t(k)}</dt><dd className="font-semibold tabular-nums">{money(v)}</dd></div>)}</dl></section>)}</div>}<div className={print?'overflow-x-auto':'hidden overflow-x-auto sm:block'}>{table}</div></section>;
+}

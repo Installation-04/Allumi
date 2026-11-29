@@ -4,6 +4,11 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Projets : scénarios de budget par période fixe de 1 à 366 jours, objectifs revenus/charges facultatifs en cents exacts, zéro distinct de non défini et contribution cible seulement si complète.
+- Comparaison : réel explicitement classé jusqu’à aujourd’hui Toronto, contre-passations à leur propre date, écritures futures exclues, écarts neutres sans prorata; mêmes montants dans un instantané, CSV et impression/PDF de synthèse.
+- Contrôles et interface : RLS Comptabilité, FK composites, périodes/projet immuables, révisions/audit, archivage sérialisé et aucun DELETE; FR/EN/sombre/mobile, guide/README et quatre captures fictives, sans mutation du grand livre ou budget d’entreprise.
+- Installation : migrations additives de la table/gardes puis des noms Unicode canoniques, sans nouvelle dépendance/variable ou reprise automatique; coûts des heures, engagements et marge complète distincts.
+
 ## [0.4.0-alpha.114] - 2026-11-28
 
 - Journal : projet courant visible sur les écritures admissibles et les contre-passations, avec liens vers le projet et l’originale; classement directement depuis la fiche sans recopier un numéro.
