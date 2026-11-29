@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Tests navigateur : attendre le formulaire serveur révisé après le rechargement d’un budget de projet sur la même URL avant de saisir les objectifs suivants; aucune modification des règles ou données de l’application.
+
 ## [0.4.0-alpha.115] - 2026-11-29
 
 - Projets : scénarios de budget par période fixe de 1 à 366 jours, objectifs revenus/charges facultatifs en cents exacts, zéro distinct de non défini et contribution cible seulement si complète.
