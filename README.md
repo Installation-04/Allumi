@@ -321,6 +321,12 @@ Find [contracts and client links](docs/Recherche-des-contrats.md) in global sear
 
 <img src="docs/images/classement-journal-mobile.png" alt="Journal project classification, mobile" width="412">
 
+[Set project budgets and compare actuals](docs/Budgets-des-projets.md): optional revenue/expense targets for a fixed period, explicit zero versus undefined, classified actuals through today and neutral variances. Complete summary CSV and browser print/PDF, without prorating targets or valuing time.
+
+![Project budget comparison](docs/images/budgets-projet-desktop.png)
+
+<img src="docs/images/budgets-projet-mobile.png" alt="Project budget, mobile" width="412">
+
 ### Monthly budgets
 
 Allocate annual revenue and expense targets across the twelve fiscal periods, propose an exact equal split, and compare each period with posted actuals. Missing targets differ from zero; the annual cap, revisions and permissions protect changes. Export a private CSV in English or French. [Guide](https://github.com/Installation-04/Allumi/wiki/Budgets-mensuels).

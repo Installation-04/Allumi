@@ -862,3 +862,15 @@ Données fictives et classement courant. Voir [[Contribution-financiere-des-proj
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/classement-journal-en-dark-mobile.png" alt="Journal classification on mobile in English" width="412">
 
 Données fictives. Voir [[Classement-des-projets-depuis-le-journal]].
+
+## Budgets de projet
+
+![Budget de projet](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-mobile.png" alt="Budget de projet mobile" width="412">
+
+![Project budget in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-en-dark-mobile.png" alt="Project budget mobile in English" width="412">
+
+Données fictives. Voir [[Budgets-des-projets]].

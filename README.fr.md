@@ -320,6 +320,12 @@ Retrouve les [contrats et liens clients](docs/Recherche-des-contrats.md) dans la
 
 <img src="docs/images/classement-journal-mobile.png" alt="Journal project classification, mobile" width="412">
 
+[Définis les budgets de projet et compare le réel](docs/Budgets-des-projets.md) : objectifs revenus/charges sur une période fixe, zéro distinct de non défini, réel classé à ce jour et écarts neutres. CSV et impression/PDF de synthèse, sans prorata ou valorisation des heures.
+
+![Comparaison du budget de projet](docs/images/budgets-projet-desktop.png)
+
+<img src="docs/images/budgets-projet-mobile.png" alt="Budget de projet sur téléphone" width="412">
+
 ### Budgets mensuels
 
 Répartissez les objectifs annuels sur les douze périodes fiscales, proposez une division exacte et comparez chaque période au réel comptabilisé. Champs vides distincts de zéro, plafond annuel, révisions et permissions protègent les changements. Export CSV privé FR/EN. [Guide](https://github.com/Installation-04/Allumi/wiki/Budgets-mensuels).

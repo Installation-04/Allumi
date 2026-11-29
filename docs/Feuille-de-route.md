@@ -96,3 +96,5 @@ Revue des soumissions signées : acceptation interne confirmée, contrôle d’i
 [[Impression-du-temps]] : copie filtrée complète jusqu’à 1 000 saisies, toutes pages et notes internes incluses, durées exactes, papier paysage clair et PDF navigateur. Les données sont relues à l’ouverture, sous Comptabilité lecture.
 
 [[Projets-et-heures-liees]] : code stable unique, client facultatif sous Contacts lecture, archivage/réactivation, rattachement explicite des heures et noms historiques conservés; Comptabilité modulaire, révisions/audit et aucune opération financière automatique.
+
+[[Budgets-des-projets]] : scénarios de revenus/charges par période fixe, comparaison au réel classé jusqu’à aujourd’hui, objectifs facultatifs et écarts neutres. CSV et impression de synthèse disponibles; coûts des heures, engagements et marge complète restent distincts.

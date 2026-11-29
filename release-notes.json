@@ -2184,5 +2184,57 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.115": {
+    "fr-CA": {
+      "title": "Budgets de projet et écarts au réel",
+      "added": [
+        {
+          "text": "Créez des scénarios par projet et période avec objectifs facultatifs de revenus et charges. Un champ vide reste distinct d’un objectif zéro.",
+          "guide": "Budgets-des-projets"
+        },
+        {
+          "text": "Comparez le réel classé jusqu’à aujourd’hui à vos objectifs de période, avec écarts neutres, CSV privé et impression/PDF de synthèse.",
+          "guide": "Budgets-des-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les contre-passations suivent leur propre date; les écritures futures sont exclues du réel à ce jour. Aucun prorata ou coût des heures n’est déduit, ni marge complète annoncée."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Des migrations additives ajoutent les budgets de projet, gardes, noms canoniques, révisions, audit et RLS. Aucun budget d’entreprise ou mouvement financier n’est modifié; pas de dépendance/variable nouvelle.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Project budgets and actual variances",
+      "added": [
+        {
+          "text": "Create scenarios for a project and fixed period with optional revenue and expense targets. A blank target remains distinct from zero.",
+          "guide": "Budgets-des-projets"
+        },
+        {
+          "text": "Compare classified actuals through today with full-period targets, including neutral variances, private CSV and summary print/PDF.",
+          "guide": "Budgets-des-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Reversals use their own dates; future entries are excluded from actuals to date. No target proration, time valuation or complete margin is inferred."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Additive migrations introduce project budgets, canonical names, guards, revisions, audit and RLS. No company budget or financial posting is modified; no new dependency or variable.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }

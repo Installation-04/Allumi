@@ -468,6 +468,7 @@ model Company {
   timeEntries            TimeEntry[]
   projects               Project[]
   projectEntryAssignments ProjectEntryAssignment[]
+  projectBudgets ProjectBudget[]
   cashForecastPresets    CashForecastPreset[]
   budgetLines            BudgetLine[]
   budgetMonthlyTargets   BudgetMonthlyTarget[]
@@ -2048,6 +2049,7 @@ model Project {
   customer Contact? @relation(fields:[companyId,customerId],references:[companyId,id],onDelete:Restrict,map:"project_customer_fkey")
   timeEntries TimeEntry[]
   entryAssignments ProjectEntryAssignment[]
+  budgets ProjectBudget[]
   @@unique([companyId,id])
   @@unique([companyId,code])
   @@index([companyId,status,code])
@@ -2089,4 +2091,24 @@ model ProjectEntryAssignment {
   @@unique([companyId,entryId])
   @@index([companyId,projectId,entryId])
   @@map("project_entry_assignment")
+}
+
+model ProjectBudget {
+ id String @id @default(uuid(7)) @db.Uuid
+ companyId String @map("company_id") @db.Uuid
+ projectId String @map("project_id") @db.Uuid
+ name String
+ startDate DateTime @map("start_date") @db.Date
+ endDate DateTime @map("end_date") @db.Date
+ revenueTargetCents BigInt? @map("revenue_target_cents")
+ expenseTargetCents BigInt? @map("expense_target_cents")
+ revision Int @default(1)
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+ company Company @relation(fields:[companyId],references:[id],onDelete:Restrict)
+ project Project @relation(fields:[companyId,projectId],references:[companyId,id],onDelete:Restrict,map:"project_budget_project_fkey")
+ @@unique([companyId,id])
+ @@unique([companyId,projectId,startDate,endDate,name],map:"project_budget_scenario_key")
+ @@index([companyId,projectId,startDate,id])
+ @@map("project_budget")
 }

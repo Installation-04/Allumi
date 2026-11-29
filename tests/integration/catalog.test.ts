@@ -15,6 +15,14 @@ const q = async <T extends Record<string, unknown>>(sql: string, params: unknown
 // Tables that hold no tenant data and are read before any context exists.
 const WITHOUT_RLS = ["instance", "rate_limit"];
 
+it('protects project budgets with fixed scope and periods, bounded targets, revision/audit and Accounting RLS',async()=>{
+ expect(await q("SELECT conname FROM pg_constraint WHERE conname IN ('project_budget_project_fkey','project_budget_scenario_key','project_budget_name','project_budget_period','project_budget_targets','project_budget_revision')")).toHaveLength(6);
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('project_budget_guard','project_budget_audit')")).toHaveLength(2);
+ const policies=await q<{cmd:string;qual:string|null;with_check:string|null}>("SELECT cmd,qual,with_check FROM pg_policies WHERE tablename='project_budget' AND permissive='RESTRICTIVE'");expect(policies.map(p=>p.cmd).sort()).toEqual(['INSERT','SELECT','UPDATE']);for(const p of policies)expect(`${p.qual}${p.with_check}`).toContain('accounting');
+ const [f]=await q<{definer:boolean;config:string[];public_execute:boolean}>("SELECT prosecdef AS definer,proconfig AS config,has_function_privilege('public',oid,'EXECUTE') AS public_execute FROM pg_proc WHERE proname='project_budget_guard'");expect(f).toEqual({definer:false,config:['search_path=pg_catalog, public'],public_execute:false});
+ expect((await q("SELECT has_table_privilege('allumi_app','project_budget','DELETE') AS del,has_table_privilege('allumi_app','project_budget','TRUNCATE') AS trunc"))[0]).toEqual({del:false,trunc:false});
+});
+
 it("guards mileage precision, text, dates, revisions and Accounting access with audit",async()=>{
  expect(await q("SELECT conname FROM pg_constraint WHERE conname IN ('mileage_trip_date','mileage_trip_usage','mileage_trip_distance','mileage_trip_revision','mileage_trip_text','mileage_trip_business_purpose')")).toHaveLength(6);
  expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('mileage_trip_guard','mileage_trip_audit')")).toHaveLength(2);
