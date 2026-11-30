@@ -2236,5 +2236,57 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.116": {
+    "fr-CA": {
+      "title": "Objectifs de temps et écarts par projet",
+      "added": [
+        {
+          "text": "Définissez le temps facturable et non facturable prévu sur chaque scénario de projet, en minutes ou h:mm. Vide reste distinct de zéro.",
+          "guide": "Objectifs-de-temps-des-projets"
+        },
+        {
+          "text": "Comparez les durées réellement saisies et liées au projet jusqu’à aujourd’hui, avec écarts signés, CSV privé et impression/PDF. Aucun coût horaire n’est déduit.",
+          "guide": "Objectifs-de-temps-des-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les montants et durées partagent la révision du scénario et sont lus dans un même instantané; chaque formulaire conserve les autres objectifs. Les libellés sans lien au projet restent exclus."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Migration additive de deux objectifs de durée nullable et de leur garde. Les scénarios existants restent non définis, sans reprise automatique, dépendance ou variable nouvelle.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Project time targets and variances",
+      "added": [
+        {
+          "text": "Set planned billable and non-billable time on each project scenario, in integer minutes or h:mm. Blank remains distinct from zero.",
+          "guide": "Objectifs-de-temps-des-projets"
+        },
+        {
+          "text": "Compare actual entries explicitly linked to the project through today, with signed variances, private CSV and print/PDF. No hourly cost is inferred.",
+          "guide": "Objectifs-de-temps-des-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Money and time share the scenario revision and are read in one snapshot; each form preserves the other targets. Unlinked project labels remain excluded."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "An additive migration introduces two nullable duration targets and their guard. Existing scenarios remain undefined, without automatic conversion, new dependencies or variables.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }

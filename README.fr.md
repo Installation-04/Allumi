@@ -388,6 +388,14 @@ Retrouvez les paiements par fournisseur, numéro ou référence, filtrez par dat
 
 Captures réelles de l’application avec des données fictives; les vues mobiles sont émulées avec Chromium. [Explorer la galerie complète dans le wiki](https://github.com/Installation-04/Allumi/wiki/References-visuelles).
 
+### Temps prévu et réalisé par projet
+
+[Compare le temps prévu et réalisé](docs/Objectifs-de-temps-des-projets.md) : durées facturables/non facturables exactes, vide distinct de zéro, saisies liées à ce jour, CSV privé et impression/PDF. Révision partagée, sans modifier les montants.
+
+![Comparaison du temps prévu et réalisé](docs/images/budget-temps-desktop.png)
+
+<img src="docs/images/budget-temps-mobile.png" alt="Temps prévu et réalisé sur téléphone" width="412">
+
 ## Choisissez votre accès
 
 | Accès | Comment l’utiliser |

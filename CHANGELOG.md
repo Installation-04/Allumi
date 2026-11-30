@@ -4,6 +4,11 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Projets : objectifs de temps facturable/non facturable facultatifs en minutes exactes sur les scénarios; zéro distinct de vide, révision partagée et montants conservés.
+- Comparaison : réalisé des seules saisies liées, borné à aujourd’hui Toronto, agrégations dans un instantané commun, écarts h:mm sans prorata, CSV privé et impression/PDF.
+- Interface : FR/EN/sombre/mobile, guide/README et quatre captures fictives; données de personnes/tâches/notes absentes du comparatif.
+- Installation : migration additive de deux colonnes nullable et garde de révision, sans dépendance/variable nouvelle; aucun coût horaire, facture, paie ou mouvement financier déduit.
+
 - Tests navigateur : attendre le formulaire serveur révisé après le rechargement d’un budget de projet sur la même URL avant de saisir les objectifs suivants; aucune modification des règles ou données de l’application.
 
 ## [0.4.0-alpha.115] - 2026-11-29

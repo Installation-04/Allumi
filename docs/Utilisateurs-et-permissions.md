@@ -95,3 +95,5 @@ Les [[Contrats-et-signatures]] utilisent Ventes : lecture pour les documents et 
 [[Classement-des-projets-depuis-le-journal]] réutilise Comptabilité lecture pour voir l’affectation courante, écriture pour préparer/confirmer la destination et détacher. Les contre-passations renvoient à leur originale; aucune permission Contacts/Ventes/Taxes/Audit nouvelle ni modification des droits du journal.
 
 [[Budgets-des-projets]] : Comptabilité lecture pour liste/comparaison/CSV/impression; écriture pour créer/modifier sur un projet actif, lecture seule plafonnée. Aucun droit Contacts/Ventes/Taxes/Audit supplémentaire. Projets archivés en consultation, dates/projet fixes, révisions et audit sans suppression.
+
+[[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.

@@ -946,7 +946,8 @@
       "stale": "Le budget a changé. Recharge les données avant de revoir tes objectifs.",
       "noChange": "Les objectifs et le nom sont déjà enregistrés ainsi.",
       "filters": "Filtres de budgets invalides.",
-      "limit": "Le volume de budgets dépasse la capacité de ce rapport."
+      "limit": "Le volume de budgets dépasse la capacité de ce rapport.",
+      "duration": "Saisis une durée en minutes entières ou h:mm, de zéro à 1 000 000 heures par objectif."
     }
   },
   "settingsPage": {
@@ -4201,5 +4202,37 @@
     "asOf": "Arrêté au",
     "actualTo": "Fin de la fenêtre de réel",
     "count": "Nombre d’écritures classées"
+  },
+  "projectBudgetTime": {
+    "title": "Temps prévu et réalisé",
+    "scope": "Seules les saisies explicitement liées à ce projet sont comptées, à leur date de travail jusqu’à aujourd’hui Toronto. Les objectifs couvrent la période entière, sans prorata. Le rattachement courant peut changer un ancien rapport; les libellés non liés restent exclus.",
+    "unit": "Durées exactes en heures:minutes (h:mm), sans conversion en argent. CSV : importe ces colonnes en texte pour conserver les durées; les signes négatifs sont protégés contre les formules.",
+    "project": "Projet",
+    "scenario": "Scénario",
+    "from": "Début de période",
+    "to": "Fin de période",
+    "asOf": "Arrêté Toronto",
+    "actualTo": "Fin du réel",
+    "future": "Période entièrement future, aucune saisie retenue",
+    "measure": "Usage",
+    "target": "Objectif de période (h:mm)",
+    "actual": "Réalisé à ce jour (h:mm)",
+    "difference": "Réalisé − objectif (h:mm)",
+    "billable": "Facturable",
+    "nonBillable": "Non facturable",
+    "total": "Durée totale",
+    "undefined": "Non défini",
+    "count": "Nombre de saisies retenues",
+    "countEntries": "Saisies retenues : {count}.",
+    "period": "Période : du {from} au {to} inclus; réalisé arrêté au {asOf} (Toronto).",
+    "incomplete": "Objectifs de temps incomplets : la durée totale cible et son écart restent non définis tant que les deux objectifs ne sont pas renseignés.",
+    "hint": "Les écarts sont neutres. Aucun taux d’avancement, coût horaire, revenu, facture ou paie n’est calculé. Les saisies modifiées ou détachées changent le réalisé courant.",
+    "export": "Exporter les durées CSV",
+    "details": "Voir les saisies liées",
+    "edit": "Modifier le temps prévu",
+    "save": "Enregistrer le temps prévu",
+    "billableTarget": "Temps facturable prévu",
+    "nonBillableTarget": "Temps non facturable prévu",
+    "inputHint": "Minutes entières ou h:mm (ex. 90 ou 1:30). Vide = non défini, 0 = zéro explicite. Maximum : 1 000 000 heures par objectif; heures décimales refusées."
   }
 }

@@ -62,3 +62,5 @@ La mise à jour ajoute la table des budgets de projet et ses gardes, puis une co
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-en-dark-mobile.png" alt="Project budget on mobile in English" width="412">
 
 Captures réelles de l’interface, sur des données fictives avec objectifs, revenus/charges classés et contre-passation à sa propre date.
+
+[[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.

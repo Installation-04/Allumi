@@ -389,6 +389,14 @@ Find payments by supplier, number or reference, narrow the dates and status, and
 
 Real application screenshots using fictional data; mobile views are emulated in Chromium. [Explore the full screenshot gallery in the wiki](https://github.com/Installation-04/Allumi/wiki/References-visuelles).
 
+### Planned and actual project time
+
+[Compare project time targets and actuals](docs/Objectifs-de-temps-des-projets.md): exact billable/non-billable durations, blank versus zero, linked entries through today, private CSV and browser print/PDF. Targets share the scenario revision without changing monetary values.
+
+![Project time comparison](docs/images/budget-temps-en-dark-desktop.png)
+
+<img src="docs/images/budget-temps-en-dark-mobile.png" alt="Project time on mobile" width="412">
+
 ## Choose how you connect
 
 | Access | How to use it |

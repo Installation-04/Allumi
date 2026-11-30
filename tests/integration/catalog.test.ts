@@ -15,6 +15,11 @@ const q = async <T extends Record<string, unknown>>(sql: string, params: unknown
 // Tables that hold no tenant data and are read before any context exists.
 const WITHOUT_RLS = ["instance", "rate_limit"];
 
+it('bounds nullable project time targets as int8 without changing existing budget policies',async()=>{
+ expect(await q("SELECT column_name FROM information_schema.columns WHERE table_name='project_budget' AND column_name IN ('billable_target_minutes','non_billable_target_minutes') AND data_type='bigint' AND is_nullable='YES'")).toHaveLength(2);
+ const constraints=await q<{definition:string;validated:boolean}>("SELECT pg_get_constraintdef(oid) AS definition,convalidated AS validated FROM pg_constraint WHERE conname='project_budget_time_targets'");expect(constraints).toHaveLength(1);expect(constraints[0]).toMatchObject({validated:true});expect(constraints[0]!.definition).toContain('60000000');
+});
+
 it('protects project budgets with fixed scope and periods, bounded targets, revision/audit and Accounting RLS',async()=>{
  expect(await q("SELECT conname FROM pg_constraint WHERE conname IN ('project_budget_project_fkey','project_budget_scenario_key','project_budget_name','project_budget_period','project_budget_targets','project_budget_revision')")).toHaveLength(6);
  expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('project_budget_guard','project_budget_audit')")).toHaveLength(2);

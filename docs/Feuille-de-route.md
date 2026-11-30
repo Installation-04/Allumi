@@ -98,3 +98,5 @@ Revue des soumissions signées : acceptation interne confirmée, contrôle d’i
 [[Projets-et-heures-liees]] : code stable unique, client facultatif sous Contacts lecture, archivage/réactivation, rattachement explicite des heures et noms historiques conservés; Comptabilité modulaire, révisions/audit et aucune opération financière automatique.
 
 [[Budgets-des-projets]] : scénarios de revenus/charges par période fixe, comparaison au réel classé jusqu’à aujourd’hui, objectifs facultatifs et écarts neutres. CSV et impression de synthèse disponibles; coûts des heures, engagements et marge complète restent distincts.
+
+[[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.

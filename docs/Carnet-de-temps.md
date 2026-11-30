@@ -39,3 +39,5 @@ Toutes les captures utilisent des données fictives. Voir aussi [[Utilisateurs-e
 [[Impression-du-temps]] : copie filtrée complète jusqu’à 1 000 saisies, toutes pages et notes internes incluses, durées exactes, papier paysage clair et PDF navigateur. Les données sont relues à l’ouverture, sous Comptabilité lecture.
 
 [[Projets-et-heures-liees]] : registre facultatif, code stable, client sous droits Contacts et noms historiques conservés. Aucun rattachement automatique des anciennes saisies; détachement confirmé.
+
+[[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.
