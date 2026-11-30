@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.116] - 2026-11-29
+
 - Projets : objectifs de temps facturable/non facturable facultatifs en minutes exactes sur les scénarios; zéro distinct de vide, révision partagée et montants conservés.
 - Comparaison : réalisé des seules saisies liées, borné à aujourd’hui Toronto, agrégations dans un instantané commun, écarts h:mm sans prorata, CSV privé et impression/PDF.
 - Interface : FR/EN/sombre/mobile, guide/README et quatre captures fictives; données de personnes/tâches/notes absentes du comparatif.
