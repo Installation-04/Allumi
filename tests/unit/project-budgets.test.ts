@@ -19,6 +19,6 @@ it('validates duplicate filters and literal searches and preserves exact input c
  expect(projectBudgetTargetValue(null,'en')).toBe('');expect(projectBudgetTargetValue(0n,'fr-CA')).toBe('0,00');expect(projectBudgetTargetValue(100000000000000n,'en')).toBe('1000000000000.00');
 });
 it('exports one complete summary with exact signed cents and spreadsheet-safe scenario labels',()=>{
- const r:ProjectBudgetReport={id:'id',projectId:'project',name:'=FORMULA()',from:'2026-03-01',to:'2026-03-31',revision:1,revenueTargetCents:null,expenseTargetCents:0n,code:'P115',projectName:'Projet',projectStatus:'ACTIVE',asOf:'2026-06-30',actualTo:'2026-03-31',revenueCents:12345n,expenseCents:1n,count:2};
+ const r:ProjectBudgetReport={id:'id',projectId:'project',name:'=FORMULA()',from:'2026-03-01',to:'2026-03-31',revision:1,billableTargetMinutes:null,nonBillableTargetMinutes:null,billableMinutes:0n,nonBillableMinutes:0n,timeCount:0,revenueTargetCents:null,expenseTargetCents:0n,code:'P115',projectName:'Projet',projectStatus:'ACTIVE',asOf:'2026-06-30',actualTo:'2026-03-31',revenueCents:12345n,expenseCents:1n,count:2};
  const en=projectBudgetCsv(r,'en',k=>k),fr=projectBudgetCsv(r,'fr-CA',k=>k);expect(en).toContain("'=FORMULA()");expect(en).toContain('revenue,undefined,123.45,undefined');expect(fr).toContain('expenses;0,00;0,01;0,01');expect(en).toContain('contribution,undefined,123.44,undefined');expect(projectBudgetCsv({...r,actualTo:null},'en',k=>k)).toContain('actualTo,future');
 });

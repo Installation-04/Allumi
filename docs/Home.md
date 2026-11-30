@@ -150,3 +150,4 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Contribution-financiere-des-projets]] — classement analytique confirmé, revenus/charges comptabilisés, CSV et impression par période.
 - [[Classement-des-projets-depuis-le-journal]] — projet courant sur l’écriture, choix de destination et confirmation sans recopier le numéro.
 - [[Budgets-des-projets]] — objectifs par période, réel à ce jour, écarts neutres et comparaisons CSV/imprimables.
+- [[Objectifs-de-temps-des-projets]] — durées prévues/réalisées par usage, distinctes des montants.

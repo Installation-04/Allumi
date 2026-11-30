@@ -946,7 +946,8 @@
       "stale": "The budget changed. Reload the data before reviewing your targets.",
       "noChange": "The targets and name already match the saved values.",
       "filters": "Invalid budget filters.",
-      "limit": "Budget volume exceeds this report’s capacity."
+      "limit": "Budget volume exceeds this report’s capacity.",
+      "duration": "Enter integer minutes or h:mm, from zero to 1,000,000 hours per target."
     }
   },
   "settingsPage": {
@@ -4201,5 +4202,37 @@
     "asOf": "As of",
     "actualTo": "Actual window end",
     "count": "Classified entry count"
+  },
+  "projectBudgetTime": {
+    "title": "Planned and actual time",
+    "scope": "Only entries explicitly linked to this project count, at their work date through today in Toronto. Targets cover the full period without proration. Current links can change a past report; unlinked text labels remain excluded.",
+    "unit": "Exact hours:minutes (h:mm), without monetary conversion. Import the CSV duration columns as text to preserve these values; negative signs are protected against spreadsheet formulas.",
+    "project": "Project",
+    "scenario": "Scenario",
+    "from": "Period start",
+    "to": "Period end",
+    "asOf": "Toronto cutoff",
+    "actualTo": "Actual window end",
+    "future": "Entirely future period, no entries included",
+    "measure": "Usage",
+    "target": "Period target (h:mm)",
+    "actual": "Actuals to date (h:mm)",
+    "difference": "Actuals − target (h:mm)",
+    "billable": "Billable",
+    "nonBillable": "Non-billable",
+    "total": "Total duration",
+    "undefined": "Undefined",
+    "count": "Included entry count",
+    "countEntries": "Included entries: {count}.",
+    "period": "Period: {from} through {to}, inclusive; actuals through {asOf} (Toronto).",
+    "incomplete": "Incomplete time targets: the total target and variance remain undefined until both targets are provided.",
+    "hint": "Variances are neutral. No completion percentage, hourly cost, revenue, invoice or payroll is calculated. Changed or detached entries change current actuals.",
+    "export": "Export durations CSV",
+    "details": "View linked time entries",
+    "edit": "Edit planned time",
+    "save": "Save planned time",
+    "billableTarget": "Planned billable time",
+    "nonBillableTarget": "Planned non-billable time",
+    "inputHint": "Integer minutes or h:mm (e.g. 90 or 1:30). Blank = undefined, 0 = explicit zero. Maximum: 1,000,000 hours per target; decimal hours are refused."
   }
 }

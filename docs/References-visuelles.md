@@ -874,3 +874,15 @@ Données fictives. Voir [[Classement-des-projets-depuis-le-journal]].
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budgets-projet-en-dark-mobile.png" alt="Project budget mobile in English" width="412">
 
 Données fictives. Voir [[Budgets-des-projets]].
+
+## Objectifs de temps des projets
+
+Voir [[Objectifs-de-temps-des-projets]]. Durées exactes et objectifs séparés des montants, sur des données fictives.
+
+![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-desktop.png)
+
+![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-mobile.png)
+
+![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-en-dark-desktop.png)
+
+![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-en-dark-mobile.png)
