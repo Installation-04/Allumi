@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.117] - 2026-12-05
+
 - Projets : tarif horaire de référence CAD facultatif dans le formulaire du temps prévu, zéro distinct de non défini, révision partagée et objectifs financiers conservés.
 - Estimation : valeur hors taxes des seules minutes facturables liées, calcul exact et arrondi au cent par total; écart entre les deux valeurs affichées, sans coût horaire, facture, créance ou écriture.
 - Interface : FR/EN/sombre/mobile, CSV privé et impression/PDF avec trois comparaisons distinctes; guide/README et quatre captures fictives.
