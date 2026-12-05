@@ -397,6 +397,14 @@ Real application screenshots using fictional data; mobile views are emulated in 
 
 <img src="docs/images/budget-temps-en-dark-mobile.png" alt="Project time on mobile" width="412">
 
+### Indicative billable time value
+
+[Set a reference rate and estimate billable time value](docs/Tarif-et-valeur-indicative-des-heures.md): optional CAD hourly rate, exact minute-based rounding, planned/actual estimates, private CSV and browser print/PDF. This is a pretax planning estimate, without an invoice or unbilled-time status.
+
+![Indicative time value](docs/images/valeur-heures-en-dark-desktop.png)
+
+<img src="docs/images/valeur-heures-en-dark-mobile.png" alt="Indicative time value on mobile" width="412">
+
 ## Choose how you connect
 
 | Access | How to use it |

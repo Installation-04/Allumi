@@ -15,6 +15,11 @@ const q = async <T extends Record<string, unknown>>(sql: string, params: unknown
 // Tables that hold no tenant data and are read before any context exists.
 const WITHOUT_RLS = ["instance", "rate_limit"];
 
+it('bounds the nullable project reference rate as bigint without broadening Accounting access',async()=>{
+ expect(await q("SELECT column_name FROM information_schema.columns WHERE table_name='project_budget' AND column_name='hourly_rate_cents' AND data_type='bigint' AND is_nullable='YES'")).toHaveLength(1);
+ const [c]=await q<{definition:string;validated:boolean}>("SELECT pg_get_constraintdef(oid) AS definition,convalidated AS validated FROM pg_constraint WHERE conname='project_budget_hourly_rate'");expect(c?.validated).toBe(true);expect(c?.definition).toContain('100000000000000');
+});
+
 it('bounds nullable project time targets as int8 without changing existing budget policies',async()=>{
  expect(await q("SELECT column_name FROM information_schema.columns WHERE table_name='project_budget' AND column_name IN ('billable_target_minutes','non_billable_target_minutes') AND data_type='bigint' AND is_nullable='YES'")).toHaveLength(2);
  const constraints=await q<{definition:string;validated:boolean}>("SELECT pg_get_constraintdef(oid) AS definition,convalidated AS validated FROM pg_constraint WHERE conname='project_budget_time_targets'");expect(constraints).toHaveLength(1);expect(constraints[0]).toMatchObject({validated:true});expect(constraints[0]!.definition).toContain('60000000');

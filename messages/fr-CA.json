@@ -4234,5 +4234,31 @@
     "billableTarget": "Temps facturable prévu",
     "nonBillableTarget": "Temps non facturable prévu",
     "inputHint": "Minutes entières ou h:mm (ex. 90 ou 1:30). Vide = non défini, 0 = zéro explicite. Maximum : 1 000 000 heures par objectif; heures décimales refusées."
+  },
+  "projectBudgetValue": {
+    "title": "Valeur indicative du temps facturable",
+    "scope": "Estimation hors taxes au tarif courant du scénario, pour les seules minutes facturables liées au projet. Les saisies peuvent déjà avoir été facturées : leur statut de facturation n’est pas suivi ici. Aucune facture, créance ou écriture comptable n’est créée.",
+    "rounding": "Minutes × tarif / 60, arrondi au cent le plus proche (demi-cent vers le haut) sur chaque total. L’écart soustrait les deux valeurs affichées. Les liens et le tarif courants peuvent changer une ancienne estimation.",
+    "period": "Période : du {from} au {to} inclus; réalisé arrêté au {asOf} (Toronto).",
+    "rate": "Tarif de référence (CAD/heure)",
+    "rateInput": "Tarif horaire de référence (CAD)",
+    "rateHint": "Facultatif : vide = non défini, 0 = tarif explicite de zéro. Deux décimales au plus, jusqu’à 1 000 milliards CAD par heure. Estimation hors taxes seulement.",
+    "plannedTime": "Temps facturable prévu (h:mm)",
+    "actualTime": "Temps facturable réalisé (h:mm)",
+    "measure": "Mesure",
+    "planned": "Prévu indicatif (CAD)",
+    "actual": "Réalisé indicatif (CAD)",
+    "difference": "Écart indicatif (CAD)",
+    "billableValue": "Estimation hors taxes",
+    "undefined": "Non défini",
+    "missingRate": "Renseigne un tarif dans « Modifier le temps prévu » pour calculer cette estimation. Un tarif vide ne signifie pas zéro.",
+    "export": "Exporter la valeur indicative CSV",
+    "project": "Projet",
+    "scenario": "Scénario",
+    "from": "Début de période",
+    "to": "Fin de période",
+    "asOf": "Arrêté Toronto",
+    "actualTo": "Fin du réalisé",
+    "future": "Période entièrement future, aucune saisie retenue"
   }
 }

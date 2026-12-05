@@ -33,7 +33,7 @@ Le réalisé repose sur les **liens courants**, pas sur une reconstruction histo
 
 **Exporter les durées CSV** contient les métadonnées, trois mesures et le nombre de saisies, sans détail individuel. UTF-8 avec BOM, réponse privée sans cache; `;` en français et virgule en anglais. Les durées sont des **textes h:mm**, pas des montants en cents ni des heures décimales. Importe ces colonnes en texte pour éviter leur interprétation automatique comme heures par le tableur. Un signe négatif reçoit une apostrophe de protection contre les formules dans un tableur. Le CSV financier reste distinct et conserve ses trois mesures monétaires.
 
-**Impression / PDF** reprend les comparaisons financière et de temps du même scénario, chacune avec son unité, sa période et ses limites. Papier clair, commandes masquées et PDF via le navigateur; aucun PDF généré côté serveur.
+**Impression / PDF** reprend les comparaisons financière et de temps ainsi que la valeur indicative du même scénario, chacune avec son unité, sa période et ses limites. Papier clair, commandes masquées et PDF via le navigateur; aucun PDF généré côté serveur.
 
 Un projet archivé conserve ses comparaisons en lecture; réactive-le pour modifier les objectifs. Le projet et les dates du scénario restent fixes. Aucune consultation ou export n’ajoute une modification métier; recharge la page pour relire le réalisé récent.
 
@@ -54,3 +54,5 @@ Aucun coût horaire, revenu, facture, paie, engagement ou marge complète n’es
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-en-dark-mobile.png" alt="Planned time on mobile in English" width="412">
 
 Captures réelles, sur des données fictives avec trois saisies liées et des objectifs de période entière.
+
+[[Tarif-et-valeur-indicative-des-heures]] : tarif horaire facultatif du scénario, valeur hors taxes des minutes facturables liées et écarts entre montants arrondis. Révision partagée, Comptabilité lecture/écriture, CSV privé et impression; sans statut de facturation ni création de facture ou écriture.

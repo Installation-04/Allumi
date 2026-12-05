@@ -13,6 +13,6 @@ export async function ProjectBudgetForm({action,budget,locale}:{action:(p:FormSt
  </ActionForm>;
 }
 export async function ProjectBudgetTimeForm({action,budget,locale}:{action:(p:FormState,f:FormData)=>Promise<FormState>;budget:ProjectBudgetReport;locale:Locale}){
- const t=await getTranslations('projectBudgetTime'),value=(n:bigint|null)=>n===null?'':projectBudgetDuration(n,locale,false);
- return <ActionForm action={action} label={t('save')}><Field name="billable" label={t('billableTarget')} required={false} defaultValue={value(budget.billableTargetMinutes)} hint={t('inputHint')} autoComplete="off"/><Field name="nonBillable" label={t('nonBillableTarget')} required={false} defaultValue={value(budget.nonBillableTargetMinutes)} hint={t('inputHint')} autoComplete="off"/></ActionForm>;
+ const t=await getTranslations('projectBudgetTime'),tv=await getTranslations('projectBudgetValue'),value=(n:bigint|null)=>n===null?'':projectBudgetDuration(n,locale,false);
+ return <ActionForm action={action} label={t('save')}><Field name="billable" label={t('billableTarget')} required={false} defaultValue={value(budget.billableTargetMinutes)} hint={t('inputHint')} autoComplete="off"/><Field name="nonBillable" label={t('nonBillableTarget')} required={false} defaultValue={value(budget.nonBillableTargetMinutes)} hint={t('inputHint')} autoComplete="off"/><Field name="rate" label={tv('rateInput')} inputMode="decimal" required={false} defaultValue={projectBudgetTargetValue(budget.hourlyRateCents,locale)} hint={tv('rateHint')} autoComplete="off"/></ActionForm>;
 }

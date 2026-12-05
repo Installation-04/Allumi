@@ -41,3 +41,5 @@ Toutes les captures utilisent des données fictives. Voir aussi [[Utilisateurs-e
 [[Projets-et-heures-liees]] : registre facultatif, code stable, client sous droits Contacts et noms historiques conservés. Aucun rattachement automatique des anciennes saisies; détachement confirmé.
 
 [[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.
+
+[[Tarif-et-valeur-indicative-des-heures]] : tarif horaire facultatif du scénario, valeur hors taxes des minutes facturables liées et écarts entre montants arrondis. Révision partagée, Comptabilité lecture/écriture, CSV privé et impression; sans statut de facturation ni création de facture ou écriture.

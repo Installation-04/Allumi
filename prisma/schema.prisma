@@ -2104,6 +2104,7 @@ model ProjectBudget {
  expenseTargetCents BigInt? @map("expense_target_cents")
  billableTargetMinutes BigInt? @map("billable_target_minutes")
  nonBillableTargetMinutes BigInt? @map("non_billable_target_minutes")
+ hourlyRateCents BigInt? @map("hourly_rate_cents")
  revision Int @default(1)
  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)

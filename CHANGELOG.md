@@ -4,6 +4,12 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Projets : tarif horaire de référence CAD facultatif dans le formulaire du temps prévu, zéro distinct de non défini, révision partagée et objectifs financiers conservés.
+- Estimation : valeur hors taxes des seules minutes facturables liées, calcul exact et arrondi au cent par total; écart entre les deux valeurs affichées, sans coût horaire, facture, créance ou écriture.
+- Interface : FR/EN/sombre/mobile, CSV privé et impression/PDF avec trois comparaisons distinctes; guide/README et quatre captures fictives.
+- Sécurité : cross-spawn 7.0.6 → 7.1.2 dans les verrous serveur et client Windows, pour corriger les avis d’injection de commandes/arguments sous Windows; pas de changement de version majeure.
+- Installation : migration additive d’un tarif nullable et garde élargie, sans backfill, dépendance ou variable nouvelle; anciens appels de modification des durées préservent le tarif omis.
+
 ## [0.4.0-alpha.116] - 2026-11-29
 
 - Projets : objectifs de temps facturable/non facturable facultatifs en minutes exactes sur les scénarios; zéro distinct de vide, révision partagée et montants conservés.

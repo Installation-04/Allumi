@@ -151,3 +151,4 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Classement-des-projets-depuis-le-journal]] — projet courant sur l’écriture, choix de destination et confirmation sans recopier le numéro.
 - [[Budgets-des-projets]] — objectifs par période, réel à ce jour, écarts neutres et comparaisons CSV/imprimables.
 - [[Objectifs-de-temps-des-projets]] — durées prévues/réalisées par usage, distinctes des montants.
+- [[Tarif-et-valeur-indicative-des-heures]] — tarif de référence et estimation hors taxes des minutes facturables.

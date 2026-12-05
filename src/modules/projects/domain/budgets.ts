@@ -31,6 +31,7 @@ export type ProjectBudgetReport = {
   revenueCents: bigint; expenseCents: bigint; count: number;
   billableTargetMinutes: bigint | null; nonBillableTargetMinutes: bigint | null;
   billableMinutes: bigint; nonBillableMinutes: bigint; timeCount: number;
+  hourlyRateCents: bigint | null;
 };
 export function projectBudgetComparison(r: Pick<ProjectBudgetReport, 'revenueTargetCents' | 'expenseTargetCents' | 'revenueCents' | 'expenseCents'>) {
   const netTarget = r.revenueTargetCents === null || r.expenseTargetCents === null ? null : r.revenueTargetCents - r.expenseTargetCents;

@@ -56,3 +56,5 @@ Toutes les captures sont centrées sur la fiche et utilisent des données fictiv
 [[Budgets-des-projets]] ajoute des scénarios nommés par période et des cibles revenus/charges facultatives, avec comparaison du réel explicitement classé. Aucune valorisation des heures ou marge complète automatique.
 
 [[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.
+
+[[Tarif-et-valeur-indicative-des-heures]] : tarif horaire facultatif du scénario, valeur hors taxes des minutes facturables liées et écarts entre montants arrondis. Révision partagée, Comptabilité lecture/écriture, CSV privé et impression; sans statut de facturation ni création de facture ou écriture.

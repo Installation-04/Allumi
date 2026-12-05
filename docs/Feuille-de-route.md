@@ -100,3 +100,5 @@ Revue des soumissions signées : acceptation interne confirmée, contrôle d’i
 [[Budgets-des-projets]] : scénarios de revenus/charges par période fixe, comparaison au réel classé jusqu’à aujourd’hui, objectifs facultatifs et écarts neutres. CSV et impression de synthèse disponibles; coûts des heures, engagements et marge complète restent distincts.
 
 [[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.
+
+[[Tarif-et-valeur-indicative-des-heures]] : tarif horaire facultatif du scénario, valeur hors taxes des minutes facturables liées et écarts entre montants arrondis. Révision partagée, Comptabilité lecture/écriture, CSV privé et impression; sans statut de facturation ni création de facture ou écriture.
