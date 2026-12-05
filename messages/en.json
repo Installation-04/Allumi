@@ -948,6 +948,12 @@
       "filters": "Invalid budget filters.",
       "limit": "Budget volume exceeds this report’s capacity.",
       "duration": "Enter integer minutes or h:mm, from zero to 1,000,000 hours per target."
+    },
+    "projectInvoice": {
+      "invalid": "Check the period, dates and selection of 1 to 100 distinct entries.",
+      "amount": "The rate and rounded amount must be greater than zero and within invoice limits.",
+      "stale": "The project or time entries changed. Reload the page and review your selection.",
+      "customer": "Link an active customer to the project before preparing this preview."
     }
   },
   "settingsPage": {
@@ -4077,7 +4083,8 @@
     "reactivateConfirm": "I confirm reactivating this project for new time entries.",
     "reload": "Reload details",
     "financials": "Posted contribution",
-    "budgets": "Project budgets"
+    "budgets": "Project budgets",
+    "invoicePreview": "Time invoice preview"
   },
   "projectFinance": {
     "title": "Posted project contribution",
@@ -4260,5 +4267,39 @@
     "asOf": "Toronto cutoff",
     "actualTo": "Actual window end",
     "future": "Entirely future period, no entries included"
+  },
+  "projectInvoice": {
+    "title": "Time invoice preview",
+    "intro": "Select billable entries linked to this project and confirm the rate, account and taxes to prepare a preview. No invoice or time reservation is created. Entries may already have been invoiced elsewhere.",
+    "back": "Back to project",
+    "from": "From",
+    "to": "Through",
+    "filter": "Filter entries",
+    "select": "Time to include",
+    "selectionHint": "Select each entry to include; durations use h:mm. Notes and contributors stay internal.",
+    "issueDate": "Invoice date",
+    "dueDate": "Due date",
+    "rate": "Hourly rate (CAD)",
+    "rateHint": "Confirmed rate for this preview, greater than zero. It does not change any scenario or contract.",
+    "description": "Customer-facing description",
+    "descriptionHint": "Free text: review it before sharing with the customer. Internal notes are not copied.",
+    "service": "Services",
+    "account": "Revenue account",
+    "taxCode": "Tax code",
+    "choose": "Select…",
+    "calculating": "Calculating…",
+    "calculate": "Calculate preview",
+    "result": "Time tax preview",
+    "selectedSummary": "{count, plural, one {# selected entry} other {# selected entries}}, total duration {duration}.",
+    "dates": "Invoice date {issue}; due {due}.",
+    "lineHint": "One aggregated line with quantity 1; the amount is rounded on total minutes × rate / 60, without decimal-hour fractions.",
+    "subtotal": "Subtotal (CAD)",
+    "total": "Total with tax (CAD)",
+    "perLine": "Company setting: taxes rounded per line.",
+    "perDocument": "Company setting: taxes rounded per document.",
+    "resultHint": "Preview at calculation time, with no invoice number, posting, delivery or reservation. Review the content and taxes. Creating a draft from these entries is not available yet.",
+    "hasMore": "More than 100 entries: only the first 100 are shown. Narrow the period to view later entries.",
+    "empty": "No linked billable entries in this period.",
+    "period": "Time period: {from} through {to}, inclusive."
   }
 }

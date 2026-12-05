@@ -948,6 +948,12 @@
       "filters": "Filtres de budgets invalides.",
       "limit": "Le volume de budgets dépasse la capacité de ce rapport.",
       "duration": "Saisis une durée en minutes entières ou h:mm, de zéro à 1 000 000 heures par objectif."
+    },
+    "projectInvoice": {
+      "invalid": "Vérifie la période, les dates et la sélection de 1 à 100 saisies distinctes.",
+      "amount": "Le tarif et le montant arrondi doivent être supérieurs à zéro et respecter les bornes des factures.",
+      "stale": "Le projet ou les heures ont changé. Recharge la page et vérifie ta sélection.",
+      "customer": "Associe un client actif au projet avant de préparer cet aperçu."
     }
   },
   "settingsPage": {
@@ -4077,7 +4083,8 @@
     "reactivateConfirm": "Je confirme la réactivation de ce projet pour de nouvelles saisies.",
     "reload": "Recharger la fiche",
     "financials": "Contribution comptabilisée",
-    "budgets": "Budgets du projet"
+    "budgets": "Budgets du projet",
+    "invoicePreview": "Aperçu de facture des heures"
   },
   "projectFinance": {
     "title": "Contribution comptabilisée du projet",
@@ -4260,5 +4267,39 @@
     "asOf": "Arrêté Toronto",
     "actualTo": "Fin du réalisé",
     "future": "Période entièrement future, aucune saisie retenue"
+  },
+  "projectInvoice": {
+    "title": "Aperçu de facture des heures",
+    "intro": "Sélectionne des saisies facturables liées au projet et confirme le tarif, le compte et les taxes pour préparer un aperçu. Aucune facture ni réservation d’heures n’est créée. Les saisies peuvent déjà avoir été facturées ailleurs.",
+    "back": "Retour au projet",
+    "from": "Du",
+    "to": "Au",
+    "filter": "Filtrer les saisies",
+    "select": "Heures à inclure",
+    "selectionHint": "Coche chaque saisie à inclure; durée en h:mm. Les notes et les intervenants restent internes.",
+    "issueDate": "Date de facture",
+    "dueDate": "Date d’échéance",
+    "rate": "Tarif horaire (CAD)",
+    "rateHint": "Tarif confirmé pour cet aperçu, supérieur à zéro. Il ne modifie aucun scénario ni contrat.",
+    "description": "Description destinée au client",
+    "descriptionHint": "Texte libre : vérifie son contenu avant de le communiquer au client. Les notes internes ne sont pas copiées.",
+    "service": "Services",
+    "account": "Compte de revenu",
+    "taxCode": "Code fiscal",
+    "choose": "Sélectionner…",
+    "calculating": "Calcul en cours…",
+    "calculate": "Calculer l’aperçu",
+    "result": "Aperçu fiscal des heures",
+    "selectedSummary": "{count, plural, one {# saisie sélectionnée} other {# saisies sélectionnées}}, durée totale {duration}.",
+    "dates": "Facture du {issue}; échéance au {due}.",
+    "lineHint": "Une ligne agrégée de quantité 1; le montant est arrondi sur le total des minutes × tarif / 60, sans fraction d’heure décimale.",
+    "subtotal": "Sous-total (CAD)",
+    "total": "Total avec taxes (CAD)",
+    "perLine": "Règle de l’entreprise : arrondi des taxes par ligne.",
+    "perDocument": "Règle de l’entreprise : arrondi des taxes par document.",
+    "resultHint": "Aperçu au moment du calcul, sans numéro de facture, écriture, envoi ou réservation. Vérifie le contenu et les taxes. La création d’un brouillon depuis ces heures n’est pas encore disponible.",
+    "hasMore": "Plus de 100 saisies : les 100 premières sont affichées. Réduis la période pour consulter les suivantes.",
+    "empty": "Aucune saisie facturable liée dans cette période.",
+    "period": "Période des heures : du {from} au {to} inclus."
   }
 }

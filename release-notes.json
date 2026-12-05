@@ -2350,5 +2350,57 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.118": {
+    "fr-CA": {
+      "title": "Aperçu fiscal des heures sélectionnées",
+      "added": [
+        {
+          "text": "Depuis un projet actif lié à un client, sélectionnez les heures facturables, confirmez le tarif, le compte de revenu et le code fiscal, puis consultez le total et les taxes.",
+          "guide": "Apercu-de-facture-des-heures"
+        },
+        {
+          "text": "Le calcul arrondit une fois les minutes agrégées et réutilise les règles fiscales de Ventes à la date de facture, sans fraction d’heure flottante.",
+          "guide": "Apercu-de-facture-des-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Révisions et droits modulaires sont vérifiés; les champs restent conservés après un refus et toute modification masque le résultat précédent."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Aucune migration ni dépendance ajoutée. Cet aperçu ne crée pas de facture ni de réservation; les saisies peuvent déjà avoir été facturées ailleurs.",
+          "guide": "Apercu-de-facture-des-heures"
+        }
+      ]
+    },
+    "en": {
+      "title": "Invoice tax preview for selected time",
+      "added": [
+        {
+          "text": "From an active customer-linked project, select billable time, confirm the rate, revenue account and tax code, and review the total and taxes.",
+          "guide": "Apercu-de-facture-des-heures"
+        },
+        {
+          "text": "The calculation rounds aggregate minutes once and reuses Sales tax rules at the invoice date, without floating-point hour fractions.",
+          "guide": "Apercu-de-facture-des-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Revisions and modular access are checked; fields survive a refusal and any edit hides the previous result."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "No migration or dependency added. This preview creates no invoice or reservation; entries may already have been invoiced elsewhere.",
+          "guide": "Apercu-de-facture-des-heures"
+        }
+      ]
+    }
   }
 }
