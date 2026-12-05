@@ -4,6 +4,12 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.118] - 2026-12-05
+
+- Assistant d’aperçu fiscal des heures sélectionnées par projet : tarif CAD confirmé, compte de revenu, code fiscal et moteur de calcul des factures, sans création de document ni réservation.
+- Sélection de 1 à 100 saisies facturables liées, révisions et droits modulaires vérifiés; les notes internes restent exclues et un changement de champ masque le résultat précédent.
+- Interface FR/EN, sombre et mobile, guide et quatre captures réelles; la conversion en brouillon et la protection anti-double-facturation restent un lot distinct.
+
 ## [0.4.0-alpha.117] - 2026-12-05
 
 - Projets : tarif horaire de référence CAD facultatif dans le formulaire du temps prévu, zéro distinct de non défini, révision partagée et objectifs financiers conservés.

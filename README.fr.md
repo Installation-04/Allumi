@@ -423,6 +423,14 @@ Les sauvegardes chiffrées, la restauration, les journaux d’opérations et les
 
 [Administration serveur](docs/Administration-serveur.md) · [Sauvegardes et restauration](docs/Sauvegardes.md) · [Sécurité](SECURITY.md)
 
+### Aperçu fiscal des heures sélectionnées
+
+[Prépare un aperçu fiscal des heures](docs/Apercu-de-facture-des-heures.md) : sélection explicite des saisies facturables liées, tarif CAD confirmé, compte de revenu et code fiscal, puis aperçu exact par le moteur Ventes. Aucun brouillon ni réservation créé; les heures peuvent déjà avoir été facturées.
+
+![Aperçu fiscal des heures sélectionnées](docs/images/apercu-facture-heures-desktop.png)
+
+<img src="docs/images/apercu-facture-heures-mobile.png" alt="Aperçu fiscal des heures sélectionnées" width="412">
+
 ## Documentation et contribution
 
 - **Prendre en main l’application :** [guide utilisateur](docs/Guide-utilisateur.md), [wiki GitHub](https://github.com/Installation-04/Allumi/wiki) et [FAQ](docs/FAQ.md).

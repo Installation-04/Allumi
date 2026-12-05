@@ -424,6 +424,14 @@ Encrypted backups, restoration, operation logs and administration roles are cove
 
 [Server administration](docs/Administration-serveur.md) · [Backup and restore](docs/Sauvegardes.md) · [Security](SECURITY.md)
 
+### Time invoice tax preview
+
+[Preview selected time with invoice taxes](docs/Apercu-de-facture-des-heures.md): explicitly select linked billable entries, confirm the CAD hourly rate, revenue account and tax code, and review an exact preview using the invoice tax engine. No draft or time reservation is created; entries may already have been invoiced.
+
+![Time invoice tax preview](docs/images/apercu-facture-heures-en-dark-desktop.png)
+
+<img src="docs/images/apercu-facture-heures-en-dark-mobile.png" alt="Time invoice tax preview" width="412">
+
 ## Documentation and contributing
 
 Most detailed guides are currently in French; the app interface supports both English and French. A [French version of this page](README.fr.md) is also available.

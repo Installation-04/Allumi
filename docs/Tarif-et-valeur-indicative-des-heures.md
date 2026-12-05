@@ -56,3 +56,5 @@ La migration additive `20261205000000_project_budget_hourly_rate` ajoute un BIGI
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-en-dark-mobile.png" alt="Indicative hourly value on mobile in English" width="412">
 
 Captures réelles sur des données fictives : objectif facturable de trois heures, réalisé de deux heures et demie, tarif de 100 CAD par heure.
+
+[[Apercu-de-facture-des-heures]] : sélection explicite de 1 à 100 saisies facturables liées, tarif confirmé, compte de revenu et code fiscal, puis aperçu exact selon le moteur Ventes. Révisions et droits modulaires vérifiés, sans notes internes ni création de facture ou réservation; aucun statut d’heures non facturées.

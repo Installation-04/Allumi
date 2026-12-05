@@ -898,3 +898,15 @@ Voir [[Tarif-et-valeur-indicative-des-heures]], sur des données fictives.
 ![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-en-dark-desktop.png)
 
 ![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-en-dark-mobile.png)
+
+## Aperçu fiscal des heures sélectionnées
+
+Voir [[Apercu-de-facture-des-heures]], sur des données fictives.
+
+![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-desktop.png)
+
+![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-mobile.png)
+
+![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-en-dark-desktop.png)
+
+![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-en-dark-mobile.png)
