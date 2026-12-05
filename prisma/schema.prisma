@@ -327,6 +327,8 @@ model User {
   migrationBatches MigrationBatch[]
 
   @@map("app_user")
+  timeInvoices ProjectTimeInvoice[]
+
 }
 
 /// Secrets d'authentification, séparés du profil : seul l'utilisateur lui-même y accède (RLS).
@@ -476,6 +478,9 @@ model Company {
   migrationBatches MigrationBatch[]
 
   @@map("company")
+  timeInvoices ProjectTimeInvoice[]
+  timeInvoiceSources ProjectTimeInvoiceSource[]
+
 }
 
 model Membership {
@@ -939,6 +944,8 @@ model SalesDocument {
   @@index([companyId, contactId])
   @@index([companyId, status, issueDate])
   @@map("sales_document")
+  timeInvoice ProjectTimeInvoice?
+
 }
 
 /// Tentative SMTP : acceptation du relais, jamais une preuve de livraison.
@@ -2054,6 +2061,8 @@ model Project {
   @@unique([companyId,code])
   @@index([companyId,status,code])
   @@map("project")
+  timeInvoices ProjectTimeInvoice[]
+
 }
 
 model TimeEntry {
@@ -2075,6 +2084,9 @@ model TimeEntry {
   @@index([companyId,workDate,createdAt,id])
   @@index([companyId,projectId,workDate])
   @@map("time_entry")
+  invoiceSources ProjectTimeInvoiceSource[]
+  @@unique([companyId,id])
+
 }
 
 model ProjectEntryAssignment {
@@ -2114,4 +2126,48 @@ model ProjectBudget {
  @@unique([companyId,projectId,startDate,endDate,name],map:"project_budget_scenario_key")
  @@index([companyId,projectId,startDate,id])
  @@map("project_budget")
+}
+
+model ProjectTimeInvoice {
+ id String @id @default(uuid(7)) @db.Uuid
+ companyId String @map("company_id") @db.Uuid
+ projectId String @map("project_id") @db.Uuid
+ invoiceId String? @map("invoice_id") @db.Uuid
+ originalInvoiceId String @map("original_invoice_id") @db.Uuid
+ creationKey String @map("creation_key") @db.Uuid
+ reviewHash String @map("review_hash")
+ projectRevision Int @map("project_revision")
+ hourlyRateCents BigInt @map("hourly_rate_cents")
+ minutes BigInt
+ subtotalCents BigInt @map("subtotal_cents")
+ entryCount Int @map("entry_count")
+ status String @default("ACTIVE")
+ createdById String @map("created_by_id") @db.Uuid
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ company Company @relation(fields:[companyId],references:[id],onDelete:Restrict)
+ project Project @relation(fields:[companyId,projectId],references:[companyId,id],onDelete:Restrict,map:"project_time_invoice_project_fkey")
+ invoice SalesDocument? @relation(fields:[companyId,invoiceId],references:[companyId,id],onDelete:Restrict,map:"project_time_invoice_invoice_fkey")
+ createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict)
+ sources ProjectTimeInvoiceSource[]
+ @@unique([companyId,id])
+ @@unique([companyId,creationKey])
+ @@unique([companyId,invoiceId])
+ @@map("project_time_invoice")
+}
+model ProjectTimeInvoiceSource {
+ id String @id @default(uuid(7)) @db.Uuid
+ companyId String @map("company_id") @db.Uuid
+ batchId String @map("batch_id") @db.Uuid
+ timeEntryId String? @map("time_entry_id") @db.Uuid
+ sourceEntryId String @map("source_entry_id") @db.Uuid
+ revision Int
+ minutes Int
+ workDate DateTime @map("work_date") @db.Date
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ company Company @relation(fields:[companyId],references:[id],onDelete:Restrict)
+ batch ProjectTimeInvoice @relation(fields:[companyId,batchId],references:[companyId,id],onDelete:Restrict,map:"project_time_invoice_source_batch_fkey")
+ timeEntry TimeEntry? @relation(fields:[companyId,timeEntryId],references:[companyId,id],onDelete:Restrict,map:"project_time_invoice_source_time_fkey")
+ @@unique([companyId,timeEntryId])
+ @@unique([companyId,batchId,sourceEntryId])
+ @@map("project_time_invoice_source")
 }

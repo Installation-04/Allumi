@@ -176,3 +176,4 @@
 - [[Objectifs-de-temps-des-projets]] — durées prévues/réalisées par usage, distinctes des montants.
 - [[Tarif-et-valeur-indicative-des-heures]] — tarif de référence et estimation hors taxes des minutes facturables.
 - [[Apercu-de-facture-des-heures]] — sélection explicite et aperçu fiscal sans création de facture.
+- [[Brouillons-de-factures-depuis-les-heures]] — confirmation, réservations et suppression des brouillons.

@@ -1,5 +1,7 @@
 'use server';
-import { previewProjectTimeInvoice, type ProjectInvoicePreview } from '@/modules/projects';
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { createProjectTimeInvoice, previewProjectTimeInvoice, type ProjectInvoicePreview } from '@/modules/projects';
 import { parseMoney } from '@/modules/ledger';
 import { AppError } from '@/platform/errors';
 import { safeAction } from '@/app/_lib/safe-action';
@@ -20,4 +22,14 @@ export async function previewAction(companyId: string, projectId: string, _previ
     return undefined;
   });
   return failure ? { messageKey: failure.messageKey, error: failure.error ? 'generic' : undefined } : { preview };
+}
+
+export async function createDraftAction(companyId:string,projectId:string,_previous:FormState,form:FormData):Promise<FormState>{
+ return safeAction(async()=>{
+  if(form.getAll('reviewToken').length!==1||typeof form.get('reviewToken')!=='string'||form.getAll('confirmed').length!==1||form.get('confirmed')!=='yes')throw new AppError('projectInvoice.confirm');
+  const {actor}=await loadCompany(Promise.resolve({companyId}),'sales.manage');
+  const result=await createProjectTimeInvoice(actor,projectId,form.get('reviewToken') as string,true);
+  revalidatePath(`/c/${companyId}`,'layout');
+  redirect(`/c/${companyId}/factures/${result.status==='DRAFT'?'':'validees/'}${result.invoiceId}`);
+ });
 }

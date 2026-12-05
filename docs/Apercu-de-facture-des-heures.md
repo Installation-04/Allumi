@@ -1,6 +1,6 @@
 # Aperçu de facture des heures
 
-Depuis **Projets → Registre de projets**, ouvre un projet actif puis **Aperçu de facture des heures**. Cet assistant prépare le montant et les taxes d’une ligne de services à partir d’heures sélectionnées. Il utilise le moteur des [[Brouillons-de-factures]], sans créer de brouillon ni d’écriture.
+Depuis **Projets → Registre de projets**, ouvre un projet actif puis **Aperçu de facture des heures**. Cet assistant prépare le montant et les taxes d’une ligne de services à partir d’heures sélectionnées. Le calcul utilise le moteur des [[Brouillons-de-factures]] sans enregistrer de document. Depuis alpha.119, sa confirmation peut créer un brouillon avec réservation : voir [[Brouillons-de-factures-depuis-les-heures]].
 
 ## Accès et client
 
@@ -11,7 +11,7 @@ Le projet doit être actif et lié à un client actif, non anonymisé. Renseigne
 ## Sélectionner les heures
 
 1. Choisis **Du** et **Au**, puis **Filtrer les saisies**. Par défaut, la période va du début de l’année à aujourd’hui Toronto. La fin doit être au plus aujourd’hui.
-2. Coche explicitement les saisies à inclure. Seules les saisies **facturables et liées** à ce projet sont proposées, par date puis identifiant. Chaque ligne montre la date et la durée h:mm.
+2. Coche explicitement les saisies à inclure. Seules les saisies **facturables et liées** à ce projet, sans réservation active dans Allumi, sont proposées, par date puis identifiant. Chaque ligne montre la date et la durée h:mm.
 3. Au-delà de 100 saisies, un message signale la limite. Réduis la période pour consulter les suivantes. Un calcul accepte de 1 à 100 saisies distinctes.
 4. Renseigne un **tarif horaire CAD supérieur à zéro**, la date de facture et l’échéance, une description destinée au client, le compte de revenu et le code fiscal.
 5. Clique **Calculer l’aperçu**. Vérifie le client, la description, la durée, le tarif, les taxes et le total.
@@ -34,11 +34,11 @@ Exemple : 2:30 à 100 CAD/h donne 250,00 CAD hors taxes. Avec TPS de 5 % et TVQ 
 
 Le résultat est un aperçu au moment du calcul. Il ne sauvegarde ni facture, numéro, réservation d’heures, créance, taxe comptabilisée, envoi ou lien public. Les saisies n’ont pas de statut de facturation : elles peuvent déjà avoir été facturées ailleurs. Cet écran ne constitue donc pas une liste d’heures non facturées et ne garantit pas l’absence de double facturation dans un autre document.
 
-La création atomique d’un brouillon avec réservation des heures reste à développer, ainsi que ses règles de modification, suppression et annulation. Ne considère pas l’aperçu comme une facture enregistrée. La valeur indicative d’un scénario ([[Tarif-et-valeur-indicative-des-heures]]) reste un rapport de planification distinct, hors taxes.
+La création atomique d’un brouillon avec réservation est disponible après confirmation avec Comptabilité écriture : voir [[Brouillons-de-factures-depuis-les-heures]]. Le calcul seul reste sans écriture. Ne considère pas l’aperçu comme une facture enregistrée. La valeur indicative d’un scénario ([[Tarif-et-valeur-indicative-des-heures]]) reste un rapport de planification distinct, hors taxes.
 
 ## Installation
 
-La [[Mise-a-jour]] habituelle suffit. Aucune migration, variable de configuration ou dépendance supplémentaire. Aucun serveur utilisateur n’est mis à jour automatiquement par la publication. Windows reste un client de ton serveur; les essais Chromium automatisés ne remplacent pas les essais physiques Windows, Safari/iPhone et Proxmox.
+La [[Mise-a-jour]] habituelle suffit. La création avec réservation applique les migrations décrites dans [[Brouillons-de-factures-depuis-les-heures]]; aucune variable de configuration ou dépendance supplémentaire. Aucun serveur utilisateur n’est mis à jour automatiquement par la publication. Windows reste un client de ton serveur; les essais Chromium automatisés ne remplacent pas les essais physiques Windows, Safari/iPhone et Proxmox.
 
 ## Références visuelles
 

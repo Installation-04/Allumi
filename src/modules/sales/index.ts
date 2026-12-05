@@ -15,4 +15,4 @@ export { recurringSources, createRecurringPlan, getRecurringPlan, listRecurringP
 export { recurringDate, recurringDueDate, RECURRING_INTERVALS } from "./domain/recurring";
 
 export { DOCUMENT_TEXT_LIMIT, templateText, parseHourlyRate, hourlyRateText, renderDocumentTemplate } from "./domain/document-template";
-export { previewInvoiceWithin } from './service/preview';
+export { previewInvoiceWithin, saveReviewedInvoiceWithin } from './service/preview';

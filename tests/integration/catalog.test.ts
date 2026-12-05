@@ -448,7 +448,7 @@ it("protects client document capabilities, signed metadata and external audit wi
 it('keeps time entries tenant-scoped, audited, revisioned and restricted to Accounting',async()=>{
  const [table]=await q<{enabled:boolean;forced:boolean}>("SELECT relrowsecurity AS enabled,relforcerowsecurity AS forced FROM pg_class WHERE oid='time_entry'::regclass");expect(table).toEqual({enabled:true,forced:true});
  const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename='time_entry' AND permissive='RESTRICTIVE'");expect(policies).toHaveLength(4);for(const p of policies)expect(`${p.qual}${p.with_check}`).toContain('accounting');
- expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgrelid='time_entry'::regclass")).toHaveLength(2);
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgrelid='time_entry'::regclass")).toHaveLength(3);
  expect((await q<{ok:boolean}>("SELECT has_table_privilege('allumi_app','time_entry','TRUNCATE') AS ok"))[0]?.ok).toBe(false);
  const [guard]=await q<{definer:boolean;public_execute:boolean;config:string[]}>("SELECT prosecdef AS definer,has_function_privilege('public',oid,'EXECUTE') AS public_execute,proconfig AS config FROM pg_proc WHERE oid='time_entry_guard()'::regprocedure");expect(guard).toMatchObject({definer:false,public_execute:false});expect(guard?.config).toContain('search_path=pg_catalog, public');
 });
@@ -480,4 +480,14 @@ it('restricts the project client read-lock capability without changing Contacts 
  const [fn]=await q<{definer:boolean;volatility:string;config:string[];public_execute:boolean;app_execute:boolean;owner:string}>("SELECT prosecdef AS definer,provolatile AS volatility,proconfig AS config,has_function_privilege('public',oid,'EXECUTE') AS public_execute,has_function_privilege('allumi_app',oid,'EXECUTE') AS app_execute,pg_get_userbyid(proowner) AS owner FROM pg_proc WHERE proname='project_lock_customer'");
  expect(fn).toMatchObject({definer:true,volatility:'v',public_execute:false,app_execute:true,config:['search_path=pg_catalog, public']});expect(fn?.owner).not.toBe('allumi_app');
  const [policy]=await q<{qual:string}>("SELECT qual FROM pg_policies WHERE tablename='contact' AND policyname='module_update'");expect(policy?.qual).toContain("'contacts'::text");expect(policy?.qual).toContain("'write'::text");
+});
+
+it('preserves tenant-scoped time invoice snapshots, release-only links and privileged trigger guards',async()=>{
+ for(const table of ['project_time_invoice','project_time_invoice_source']){
+  expect((await q<{del:boolean;trunc:boolean}>("SELECT has_table_privilege('allumi_app',$1,'DELETE') AS del,has_table_privilege('allumi_app',$1,'TRUNCATE') AS trunc",[table]))[0]).toEqual({del:false,trunc:false});
+  expect(await q("SELECT tgname FROM pg_trigger WHERE tgrelid=$1::regclass AND tgdeferrable AND tginitdeferred AND NOT tgisinternal",[table])).toHaveLength(1);
+  const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename=$1 AND permissive='RESTRICTIVE'",[table]);expect(policies).toHaveLength(3);for(const p of policies){expect(`${p.qual}${p.with_check}`).toContain('accounting');expect(`${p.qual}${p.with_check}`).toContain('sales');}
+ }
+ const f=await q<{prosecdef:boolean;config:string[];public_execute:boolean}>("SELECT prosecdef,proconfig AS config,has_function_privilege('public',oid,'EXECUTE') AS public_execute FROM pg_proc WHERE proname IN ('project_time_invoice_time_guard','project_time_invoice_document_guard','project_time_invoice_linked')");expect(f).toHaveLength(3);for(const r of f)expect(r).toEqual({prosecdef:true,config:['search_path=pg_catalog, public'],public_execute:false});
+ expect(await q("SELECT conname FROM pg_constraint WHERE conname IN ('project_time_invoice_invoice_fkey','project_time_invoice_project_fkey','project_time_invoice_source_time_fkey','project_time_invoice_source_batch_fkey','project_time_invoice_source_company_id_time_entry_id_key')")).toHaveLength(5);
 });

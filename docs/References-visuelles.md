@@ -910,3 +910,15 @@ Voir [[Apercu-de-facture-des-heures]], sur des données fictives.
 ![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-en-dark-desktop.png)
 
 ![Aperçu fiscal des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/apercu-facture-heures-en-dark-mobile.png)
+
+## Brouillon depuis les heures réservées
+
+Voir [[Brouillons-de-factures-depuis-les-heures]], sur des données fictives.
+
+![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-desktop.png)
+
+![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-mobile.png)
+
+![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-en-dark-desktop.png)
+
+![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-en-dark-mobile.png)
