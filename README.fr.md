@@ -431,6 +431,14 @@ Les sauvegardes chiffrées, la restauration, les journaux d’opérations et les
 
 <img src="docs/images/apercu-facture-heures-mobile.png" alt="Aperçu fiscal des heures sélectionnées" width="412">
 
+### Créer un brouillon depuis les heures
+
+[Confirme un aperçu des heures](docs/Brouillons-de-factures-depuis-les-heures.md) pour créer un brouillon et réserver atomiquement les saisies. La ligne est figée; supprimer le brouillon libère les heures et garde l’historique. Validation et annulation conservent les réservations. Aucune écriture avant validation.
+
+![Créer un brouillon depuis les heures](docs/images/heures-brouillon-desktop.png)
+
+<img src="docs/images/heures-brouillon-mobile.png" alt="Créer un brouillon depuis les heures" width="412">
+
 ## Documentation et contribution
 
 - **Prendre en main l’application :** [guide utilisateur](docs/Guide-utilisateur.md), [wiki GitHub](https://github.com/Installation-04/Allumi/wiki) et [FAQ](docs/FAQ.md).

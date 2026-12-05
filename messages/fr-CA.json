@@ -953,7 +953,12 @@
       "invalid": "Vérifie la période, les dates et la sélection de 1 à 100 saisies distinctes.",
       "amount": "Le tarif et le montant arrondi doivent être supérieurs à zéro et respecter les bornes des factures.",
       "stale": "Le projet ou les heures ont changé. Recharge la page et vérifie ta sélection.",
-      "customer": "Associe un client actif au projet avant de préparer cet aperçu."
+      "customer": "Associe un client actif au projet avant de préparer cet aperçu.",
+      "review": "Aperçu modifié, expiré ou indisponible pour ce compte. Recalcule-le.",
+      "confirm": "Confirme l’aperçu et la réservation des heures.",
+      "reserved": "Une saisie est déjà réservée par un autre brouillon ou une facture. Recharge la sélection.",
+      "deleted": "Ce brouillon a été supprimé. Recalcule un aperçu avant de recréer une facture.",
+      "frozen": "Ce brouillon réserve des heures; supprime-le et refais l’aperçu pour changer son contenu."
     }
   },
   "settingsPage": {
@@ -4270,7 +4275,7 @@
   },
   "projectInvoice": {
     "title": "Aperçu de facture des heures",
-    "intro": "Sélectionne des saisies facturables liées au projet et confirme le tarif, le compte et les taxes pour préparer un aperçu. Aucune facture ni réservation d’heures n’est créée. Les saisies peuvent déjà avoir été facturées ailleurs.",
+    "intro": "Sélectionne des saisies facturables disponibles dans Allumi et vérifie le tarif, le compte et les taxes. L’aperçu seul ne crée rien; sa confirmation crée un brouillon et réserve les heures sélectionnées. Les saisies peuvent déjà avoir été facturées ailleurs.",
     "back": "Retour au projet",
     "from": "Du",
     "to": "Au",
@@ -4297,9 +4302,12 @@
     "total": "Total avec taxes (CAD)",
     "perLine": "Règle de l’entreprise : arrondi des taxes par ligne.",
     "perDocument": "Règle de l’entreprise : arrondi des taxes par document.",
-    "resultHint": "Aperçu au moment du calcul, sans numéro de facture, écriture, envoi ou réservation. Vérifie le contenu et les taxes. La création d’un brouillon depuis ces heures n’est pas encore disponible.",
+    "resultHint": "Vérifie le client, la description, les montants et les taxes. La confirmation crée uniquement un brouillon, sans validation comptable ni envoi. L’aperçu est valable 30 minutes; les changements de données ou de taxes imposent un nouveau calcul.",
     "hasMore": "Plus de 100 saisies : les 100 premières sont affichées. Réduis la période pour consulter les suivantes.",
     "empty": "Aucune saisie facturable liée dans cette période.",
-    "period": "Période des heures : du {from} au {to} inclus."
+    "period": "Période des heures : du {from} au {to} inclus.",
+    "createDraft": "Créer le brouillon et réserver les heures",
+    "confirmCreate": "Je confirme cet aperçu et la réservation de ces heures pour ce brouillon.",
+    "frozenHint": "Ce brouillon réserve des heures et sa ligne est figée. Pour modifier le tarif, les dates ou le contenu, supprime le brouillon puis prépare un nouvel aperçu. La suppression libère les heures; la validation et l’annulation de la facture les conservent réservées."
   }
 }

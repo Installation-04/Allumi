@@ -3,10 +3,12 @@ import { useActionState, useState } from 'react';
 import { useTranslations } from '@/platform/i18n/client';
 import { formatMoney, type Locale } from '@/modules/ledger/client';
 import { projectBudgetDuration } from '@/modules/projects/client';
-import { Field, SelectField, StateError, SubmitButton } from '@/app/_components/ui';
+import { ActionForm, Field, SelectField, StateError, SubmitButton } from '@/app/_components/ui';
 import { FOCUS } from '@/app/_components/focus';
+import type { FormState } from '@/app/_lib/form-state';
 import type { PreviewState } from './actions';
-export function TimeInvoiceForm({ action, projectRevision, code, from, to, today, rows, accounts, codes, locale }: {
+export function TimeInvoiceForm({ action, projectRevision, code, from, to, today, rows, accounts, codes, locale, createAction }: {
+  createAction?: (previous:FormState,form:FormData)=>Promise<FormState>;
   action: (previous: PreviewState, form: FormData) => Promise<PreviewState>; projectRevision: number; code: string;
   from: string; to: string; today: string; rows: { id: string; revision: number; date: string; minutes: number }[];
   accounts: { value: string; label: string }[]; codes: { value: string; label: string }[]; locale: Locale;
@@ -26,5 +28,5 @@ export function TimeInvoiceForm({ action, projectRevision, code, from, to, today
     <SelectField name="accountId" label={t('account')} options={[{ value: '', label: t('choose') }, ...accounts]}/>
     <SelectField name="taxCodeId" label={t('taxCode')} options={[{ value: '', label: t('choose') }, ...codes]}/>
     <SubmitButton pendingLabel={t('calculating')}>{t('calculate')}</SubmitButton>
-  </form>{r && <section role="status" aria-label={t('result')} className="space-y-4 rounded-xl border p-4 sm:p-6"><h2 className="text-xl font-semibold">{t('result')}</h2><p>{r.customer} — {r.code}</p><p className="whitespace-pre-wrap break-words">{r.description}</p><p>{t('selectedSummary', { count: r.count, duration: projectBudgetDuration(BigInt(r.minutes), locale, false) })}</p><p>{t('rate')}: <strong>{money(r.hourlyRateCents)}</strong></p><p>{t('period', { from: r.from, to: r.to })}</p><p>{t('dates', { issue: r.issueDate, due: r.dueDate })}</p><p>{t('lineHint')}</p><dl className="space-y-3 tabular-nums">{[[t('subtotal'), r.subtotalCents], ...r.taxes.map(tax => [tax.code, tax.amountCents]), [t('total'), r.totalCents]].map(([label, value], i) => <div key={i} className={`flex flex-wrap justify-between gap-3 ${i === r.taxes.length + 1 ? 'border-t pt-3 font-bold' : ''}`}><dt>{label}</dt><dd>{money(value!)}</dd></div>)}</dl><p className="text-sm">{t(r.rounding === 'PER_LINE' ? 'perLine' : 'perDocument')}</p><p className="text-sm">{t('resultHint')}</p></section>}</div>;
+  </form>{r && <section role="status" aria-label={t('result')} className="space-y-4 rounded-xl border p-4 sm:p-6"><h2 className="text-xl font-semibold">{t('result')}</h2><p>{r.customer} — {r.code}</p><p className="whitespace-pre-wrap break-words">{r.description}</p><p>{t('selectedSummary', { count: r.count, duration: projectBudgetDuration(BigInt(r.minutes), locale, false) })}</p><p>{t('rate')}: <strong>{money(r.hourlyRateCents)}</strong></p><p>{t('period', { from: r.from, to: r.to })}</p><p>{t('dates', { issue: r.issueDate, due: r.dueDate })}</p><p>{t('lineHint')}</p><dl className="space-y-3 tabular-nums">{[[t('subtotal'), r.subtotalCents], ...r.taxes.map(tax => [tax.code, tax.amountCents]), [t('total'), r.totalCents]].map(([label, value], i) => <div key={i} className={`flex flex-wrap justify-between gap-3 ${i === r.taxes.length + 1 ? 'border-t pt-3 font-bold' : ''}`}><dt>{label}</dt><dd>{money(value!)}</dd></div>)}</dl><p className="text-sm">{t(r.rounding === 'PER_LINE' ? 'perLine' : 'perDocument')}</p><p className="text-sm">{t('resultHint')}</p>{createAction&&r.reviewToken&&<ActionForm key={r.reviewToken} action={createAction} label={t('createDraft')} variant="primary"><input type="hidden" name="reviewToken" value={r.reviewToken}/><label className="flex min-h-11 items-start gap-3"><input className={`mt-1 h-5 w-5 shrink-0 ${FOCUS}`} type="checkbox" name="confirmed" value="yes" required/><span>{t('confirmCreate')}</span></label></ActionForm>}</section>}</div>;
 }

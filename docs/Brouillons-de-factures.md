@@ -50,3 +50,5 @@ Un [[Devis]] accepté peut créer un brouillon avec ses lignes et son client. Le
 Un modèle de [[Factures-recurrentes]] crée des brouillons sur confirmation pour ses échéances dues. Le brouillon conserve son client source et un lien vers le calendrier. Sa suppression conserve l’échéance comme traitée, sans régénération automatique.
 
 [[Apercu-de-facture-des-heures]] : sélection explicite de 1 à 100 saisies facturables liées, tarif confirmé, compte de revenu et code fiscal, puis aperçu exact selon le moteur Ventes. Révisions et droits modulaires vérifiés, sans notes internes ni création de facture ou réservation; aucun statut d’heures non facturées.
+
+Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillon après confirmation de l’aperçu, avec réservation atomique des saisies et ligne figée. La suppression du brouillon libère les heures et conserve l’historique; validation et annulation les gardent réservées. Ventes et Comptabilité écriture requis pour créer/supprimer; aucune écriture avant validation.

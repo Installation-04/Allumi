@@ -11,7 +11,7 @@ export async function DraftEditor({ params, id }: { params: Promise<{ companyId:
   const { company, actor, locale } = await loadCompany(params);
   if (!can(company, "sales.manage") || (id && !validId(id))) notFound();
   const draft = id ? await getDraft(actor, id) : null;
-  if (id && !draft) notFound();
+  if (id && (!draft||draft.fromTime)) notFound();
   const options = await getDraftOptions(actor);
   const t = await getTranslations("sales"), e = await getTranslations("estimates"), r = await getTranslations("recurring");
   return <section className="max-w-4xl space-y-5"><Link className="inline-flex min-h-11 items-center underline" href={`/c/${company.id}/factures`}>{t("back")}</Link><h1 className="text-2xl font-semibold">{t(id ? "edit" : "new")}</h1><p>{t("intro")}</p>{options.truncated && <p role="status">{t("optionsLimit")}</p>}{(!options.contacts.length || !options.accounts.length || !options.codes.length) && <p role="status">{t("setupHint")}</p>}

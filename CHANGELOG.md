@@ -4,6 +4,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Création confirmée d’un brouillon depuis les heures sélectionnées, aperçu signé valable trente minutes, contrôles de révisions/taxes et clé idempotente.
+- Réservations atomiques et instantanés audités : ligne figée, protection des saisies même sans accès Ventes, libération lors de la suppression du brouillon; validation et annulation gardent les heures réservées.
+- Confirmation FR/EN, sombre et mobile, guide et captures; deux migrations ajoutent les liens, gardes SQL et contrôles différés, sans nouvelle dépendance.
+
 ## [0.4.0-alpha.118] - 2026-12-05
 
 - Assistant d’aperçu fiscal des heures sélectionnées par projet : tarif CAD confirmé, compte de revenu, code fiscal et moteur de calcul des factures, sans création de document ni réservation.
