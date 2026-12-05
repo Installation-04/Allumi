@@ -96,3 +96,5 @@ La [[Copie-imprimable-des-documents]] télécharge le contenu publié et la sign
 [[Budgets-des-projets]] : objectifs revenus/charges par période fixe de 1 à 366 jours, vide distinct de zéro, réel classé jusqu’à aujourd’hui et écarts neutres sans prorata. Scénarios, révisions/audit, archives lisibles, CSV et impression de synthèse; sans coût des heures, engagements ou marge complète.
 
 [[Objectifs-de-temps-des-projets]] : objectifs facturables/non facturables facultatifs sur les scénarios de projet, réalisé des saisies explicitement liées à leur date jusqu’à aujourd’hui, écarts h:mm et exports/impression de synthèse. Comptabilité lecture/écriture, révision partagée et aucun coût horaire ou mouvement financier automatique.
+
+[[Tarif-et-valeur-indicative-des-heures]] : tarif horaire facultatif du scénario, valeur hors taxes des minutes facturables liées et écarts entre montants arrondis. Révision partagée, Comptabilité lecture/écriture, CSV privé et impression; sans statut de facturation ni création de facture ou écriture.

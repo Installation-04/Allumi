@@ -4234,5 +4234,31 @@
     "billableTarget": "Planned billable time",
     "nonBillableTarget": "Planned non-billable time",
     "inputHint": "Integer minutes or h:mm (e.g. 90 or 1:30). Blank = undefined, 0 = explicit zero. Maximum: 1,000,000 hours per target; decimal hours are refused."
+  },
+  "projectBudgetValue": {
+    "title": "Indicative billable time value",
+    "scope": "Pretax estimate at the current scenario rate, using only billable minutes linked to the project. Entries may already have been invoiced: their billing status is not tracked here. No invoice, receivable or ledger entry is created.",
+    "rounding": "Minutes × rate / 60, rounded to the nearest cent (half cents up) on each total. The variance subtracts the two displayed values. Current links and rate can change a past estimate.",
+    "period": "Period: {from} through {to}, inclusive; actuals through {asOf} (Toronto).",
+    "rate": "Reference rate (CAD/hour)",
+    "rateInput": "Reference hourly rate (CAD)",
+    "rateHint": "Optional: blank = undefined, 0 = explicit zero rate. At most two decimals, up to CAD 1 trillion per hour. Pretax estimate only.",
+    "plannedTime": "Planned billable time (h:mm)",
+    "actualTime": "Actual billable time (h:mm)",
+    "measure": "Measure",
+    "planned": "Indicative planned (CAD)",
+    "actual": "Indicative actuals (CAD)",
+    "difference": "Indicative variance (CAD)",
+    "billableValue": "Pretax estimate",
+    "undefined": "Undefined",
+    "missingRate": "Set a rate under “Edit planned time” to calculate this estimate. A blank rate is not zero.",
+    "export": "Export indicative value CSV",
+    "project": "Project",
+    "scenario": "Scenario",
+    "from": "Period start",
+    "to": "Period end",
+    "asOf": "Toronto cutoff",
+    "actualTo": "Actual window end",
+    "future": "Entirely future period, no entries included"
   }
 }

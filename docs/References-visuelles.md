@@ -886,3 +886,15 @@ Voir [[Objectifs-de-temps-des-projets]]. Durées exactes et objectifs séparés 
 ![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-en-dark-desktop.png)
 
 ![Temps prévu et réalisé](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/budget-temps-en-dark-mobile.png)
+
+## Tarif et valeur indicative des heures
+
+Voir [[Tarif-et-valeur-indicative-des-heures]], sur des données fictives.
+
+![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-desktop.png)
+
+![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-mobile.png)
+
+![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-en-dark-desktop.png)
+
+![Valeur indicative des heures](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/valeur-heures-en-dark-mobile.png)

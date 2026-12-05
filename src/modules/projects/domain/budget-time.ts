@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { toCsv, csvFormatFor, type CsvCell } from '@/modules/reports/client';
-import type { Locale } from '@/modules/ledger/client';
+import { MAX_LINE_CENTS,type Locale } from '@/modules/ledger/client';
 import type { ProjectBudgetReport } from './budgets';
 
 /** One million hours per target, independent of the number of contributors. */
@@ -8,6 +8,8 @@ export const MAX_PROJECT_BUDGET_MINUTES = 60000000n;
 export const projectBudgetTimeValues = z.object({
   billableMinutes: z.bigint().min(0n).max(MAX_PROJECT_BUDGET_MINUTES).nullable(),
   nonBillableMinutes: z.bigint().min(0n).max(MAX_PROJECT_BUDGET_MINUTES).nullable(),
+  // Omission preserves the rate for callers that only edit duration targets.
+  hourlyRateCents: z.bigint().min(0n).max(MAX_LINE_CENTS).nullable().optional(),
 });
 export type ProjectBudgetTimeValues = z.infer<typeof projectBudgetTimeValues>;
 /** Integer minutes or h:mm; an empty target is not an explicit zero. */

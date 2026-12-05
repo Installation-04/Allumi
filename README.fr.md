@@ -396,6 +396,14 @@ Captures réelles de l’application avec des données fictives; les vues mobile
 
 <img src="docs/images/budget-temps-mobile.png" alt="Temps prévu et réalisé sur téléphone" width="412">
 
+### Valeur indicative des heures facturables
+
+[Définis un tarif de référence et estime la valeur des heures](docs/Tarif-et-valeur-indicative-des-heures.md) : tarif horaire CAD facultatif, arrondi exact sur les minutes, prévu/réalisé indicatifs, CSV privé et impression/PDF. Estimation hors taxes, sans facture ni statut d’heures non facturées.
+
+![Valeur indicative du temps](docs/images/valeur-heures-desktop.png)
+
+<img src="docs/images/valeur-heures-mobile.png" alt="Valeur indicative du temps sur téléphone" width="412">
+
 ## Choisissez votre accès
 
 | Accès | Comment l’utiliser |

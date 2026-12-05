@@ -2288,5 +2288,67 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.117": {
+    "fr-CA": {
+      "title": "Tarif de référence et valeur indicative des heures",
+      "added": [
+        {
+          "text": "Renseignez un tarif horaire CAD facultatif dans le formulaire du temps prévu. Un tarif vide reste distinct de zéro.",
+          "guide": "Tarif-et-valeur-indicative-des-heures"
+        },
+        {
+          "text": "Consultez les valeurs prévues et réalisées des minutes facturables, avec CSV privé et impression/PDF. Estimation hors taxes, sans création de facture.",
+          "guide": "Tarif-et-valeur-indicative-des-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les calculs restent exacts en cents : chaque total est arrondi une fois et l’écart soustrait les valeurs affichées. Tarif, durées et objectifs financiers partagent la même révision."
+        }
+      ],
+      "fixed": [
+        {
+          "text": "Mise à jour de sécurité des composants de lancement de processus, avec correctifs pour Windows. Les dépendances serveur et client sont verrouillées sur cross-spawn 7.1.2.",
+          "guide": "Mise-a-jour"
+        }
+      ],
+      "installation": [
+        {
+          "text": "Migration additive d’un tarif nullable et de sa garde. Aucun tarif existant n’est déduit; pas de dépendance, variable nouvelle ou changement automatique des contrats.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Reference rate and indicative time value",
+      "added": [
+        {
+          "text": "Set an optional CAD hourly rate in the planned-time form. An undefined rate remains distinct from zero.",
+          "guide": "Tarif-et-valeur-indicative-des-heures"
+        },
+        {
+          "text": "View planned and actual values of billable minutes, with private CSV and print/PDF. Pretax estimate only, without creating an invoice.",
+          "guide": "Tarif-et-valeur-indicative-des-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Calculations stay exact in cents: each total is rounded once and the variance subtracts the displayed values. Rate, durations and financial targets share the same revision."
+        }
+      ],
+      "fixed": [
+        {
+          "text": "Security update for process-launch components, including Windows fixes. Server and client dependencies now lock cross-spawn 7.1.2.",
+          "guide": "Mise-a-jour"
+        }
+      ],
+      "installation": [
+        {
+          "text": "An additive migration introduces a nullable rate and its guard. No existing rate is inferred; no new dependency, variable or automatic contract change.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }
