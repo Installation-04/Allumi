@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.120] - 2026-12-06
+
 - État des heures réservées visible dans le carnet et la fiche, avec Comptabilité lecture même sans Ventes, sans révéler de détail de facture.
 - Commandes de modification/suppression masquées sur une fiche réservée et refus explicite des anciens formulaires, avec vérification sous verrou et gardes SQL conservées.
 - Interface FR/EN, sombre et mobile, guides et captures; migration de capacité booléenne limitée au tenant, sans nouvelle table, colonne ou dépendance. CSV, impression et totaux de durées inchangés.
