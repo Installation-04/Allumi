@@ -2498,5 +2498,51 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.121": {
+    "fr-CA": {
+      "title": "Factures de temps : contribution du projet automatique",
+      "added": [
+        {
+          "text": "Valider une facture issue du temps rattache son écriture au projet actif d’origine et alimente les rapports et budgets, sans classement manuel initial.",
+          "guide": "Factures-de-temps-et-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les contre-passations suivent le classement courant à leur date; les doubles validations et les reclassements manuels ultérieurs sont préservés. Les factures déjà validées ne sont pas reprises.",
+          "guide": "Factures-de-temps-et-projets"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Une migration ajoute un trigger et une fonction sans exécution directe applicative, sans nouvelle table, colonne, dépendance ou réglage. Ventes et Comptabilité écriture restent nécessaires; un projet archivé refuse la validation entière.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Time invoices: automatic project contribution",
+      "added": [
+        {
+          "text": "Posting a time-derived invoice assigns its journal entry to the original active project and updates project reports and budgets without an initial manual classification.",
+          "guide": "Factures-de-temps-et-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Reversals follow the current classification on their own date; repeated postings and later manual reclassification remain safe. Previously posted invoices are not backfilled.",
+          "guide": "Factures-de-temps-et-projets"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "A migration adds a trigger and a function without direct application execution, with no new table, column, dependency or setting. Sales and Accounting write access remain required; an archived project refuses the whole posting.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }

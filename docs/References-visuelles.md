@@ -934,3 +934,15 @@ Voir [[Heures-reservees-dans-le-carnet]], sur des données fictives.
 ![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-en-dark-desktop.png)
 
 ![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-en-dark-mobile.png)
+
+## Factures de temps et projets
+
+Voir [[Factures-de-temps-et-projets]] pour le rattachement automatique après validation.
+
+![Contribution après validation](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-mobile.png" alt="Contribution après validation sur mobile" width="412">
+
+![Project contribution in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-en-dark-mobile.png" alt="Project contribution on mobile in English" width="412">

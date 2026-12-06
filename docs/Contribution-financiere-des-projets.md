@@ -52,3 +52,5 @@ La mise à jour ajoute une table de classement analytique et ses gardes, sans mo
 Captures réelles de l’interface, centrées sur le rapport et utilisant uniquement des données fictives.
 
 Pour comparer le réel à des objectifs de période, ouvre [[Budgets-des-projets]]. Le réel y est arrêté à aujourd’hui et les objectifs ne sont pas proratisés; les budgets d’entreprise restent distincts.
+
+[[Factures-de-temps-et-projets]] : les nouvelles validations de factures issues du temps classent leur écriture au projet de provenance actif, avec Ventes et Comptabilité écriture; les contre-passations héritent du classement courant. Aucun rattrapage des anciennes factures ni extension des droits.

@@ -105,3 +105,5 @@ Les [[Contrats-et-signatures]] utilisent Ventes : lecture pour les documents et 
 Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillon après confirmation de l’aperçu, avec réservation atomique des saisies et ligne figée. La suppression du brouillon libère les heures et conserve l’historique; validation et annulation les gardent réservées. Ventes et Comptabilité écriture requis pour créer/supprimer; aucune écriture avant validation.
 
 [[Heures-reservees-dans-le-carnet]] affiche la réservation dans le carnet et la fiche, même sans Ventes. La fiche masque les commandes indisponibles et une action périmée reçoit un refus explicite. Aucune donnée de facture supplémentaire; CSV/impression et totaux de durées conservés.
+
+[[Factures-de-temps-et-projets]] : les nouvelles validations de factures issues du temps classent leur écriture au projet de provenance actif, avec Ventes et Comptabilité écriture; les contre-passations héritent du classement courant. Aucun rattrapage des anciennes factures ni extension des droits.

@@ -4,6 +4,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Affectation automatique de l’écriture d’une nouvelle facture issue du temps au projet actif de provenance, atomique avec la validation et auditée.
+- Rapports et budgets du projet alimentés après validation, contre-passations héritées à leur date, réessais idempotents et reclassement manuel conservé; aucune reprise des anciennes factures.
+- Contrôle comptable anticipé et volet de validation masqué sans droits; interface FR/EN, mobile et sombre, guides/captures et migration trigger-only sans nouvelle table ou configuration.
+
 ## [0.4.0-alpha.120] - 2026-12-06
 
 - État des heures réservées visible dans le carnet et la fiche, avec Comptabilité lecture même sans Ventes, sans révéler de détail de facture.

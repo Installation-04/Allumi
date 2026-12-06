@@ -36,7 +36,7 @@ L’historique des réservations et les instantanés restent audités après la 
 
 La création ne génère aucune écriture comptable, créance, numéro définitif, facture envoyée ou paiement. Utilise la validation habituelle de [[Brouillons-de-factures]] après révision; l’envoi reste explicite dans [[Envoi-des-factures]].
 
-La validation ne classe pas automatiquement l’écriture dans la contribution analytique du projet. Pour l’inclure dans ce rapport, utilise le classement explicite de [[Classement-des-projets-depuis-le-journal]] si tu disposes des droits requis.
+Depuis alpha.121, les nouvelles validations rattachent automatiquement l’écriture au projet de provenance actif : voir [[Factures-de-temps-et-projets]]. Les factures déjà validées ne sont pas reprises; le classement explicite de [[Classement-des-projets-depuis-le-journal]] reste disponible.
 
 Après validation, les heures restent réservées et protégées. L’**annulation** comptable de la facture conserve aussi ces réservations : elle ne réactive pas silencieusement des heures qui pourraient être facturées deux fois. La libération contrôlée après annulation reste hors de ce parcours; ne considère pas une annulation comme une autorisation de refacturer automatiquement.
 

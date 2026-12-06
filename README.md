@@ -462,3 +462,11 @@ Source documentation and screenshots live in [`docs/`](docs/). Suggestions, fixe
 ## License
 
 Allumi is released under the [MIT license](LICENSE). It does not replace professional accounting or tax advice; check the rules and rates that apply to your situation.
+
+### Time invoices and project financials
+
+Posting a time-derived invoice assigns its journal to the original active project. Project reports and budgets include the posted revenue; reversals follow the original classification. [Guide](docs/Factures-de-temps-et-projets.md).
+
+![Time invoices and project financials](docs/images/facture-temps-projet-desktop.png)
+
+<img src="docs/images/facture-temps-projet-mobile.png" alt="Time invoices and project financials — mobile" width="412">
