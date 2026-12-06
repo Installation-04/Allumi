@@ -154,3 +154,4 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Tarif-et-valeur-indicative-des-heures]] — tarif de référence et estimation hors taxes des minutes facturables.
 - [[Apercu-de-facture-des-heures]] — sélection explicite et aperçu fiscal sans création de facture.
 - [[Brouillons-de-factures-depuis-les-heures]] — confirmation, réservations et suppression des brouillons.
+- [[Heures-reservees-dans-le-carnet]] — état visible et actions adaptées sans révéler les factures.

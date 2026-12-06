@@ -439,6 +439,14 @@ Les sauvegardes chiffrées, la restauration, les journaux d’opérations et les
 
 <img src="docs/images/heures-brouillon-mobile.png" alt="Créer un brouillon depuis les heures" width="412">
 
+### Voir les heures réservées dans le carnet
+
+[Reconnais les heures réservées](docs/Heures-reservees-dans-le-carnet.md), y compris avec Comptabilité lecture sans Ventes. La fiche masque les actions indisponibles et refuse clairement un ancien formulaire. Aucun détail de facture révélé; totaux, CSV et impression conservés.
+
+![Voir les heures réservées dans le carnet](docs/images/temps-reserves-desktop.png)
+
+<img src="docs/images/temps-reserves-mobile.png" alt="Voir les heures réservées dans le carnet" width="412">
+
 ## Documentation et contribution
 
 - **Prendre en main l’application :** [guide utilisateur](docs/Guide-utilisateur.md), [wiki GitHub](https://github.com/Installation-04/Allumi/wiki) et [FAQ](docs/FAQ.md).

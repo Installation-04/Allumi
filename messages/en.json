@@ -912,7 +912,8 @@
       "filters": "Check filters and a period of at most 366 days ending no later than today.",
       "limit": "The result is too large. Narrow the filters.",
       "exportLimit": "Narrow the filters to at most 5,000 entries for export.",
-      "printLimit": "Narrow the filters to at most 1,000 entries to print a complete copy."
+      "printLimit": "Narrow the filters to at most 1,000 entries to print a complete copy.",
+      "reserved": "This time is reserved by a draft or invoice. Reload the entry; the draft must be deleted with the required access to release the time."
     },
     "project": {
       "invalid": "Check the project code, name, description and customer.",
@@ -4031,7 +4032,11 @@
     "printLimits": "Up to 1,000 entries across all filtered pages, including internal notes. Exact h:mm durations; no invoice, payroll or journal entry is created. Data is read only on opening or reloading.",
     "registeredProject": "Registered project code",
     "registeredHint": "Optional. Enter an exact registry code. The project name is copied when linked; its existing label stays unchanged while the link is retained.",
-    "unlinkConfirm": "I confirm unlinking the registered project if I clear its code. The free-text label will be preserved."
+    "unlinkConfirm": "I confirm unlinking the registered project if I clear its code. The free-text label will be preserved.",
+    "reserved": "Reserved time",
+    "reservationTitle": "Entry reservation",
+    "reservationHint": "This entry is reserved by a draft or invoice and cannot be edited or deleted. A member with Sales and Accounting write access can delete the draft to release the time. Posting and voiding the invoice keep the reservation.",
+    "reservationScope": "This state shows no invoice details and is not a payment status. An entry without a reservation may still have been invoiced elsewhere."
   },
   "projects": {
     "customer": "Linked customer",

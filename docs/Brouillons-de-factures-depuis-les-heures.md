@@ -57,3 +57,5 @@ La [[Mise-a-jour]] habituelle s’applique; publier une version ne modifie pas t
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-en-dark-mobile.png" alt="Reserved time draft on mobile in English" width="412">
 
 Captures réelles sur des données fictives : 2:30 sélectionnées, tarif de 100 CAD/h, TPS/TVQ, total de 287,44 CAD, brouillon non validé.
+
+[[Heures-reservees-dans-le-carnet]] affiche la réservation dans le carnet et la fiche, même sans Ventes. La fiche masque les commandes indisponibles et une action périmée reçoit un refus explicite. Aucune donnée de facture supplémentaire; CSV/impression et totaux de durées conservés.

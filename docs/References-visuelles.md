@@ -922,3 +922,15 @@ Voir [[Brouillons-de-factures-depuis-les-heures]], sur des données fictives.
 ![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-en-dark-desktop.png)
 
 ![Brouillon et heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/heures-brouillon-en-dark-mobile.png)
+
+## Réservations visibles dans le carnet
+
+Voir [[Heures-reservees-dans-le-carnet]], sur des données fictives.
+
+![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-desktop.png)
+
+![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-mobile.png)
+
+![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-en-dark-desktop.png)
+
+![Heures réservées](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/temps-reserves-en-dark-mobile.png)
