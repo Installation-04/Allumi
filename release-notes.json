@@ -2454,5 +2454,49 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.120": {
+    "fr-CA": {
+      "title": "Réservations visibles dans le carnet",
+      "added": [
+        {
+          "text": "Repérez les heures réservées dans le carnet et leur fiche avec Comptabilité lecture, même sans accès à Ventes. Aucun numéro, montant ou client de facture n’est révélé.",
+          "guide": "Heures-reservees-dans-le-carnet"
+        }
+      ],
+      "improved": [
+        {
+          "text": "La fiche masque modification/suppression pour les heures réservées; les formulaires périmés reçoivent un refus clair après vérification sous verrou."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Une migration ajoute une capacité de lecture booléenne limitée au tenant. Aucune table, colonne ou dépendance nouvelle; formats CSV/impression et totaux conservés.",
+          "guide": "Heures-reservees-dans-le-carnet"
+        }
+      ]
+    },
+    "en": {
+      "title": "Visible time reservations",
+      "added": [
+        {
+          "text": "See reserved time in the log and entry details with Accounting read, even without Sales access. No invoice number, amount or customer is exposed.",
+          "guide": "Heures-reservees-dans-le-carnet"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Entry details hide edit/delete controls for reserved time; outdated forms receive a clear refusal after a check under the row lock."
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "A migration adds a tenant-scoped boolean read capability. No new table, column or dependency; CSV/print formats and totals are preserved.",
+          "guide": "Heures-reservees-dans-le-carnet"
+        }
+      ]
+    }
   }
 }

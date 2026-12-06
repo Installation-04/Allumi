@@ -440,6 +440,14 @@ Encrypted backups, restoration, operation logs and administration roles are cove
 
 <img src="docs/images/heures-brouillon-en-dark-mobile.png" alt="Create a draft from selected time" width="412">
 
+### See reserved time without invoice access
+
+[Recognize reserved time in the log](docs/Heures-reservees-dans-le-carnet.md), including with Accounting read and no Sales access. Reserved entries hide edit/delete controls and outdated forms receive a clear refusal. No invoice details are exposed; duration totals, CSV and print formats are preserved.
+
+![See reserved time without invoice access](docs/images/temps-reserves-en-dark-desktop.png)
+
+<img src="docs/images/temps-reserves-en-dark-mobile.png" alt="See reserved time without invoice access" width="412">
+
 ## Documentation and contributing
 
 Most detailed guides are currently in French; the app interface supports both English and French. A [French version of this page](README.fr.md) is also available.

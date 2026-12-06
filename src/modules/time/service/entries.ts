@@ -17,7 +17,7 @@ function dto(row:{id:string;workDate:Date;projectId:string|null;linkedProject:{c
 }
 export async function getTimeEntry(actor:CompanyContext,id:string) {
   if(!UUID.test(id))throw new AppError("time.notFound");
-  return withCompany(actor,async tx=>{await requireRole(tx,"time.read");const row=await tx.timeEntry.findFirst({where:{companyId:actor.companyId,id},select});if(!row)throw new AppError("time.notFound");return dto(row);});
+  return withCompany(actor,async tx=>{await requireRole(tx,"time.read");const row=await tx.timeEntry.findFirst({where:{companyId:actor.companyId,id},select});if(!row)throw new AppError("time.notFound");return {...dto(row),reserved:await reservation(tx,actor,id)};});
 }
 export async function createTimeEntry(actor:CompanyContext,input:TimeInput) {
   const data=valid(input),{date,...fields}=data;
@@ -28,10 +28,14 @@ async function projectName(tx:Tx,actor:CompanyContext,id:string|null|undefined,f
  const row=await tx.project.findFirst({where:{companyId:actor.companyId,id},select:{name:true,status:true}});
  if(!row)throw new AppError('project.notFound');if(row.status!=='ACTIVE')throw new AppError('project.archived');return row.name;
 }
+async function reservation(tx:Tx,actor:CompanyContext,id:string):Promise<boolean>{
+ const [r]=await tx.$queryRaw<{reserved:boolean}[]>`SELECT time_entry_reserved(${actor.companyId}::uuid,${id}::uuid) AS reserved`;
+ return r?.reserved===true;
+}
 async function lock(tx:Tx,actor:CompanyContext,id:string,revision:number) {
   if(!UUID.test(id)||!Number.isSafeInteger(revision)||revision<1||revision>=2147483647)throw new AppError("time.invalid");
   const [r]=await tx.$queryRaw<{revision:number;date:string;projectId:string|null;project:string}[]>`SELECT revision,to_char(work_date,'YYYY-MM-DD') AS date,project_id AS "projectId",project FROM time_entry WHERE company_id=${actor.companyId}::uuid AND id=${id}::uuid FOR UPDATE`;
-  if(!r)throw new AppError("time.notFound");if(r.revision!==revision)throw new AppError("time.stale");return r;
+  if(!r)throw new AppError("time.notFound");if(r.revision!==revision)throw new AppError("time.stale");if(await reservation(tx,actor,id))throw new AppError("time.reserved");return r;
 }
 export async function updateTimeEntry(actor:CompanyContext,id:string,revision:number,input:TimeInput,unlinkConfirmed=false) {
   const {date,...fields}=valid(input);
@@ -49,11 +53,12 @@ export async function getTimeLog(actor:CompanyContext,input:TimeFilters,options:
     const [r]=await tx.$queryRaw<{rows:TimeEntry[];count:string;page:string;pages:string;billable:string;nonbillable:string}[]>`
       WITH filtered AS (SELECT t.*,p.code AS project_code FROM time_entry t LEFT JOIN project p ON p.company_id=t.company_id AND p.id=t.project_id WHERE t.company_id=${actor.companyId}::uuid AND t.work_date BETWEEN ${filters.from}::date AND ${filters.to}::date AND (${filters.usage}='ALL' OR t.usage=${filters.usage}) AND position(lower(${filters.project}) in lower(t.project))>0 AND (${filters.projectCode??''}='' OR p.code=${filters.projectCode??''})),
       summary AS(SELECT count(*) AS n,coalesce(sum(minutes) FILTER(WHERE usage='BILLABLE'),0) AS billable,coalesce(sum(minutes) FILTER(WHERE usage='NON_BILLABLE'),0) AS nonbillable FROM filtered),
-      paging AS(SELECT *,least(${filters.page}::bigint,greatest(1,(n+${TIME_PAGE_SIZE-1})/${TIME_PAGE_SIZE})) AS page,greatest(1,(n+${TIME_PAGE_SIZE-1})/${TIME_PAGE_SIZE}) AS pages FROM summary)
+      paging AS(SELECT *,least(${filters.page}::bigint,greatest(1,(n+${TIME_PAGE_SIZE-1})/${TIME_PAGE_SIZE})) AS page,greatest(1,(n+${TIME_PAGE_SIZE-1})/${TIME_PAGE_SIZE}) AS pages FROM summary),
+      selected AS MATERIALIZED(SELECT id,company_id,work_date,created_at,project_id,project_code,project,person,task,notes,usage,minutes,revision FROM filtered ORDER BY work_date DESC,created_at DESC,id DESC LIMIT ${complete?limit+1:TIME_PAGE_SIZE} OFFSET (SELECT CASE WHEN ${complete} THEN 0 ELSE (page-1)*${TIME_PAGE_SIZE} END FROM paging))
       SELECT n::text AS count,page::text,pages::text,billable::text,nonbillable::text,
-       coalesce((SELECT jsonb_agg(detail ORDER BY detail.date DESC,detail.created DESC,detail.id DESC) FROM(SELECT id,to_char(work_date,'YYYY-MM-DD') AS date,created_at AS created,project_id AS "projectId",project_code AS "projectCode",project,person,task,notes,usage,minutes AS "minutes",revision FROM filtered ORDER BY work_date DESC,created_at DESC,id DESC LIMIT ${complete?limit+1:TIME_PAGE_SIZE} OFFSET (CASE WHEN ${complete} THEN 0 ELSE (page-1)*${TIME_PAGE_SIZE} END))detail),'[]'::jsonb) AS rows FROM paging`;
+       coalesce((SELECT jsonb_agg(detail ORDER BY detail.date DESC,detail.created DESC,detail.id DESC) FROM(SELECT id,to_char(work_date,'YYYY-MM-DD') AS date,created_at AS created,project_id AS "projectId",project_code AS "projectCode",project,person,task,notes,usage,minutes AS "minutes",revision,CASE WHEN ${complete} THEN NULL::boolean ELSE time_entry_reserved(company_id,id) END AS reserved FROM selected)detail),'[]'::jsonb) AS rows FROM paging`;
     if(!r||![r.count,r.page,r.pages].every(v=>Number.isSafeInteger(Number(v))))throw new AppError("time.limit");
     if(complete&&Number(r.count)>limit)throw new AppError(options.forPrint?"time.printLimit":"time.exportLimit");
-    return {filters,rows:r.rows.map(row=>({id:row.id,date:row.date,projectId:row.projectId,projectCode:row.projectCode,project:row.project,person:row.person,task:row.task,notes:row.notes,usage:row.usage,minutes:row.minutes,revision:row.revision})),count:Number(r.count),page:Number(r.page),pageCount:Number(r.pages),billableMinutes:BigInt(r.billable),nonBillableMinutes:BigInt(r.nonbillable)};
+    return {filters,rows:r.rows.map(row=>({id:row.id,date:row.date,projectId:row.projectId,projectCode:row.projectCode,project:row.project,person:row.person,task:row.task,notes:row.notes,usage:row.usage,minutes:row.minutes,revision:row.revision,...(typeof row.reserved==='boolean'?{reserved:row.reserved}:{})})),count:Number(r.count),page:Number(r.page),pageCount:Number(r.pages),billableMinutes:BigInt(r.billable),nonBillableMinutes:BigInt(r.nonbillable)};
   });
 }

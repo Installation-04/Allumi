@@ -7,7 +7,7 @@ export const TIME_USES=["BILLABLE","NON_BILLABLE"] as const;
 const line=(min:number,max:number)=>z.string().refine(s=>!/[\p{Cc}\p{Zl}\p{Zp}]/u.test(s)).transform(s=>s.trim()).refine(s=>[...s].length>=min&&[...s].length<=max);
 export const entryInput=z.object({date:z.string().refine(isValidIsoDate),project:line(0,120),projectId:z.uuid().nullable().optional(),person:line(1,80),task:line(1,200),notes:line(0,200),usage:z.enum(TIME_USES),minutes:z.number().int().min(1).max(MAX_ENTRY_MINUTES)}).refine(v=>!!v.projectId||v.project.length>0);
 export type TimeInput=z.infer<typeof entryInput>;
-export type TimeEntry=TimeInput&{id:string;revision:number;projectCode?:string|null};
+export type TimeEntry=TimeInput&{id:string;revision:number;projectCode?:string|null;reserved?:boolean};
 export type TimeFilters={from:string;to:string;project:string;usage:"ALL"|typeof TIME_USES[number];page:number;projectCode?:string};
 /** h:mm and integer minutes are exact. Decimal hours are refused. */
 export function parseDuration(value:string):number|null{

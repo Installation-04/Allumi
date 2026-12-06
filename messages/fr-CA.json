@@ -912,7 +912,8 @@
       "filters": "Vérifie les filtres et une période de 366 jours maximum jusqu’à aujourd’hui.",
       "limit": "Le résultat est trop grand. Réduis les filtres.",
       "exportLimit": "Réduis les filtres à 5 000 saisies maximum pour exporter.",
-      "printLimit": "Réduis les filtres à 1 000 saisies maximum pour imprimer la copie complète."
+      "printLimit": "Réduis les filtres à 1 000 saisies maximum pour imprimer la copie complète.",
+      "reserved": "Ces heures sont réservées par un brouillon ou une facture. Recharge la fiche; un brouillon doit être supprimé avec les droits requis pour libérer les heures."
     },
     "project": {
       "invalid": "Vérifie le code, le nom, la description et le client du projet.",
@@ -4031,7 +4032,11 @@
     "printLimits": "Jusqu’à 1 000 saisies, toutes les pages filtrées et les notes internes incluses. Durées exactes en h:mm; aucune facture, paie ou écriture créée. Copie relue seulement à l’ouverture ou au rechargement.",
     "registeredProject": "Code du projet enregistré",
     "registeredHint": "Facultatif. Saisis un code exact du registre. Le nom du projet est repris au rattachement; son ancien libellé reste conservé tant que le lien ne change pas.",
-    "unlinkConfirm": "Je confirme le détachement du projet enregistré si je vide son code. Le libellé libre restera conservé."
+    "unlinkConfirm": "Je confirme le détachement du projet enregistré si je vide son code. Le libellé libre restera conservé.",
+    "reserved": "Heures réservées",
+    "reservationTitle": "Réservation de la saisie",
+    "reservationHint": "Cette saisie est réservée par un brouillon ou une facture. Elle ne peut être modifiée ni supprimée. Un membre disposant de Ventes et Comptabilité en écriture peut supprimer le brouillon pour libérer les heures. La validation et l’annulation de facture conservent la réservation.",
+    "reservationScope": "Cet état ne montre aucun détail de facture et ne constitue pas un statut de paiement. L’absence de réservation ne prouve pas que les heures n’ont jamais été facturées ailleurs."
   },
   "projects": {
     "customer": "Client lié",
