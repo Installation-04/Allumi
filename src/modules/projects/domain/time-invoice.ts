@@ -24,6 +24,7 @@ export function projectInvoiceDecimal(cents: bigint) {
 }
 /** Plain strings across the server action boundary; no internal time text. */
 export type ProjectInvoicePreview = {
+  reviewToken?: string;
   code: string; customer: string; description: string; count: number; minutes: string;
   from: string; to: string; issueDate: string; dueDate: string; hourlyRateCents: string;
   subtotalCents: string; taxCents: string; totalCents: string;

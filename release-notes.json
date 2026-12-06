@@ -2402,5 +2402,57 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.119": {
+    "fr-CA": {
+      "title": "Brouillons et réservation des heures",
+      "added": [
+        {
+          "text": "Confirmez l’aperçu des heures pour créer un brouillon et réserver les saisies dans une seule transaction. Ventes et Comptabilité écriture requis.",
+          "guide": "Brouillons-de-factures-depuis-les-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "L’aperçu signé expire après trente minutes; révisions, taxes et montants sont revérifiés, et une nouvelle tentative renvoie le même brouillon."
+        }
+      ],
+      "fixed": [
+        {
+          "text": "La ligne et les heures réservées sont protégées. Supprimer le brouillon libère les liens avec historique conservé; validation et annulation conservent les réservations."
+        }
+      ],
+      "installation": [
+        {
+          "text": "Deux migrations ajoutent les réservations, instantanés, RLS, audit et gardes différées. Aucune nouvelle dépendance ni variable de configuration.",
+          "guide": "Brouillons-de-factures-depuis-les-heures"
+        }
+      ]
+    },
+    "en": {
+      "title": "Draft invoices and time reservations",
+      "added": [
+        {
+          "text": "Confirm the time preview to create one draft and reserve its entries in one transaction. Sales and Accounting write access required.",
+          "guide": "Brouillons-de-factures-depuis-les-heures"
+        }
+      ],
+      "improved": [
+        {
+          "text": "The signed preview expires after thirty minutes; revisions, taxes and amounts are rechecked, and retries return the same draft."
+        }
+      ],
+      "fixed": [
+        {
+          "text": "The invoice line and reserved time are protected. Deleting the draft releases links while preserving history; posting and voiding keep reservations."
+        }
+      ],
+      "installation": [
+        {
+          "text": "Two migrations add reservations, snapshots, RLS, audit and deferred guards. No new dependencies or configuration variables.",
+          "guide": "Brouillons-de-factures-depuis-les-heures"
+        }
+      ]
+    }
   }
 }

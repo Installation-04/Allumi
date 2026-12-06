@@ -953,7 +953,12 @@
       "invalid": "Check the period, dates and selection of 1 to 100 distinct entries.",
       "amount": "The rate and rounded amount must be greater than zero and within invoice limits.",
       "stale": "The project or time entries changed. Reload the page and review your selection.",
-      "customer": "Link an active customer to the project before preparing this preview."
+      "customer": "Link an active customer to the project before preparing this preview.",
+      "review": "This preview was altered, expired or belongs to another account. Calculate it again.",
+      "confirm": "Confirm the preview and time reservation.",
+      "reserved": "An entry is already reserved by another draft or invoice. Reload the selection.",
+      "deleted": "This draft was deleted. Calculate a new preview before creating another invoice.",
+      "frozen": "This draft reserves time; delete it and prepare a new preview to change its content."
     }
   },
   "settingsPage": {
@@ -4270,7 +4275,7 @@
   },
   "projectInvoice": {
     "title": "Time invoice preview",
-    "intro": "Select billable entries linked to this project and confirm the rate, account and taxes to prepare a preview. No invoice or time reservation is created. Entries may already have been invoiced elsewhere.",
+    "intro": "Select billable entries available in Allumi and review the rate, account and taxes. Previewing creates nothing; confirmation creates a draft and reserves the selected time. Entries may already have been invoiced elsewhere.",
     "back": "Back to project",
     "from": "From",
     "to": "Through",
@@ -4297,9 +4302,12 @@
     "total": "Total with tax (CAD)",
     "perLine": "Company setting: taxes rounded per line.",
     "perDocument": "Company setting: taxes rounded per document.",
-    "resultHint": "Preview at calculation time, with no invoice number, posting, delivery or reservation. Review the content and taxes. Creating a draft from these entries is not available yet.",
+    "resultHint": "Review the customer, description, amounts and taxes. Confirmation creates only a draft, without posting or delivery. The preview is valid for 30 minutes; data or tax changes require a new calculation.",
     "hasMore": "More than 100 entries: only the first 100 are shown. Narrow the period to view later entries.",
     "empty": "No linked billable entries in this period.",
-    "period": "Time period: {from} through {to}, inclusive."
+    "period": "Time period: {from} through {to}, inclusive.",
+    "createDraft": "Create draft and reserve time",
+    "confirmCreate": "I confirm this preview and reserve this time for the draft.",
+    "frozenHint": "This draft reserves time and its line is fixed. To change the rate, dates or content, delete the draft and prepare a new preview. Deletion releases time; posting and voiding the invoice keep it reserved."
   }
 }

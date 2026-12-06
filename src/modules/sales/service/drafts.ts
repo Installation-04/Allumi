@@ -46,7 +46,8 @@ export async function getDraft(actor: CompanyContext, id: string) {
     const customer = await tx.contact.findFirst({ where: { companyId: actor.companyId, id: row.contactId }, select: { displayName: true } });
     const taxes = await tx.tax.findMany({ where: { companyId: actor.companyId, id: { in: row.taxes.map(t => t.taxId) } }, select: { id: true, code: true } });
     if (await lock(tx, actor, id, false) !== revision) continue;
-    return { id: row.id, sourceEstimate: row.sourceEstimate, recurringOccurrence: row.recurringOccurrence ? {planId:row.recurringOccurrence.planId,scheduledDate:iso(row.recurringOccurrence.scheduledDate)} : null, revision, customer: customer?.displayName ?? "", contactId: row.contactId, issueDate: iso(row.issueDate), dueDate: row.dueDate ? iso(row.dueDate) : "", reference: row.reference ?? "", memo: row.memo ?? "", taxRounding: row.taxRounding, locale: row.locale, subtotalCents: row.subtotalCents, taxTotalCents: row.taxTotalCents, totalCents: row.totalCents, lines: row.lines.map(l => ({ itemId: l.itemId ?? "", description: l.description, quantity: l.quantity.toString(), unitPrice: l.unitPrice.toString(), accountId: l.accountId, taxCodeId: l.taxCodeId ?? "", amountCents: l.amountCents })), taxes: row.taxes.map(t => ({ id: t.taxId, code: taxes.find(tax => tax.id === t.taxId)?.code ?? "", amountCents: t.amountCents })) };
+    const [origin]=await tx.$queryRaw<{linked:boolean}[]>`SELECT project_time_invoice_linked(${actor.companyId}::uuid,${id}::uuid) AS linked`;
+    return { fromTime:origin?.linked===true, id: row.id, sourceEstimate: row.sourceEstimate, recurringOccurrence: row.recurringOccurrence ? {planId:row.recurringOccurrence.planId,scheduledDate:iso(row.recurringOccurrence.scheduledDate)} : null, revision, customer: customer?.displayName ?? "", contactId: row.contactId, issueDate: iso(row.issueDate), dueDate: row.dueDate ? iso(row.dueDate) : "", reference: row.reference ?? "", memo: row.memo ?? "", taxRounding: row.taxRounding, locale: row.locale, subtotalCents: row.subtotalCents, taxTotalCents: row.taxTotalCents, totalCents: row.totalCents, lines: row.lines.map(l => ({ itemId: l.itemId ?? "", description: l.description, quantity: l.quantity.toString(), unitPrice: l.unitPrice.toString(), accountId: l.accountId, taxCodeId: l.taxCodeId ?? "", amountCents: l.amountCents })), taxes: row.taxes.map(t => ({ id: t.taxId, code: taxes.find(tax => tax.id === t.taxId)?.code ?? "", amountCents: t.amountCents })) };
     }
     throw new AppError("sales.stale");
   });
@@ -60,6 +61,7 @@ export async function saveDraftWithin(tx: Tx, actor: CompanyContext, input: unkn
   const data = parsed.data;
     await requireRole(tx,"sales.manage");
     if (id && await lock(tx, actor, id, true) !== data.revision) throw new AppError("sales.stale");
+    if(id){const [r]=await tx.$queryRaw<{linked:boolean}[]>`SELECT project_time_invoice_linked(${actor.companyId}::uuid,${id}::uuid) AS linked`;if(r?.linked)throw new AppError('projectInvoice.frozen');}
     const previous = id ? await tx.salesDocument.findFirstOrThrow({ where: { companyId: actor.companyId, id } }) : null;
     if(previous) {
       const source = await tx.salesEstimate.findFirst({where:{companyId:actor.companyId,convertedInvoiceId:id}});
@@ -110,6 +112,13 @@ export async function prepareSalesDraft(tx: Tx, actor: CompanyContext, data: Ret
 export async function deleteDraft(actor: CompanyContext, id: string, revision: string) {
   return run(actor, true, async tx => {
     if (!revision || await lock(tx, actor, id, true) !== revision) throw new AppError("sales.stale");
+    const [origin]=await tx.$queryRaw<{linked:boolean}[]>`SELECT project_time_invoice_linked(${actor.companyId}::uuid,${id}::uuid) AS linked`;
+    if(origin?.linked){
+      await requireRole(tx,'time.manage');await requireRole(tx,'project.manage');
+      const batch=await tx.projectTimeInvoice.findFirstOrThrow({where:{companyId:actor.companyId,invoiceId:id,status:'ACTIVE'}});
+      await tx.projectTimeInvoice.update({where:{id:batch.id,companyId:actor.companyId},data:{status:'DRAFT_DELETED',invoiceId:null}});
+      await tx.projectTimeInvoiceSource.updateMany({where:{companyId:actor.companyId,batchId:batch.id},data:{timeEntryId:null}});
+    }
     const quotes=await tx.$queryRaw<{id:string}[]>`SELECT id FROM sales_estimate WHERE company_id=${actor.companyId}::uuid AND converted_invoice_id=${id}::uuid FOR UPDATE`;
     if(quotes[0])await tx.salesEstimate.update({where:{companyId:actor.companyId,id:quotes[0].id},data:{status:"ACCEPTED",convertedInvoiceId:null,convertedAt:null}});
     const occurrences=await tx.$queryRaw<{id:string}[]>`SELECT id FROM sales_recurring_occurrence WHERE company_id=${actor.companyId}::uuid AND invoice_id=${id}::uuid FOR UPDATE`;
