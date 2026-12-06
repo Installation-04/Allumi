@@ -4313,6 +4313,6 @@
     "period": "Période des heures : du {from} au {to} inclus.",
     "createDraft": "Créer le brouillon et réserver les heures",
     "confirmCreate": "Je confirme cet aperçu et la réservation de ces heures pour ce brouillon.",
-    "frozenHint": "Ce brouillon réserve des heures et sa ligne est figée. Pour modifier le tarif, les dates ou le contenu, supprime le brouillon puis prépare un nouvel aperçu. La suppression libère les heures; la validation et l’annulation de la facture les conservent réservées."
+    "frozenHint": "Ce brouillon réserve des heures et sa ligne est figée. Pour modifier le tarif, les dates ou le contenu, supprime le brouillon puis prépare un nouvel aperçu. La suppression libère les heures; la validation et l’annulation de la facture les conservent réservées. À la validation, l’écriture sera automatiquement rattachée au projet d’origine; le projet doit être actif. Ventes et Comptabilité en écriture sont nécessaires. Les factures déjà validées ne sont pas reclassées automatiquement."
   }
 }

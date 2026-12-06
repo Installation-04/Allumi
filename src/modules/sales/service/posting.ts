@@ -10,6 +10,7 @@ export async function postInvoice(actor: CompanyContext, id: string, revision: s
   try {
     return await withCompany(actor, async tx => {
       await requireRole(tx, "sales.manage");
+      await requireRole(tx, "entry.post");
       const locked = await tx.$queryRaw<{ revision: string }[]>`SELECT updated_at::text AS revision FROM sales_document WHERE company_id=${actor.companyId}::uuid AND id=${id}::uuid AND kind='INVOICE' FOR UPDATE`;
       if (!locked[0]) throw new AppError("sales.stale");
       await tx.$queryRaw`SELECT id FROM tax WHERE company_id=${actor.companyId}::uuid ORDER BY id FOR SHARE`;

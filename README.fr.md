@@ -461,3 +461,11 @@ Les guides sources et les captures sont conservés dans [`docs/`](docs/). Les pr
 ## Licence
 
 Allumi est distribué sous [licence MIT](LICENSE). Il ne remplace pas l’accompagnement d’un professionnel comptable ou fiscal; les règles et taux applicables restent à vérifier pour votre situation.
+
+### Factures de temps et contribution du projet
+
+La validation d’une facture issue du temps rattache son écriture au projet actif d’origine. Rapports et budgets incluent le revenu comptabilisé; les contre-passations suivent le classement original. [Guide](docs/Factures-de-temps-et-projets.md).
+
+![Factures de temps et contribution du projet](docs/images/facture-temps-projet-desktop.png)
+
+<img src="docs/images/facture-temps-projet-mobile.png" alt="Factures de temps et contribution du projet — mobile" width="412">

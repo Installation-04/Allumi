@@ -4313,6 +4313,6 @@
     "period": "Time period: {from} through {to}, inclusive.",
     "createDraft": "Create draft and reserve time",
     "confirmCreate": "I confirm this preview and reserve this time for the draft.",
-    "frozenHint": "This draft reserves time and its line is fixed. To change the rate, dates or content, delete the draft and prepare a new preview. Deletion releases time; posting and voiding the invoice keep it reserved."
+    "frozenHint": "This draft reserves time and its line is fixed. To change the rate, dates or content, delete the draft and prepare a new preview. Deletion releases time; posting and voiding the invoice keep it reserved. On posting, the journal entry will be assigned automatically to the original project; the project must be active. Sales and Accounting write access are required. Previously posted invoices are not reclassified automatically."
   }
 }
