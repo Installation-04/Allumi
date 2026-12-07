@@ -502,3 +502,9 @@ it('limits automatic time-invoice classification to a trigger-only posting capab
  expect(f).toMatchObject({result:'trigger',definer:true,config:['search_path=pg_catalog, public'],public_execute:false,app_execute:false});for(const guard of ['app_tenant_id()',"app_module_level('sales')","app_module_level('accounting')",'NEW.journal_entry_id','NEW.id'])expect(f?.definition).toContain(guard);
  const [t]=await q<{definition:string}>("SELECT pg_get_triggerdef(oid) AS definition FROM pg_trigger WHERE tgrelid='sales_document'::regclass AND tgname='project_time_invoice_posting_assignment'");expect(t?.definition).toContain('AFTER UPDATE OF status');expect(t?.definition).toContain('DRAFT');expect(t?.definition).toContain('POSTED');
 });
+
+it('limits time-credit classification to a trigger-only tenant-scoped snapshot capability',async()=>{
+ const [f]=await q<{result:string;definer:boolean;config:string[];public_execute:boolean;app_execute:boolean;definition:string}>("SELECT pg_get_function_result(oid) AS result,prosecdef AS definer,proconfig AS config,has_function_privilege('public',oid,'EXECUTE') AS public_execute,has_function_privilege('allumi_app',oid,'EXECUTE') AS app_execute,pg_get_functiondef(oid) AS definition FROM pg_proc WHERE oid='project_time_credit_posting_assignment()'::regprocedure");
+ expect(f).toMatchObject({result:'trigger',definer:true,config:['search_path=pg_catalog, public'],public_execute:false,app_execute:false});for(const guard of ['app_tenant_id()',"app_module_level('sales')","app_module_level('accounting')",'NEW.credited_document_id','FOR SHARE OF x','NEW.journal_entry_id'])expect(f?.definition).toContain(guard);
+ const [t]=await q<{definition:string}>("SELECT pg_get_triggerdef(oid) AS definition FROM pg_trigger WHERE tgrelid='sales_document'::regclass AND tgname='project_time_credit_posting_assignment'");expect(t?.definition).toContain('AFTER UPDATE OF status');expect(t?.definition).toContain('CREDIT_NOTE');
+});

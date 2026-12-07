@@ -2544,5 +2544,51 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.122": {
+    "fr-CA": {
+      "title": "Avoirs des factures de temps dans les projets",
+      "added": [
+        {
+          "text": "Les nouveaux avoirs des factures issues du temps reprennent le classement courant de la facture à leur validation et contribuent aux rapports et budgets du projet.",
+          "guide": "Avoirs-des-factures-de-temps-et-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "L’avoir garde son propre classement et sa contre-passation suit celui-ci. Un projet archivé refuse la validation entière; une source détachée ne donne aucun projet automatique. Les anciens avoirs et factures ordinaires ne sont pas repris.",
+          "guide": "Avoirs-des-factures-de-temps-et-projets"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Une migration ajoute un trigger et une fonction sans exécution directe applicative, sans nouvelle table, colonne, dépendance ou réglage. Ventes et Comptabilité écriture restent nécessaires.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Time invoice credits in project reports",
+      "added": [
+        {
+          "text": "New credits for time-derived invoices copy the invoice’s current classification on posting and contribute to project reports and budgets.",
+          "guide": "Avoirs-des-factures-de-temps-et-projets"
+        }
+      ],
+      "improved": [
+        {
+          "text": "The credit keeps its own classification and its reversal follows it. An archived project refuses the whole posting; an unclassified source receives no automatic project. Older credits and ordinary invoices are not backfilled.",
+          "guide": "Avoirs-des-factures-de-temps-et-projets"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "A migration adds a trigger and a function without direct application execution, with no new table, column, dependency or setting. Sales and Accounting write access remain required.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }
