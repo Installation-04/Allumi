@@ -40,3 +40,5 @@ La [[Mise-a-jour]] habituelle applique la migration. Windows reste un client; pu
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-en-dark-mobile.png" alt="Project contribution on mobile in English" width="412">
 
 Captures réelles de données fictives : deux heures et demie à 100 CAD donnent 250 CAD de revenu hors taxes après validation.
+
+[[Avoirs-des-factures-de-temps-et-projets]] : les nouveaux avoirs de factures issues du temps reprennent le classement courant source à leur validation puis gardent leur propre classement. Projet archivé : refus atomique; source détachée : pas de projet automatique. Les autres avoirs restent à classer manuellement.

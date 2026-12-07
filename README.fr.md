@@ -469,3 +469,11 @@ La validation d’une facture issue du temps rattache son écriture au projet ac
 ![Factures de temps et contribution du projet](docs/images/facture-temps-projet-desktop.png)
 
 <img src="docs/images/facture-temps-projet-mobile.png" alt="Factures de temps et contribution du projet — mobile" width="412">
+
+### Avoirs de factures de temps dans les projets
+
+Les nouveaux avoirs des factures issues du temps reprennent le classement courant de leur facture à la validation, puis gardent leur propre classement. Les avoirs partiels et leurs contre-passations alimentent les rapports et budgets. [Guide](docs/Avoirs-des-factures-de-temps-et-projets.md).
+
+![Avoirs de factures de temps dans les projets](docs/images/avoir-temps-projet-desktop.png)
+
+<img src="docs/images/avoir-temps-projet-mobile.png" alt="Avoirs de factures de temps dans les projets — mobile" width="412">

@@ -18,7 +18,7 @@ Seuls les projets actifs acceptent de nouveaux classements. Un projet archivé c
 
 Les dates **Du / Au**, inclusives, portent sur la date comptable de chaque écriture. La période ne peut pas dépasser 366 jours ni finir après aujourd’hui à Toronto. La première ouverture montre l’année courante; sélectionne une autre période si nécessaire.
 
-Une contre-passation hérite du classement actuel de son originale, mais compte à sa propre date. Exemple : une vente de février contre-passée en mars contribue négativement au rapport de mars, même si l’originale est hors période. On classe l’originale, jamais sa contre-passation directement. Les avoirs/crédits émis comme pièces distinctes restent des originales à classer séparément; ils ne suivent pas automatiquement une facture.
+Une contre-passation hérite du classement actuel de son originale, mais compte à sa propre date. Exemple : une vente de février contre-passée en mars contribue négativement au rapport de mars, même si l’originale est hors période. On classe l’originale, jamais sa contre-passation directement. Les avoirs/crédits émis comme pièces distinctes sont des originales indépendantes. Depuis alpha.122, les nouveaux avoirs des factures issues du temps reçoivent un classement initial selon [[Avoirs-des-factures-de-temps-et-projets]]; les autres restent à classer séparément. Aucun ne suit les reclassements ultérieurs de sa facture.
 
 Le classement est **courant**, pas reconstitué à une date historique. Reclasser une ancienne écriture peut donc changer un ancien rapport de projet, y compris pour une période comptable fermée. Cela ne rouvre pas cette période et ne change pas le grand livre, les taxes ou les états financiers. L’audit conserve les changements; il ne constitue pas une fonction de rapport analytique « tel qu’à la date ».
 
@@ -54,3 +54,5 @@ Captures réelles de l’interface, centrées sur le rapport et utilisant unique
 Pour comparer le réel à des objectifs de période, ouvre [[Budgets-des-projets]]. Le réel y est arrêté à aujourd’hui et les objectifs ne sont pas proratisés; les budgets d’entreprise restent distincts.
 
 [[Factures-de-temps-et-projets]] : les nouvelles validations de factures issues du temps classent leur écriture au projet de provenance actif, avec Ventes et Comptabilité écriture; les contre-passations héritent du classement courant. Aucun rattrapage des anciennes factures ni extension des droits.
+
+[[Avoirs-des-factures-de-temps-et-projets]] : les nouveaux avoirs de factures issues du temps reprennent le classement courant source à leur validation puis gardent leur propre classement. Projet archivé : refus atomique; source détachée : pas de projet automatique. Les autres avoirs restent à classer manuellement.

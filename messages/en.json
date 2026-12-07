@@ -1714,7 +1714,8 @@
     "applySource": "Apply to source invoice",
     "retainAvailable": "Keep available for refund",
     "applicationHint": "Application reduces the unpaid source balance. An available credit can also refer to a paid invoice; it is not applied automatically.",
-    "taxLine": "Tax"
+    "taxLine": "Tax",
+    "projectPostingHint": "For a credit linked to a time-derived invoice, posting copies the invoice’s current classification to an active project. The credit then keeps its own classification and does not follow later invoice reclassification. An unclassified source receives no automatic project assignment. An archived project refuses the whole posting; reactivate it before retrying."
   },
   "members": {
     "title": "Users and permissions",
@@ -4100,7 +4101,7 @@
     "title": "Posted project contribution",
     "printTitle": "Project contribution — print copy",
     "scope": "Management view using the current analytical classification of whole entries. Dates come from the ledger; reversals follow their original entry on their own date. Reclassification can change a past project report without changing accounts, taxes or journal entries.",
-    "limits": "One project per whole entry. Separate credit notes must be classified separately. No time valuation, budget, cash forecast, complete margin or automatic posting. Current classification, without reconstructing its historical state.",
+    "limits": "One project per whole entry. New credits for time invoices can copy the source classification on posting; other credits need separate classification. No time valuation, budget, cash forecast, complete margin or automatic posting. Current classification, without reconstructing its historical state.",
     "back": "Back to project",
     "backReport": "Back to contribution",
     "project": "Project",
@@ -4213,7 +4214,7 @@
     "print": "Print / PDF",
     "details": "View actual entries",
     "reload": "Reload budget",
-    "limits": "Summary of targets and classified actuals, without time valuation, cost allocation, automatic invoices, payroll or complete margin. Separate credit notes still need their own classification.",
+    "limits": "Summary of targets and classified actuals, without time valuation, cost allocation, automatic invoices, payroll or complete margin. New credits for time invoices can copy the source classification on posting; other credits need separate classification.",
     "project": "Project",
     "scenario": "Scenario",
     "asOf": "As of",

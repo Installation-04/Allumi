@@ -180,3 +180,5 @@
 - [[Heures-reservees-dans-le-carnet]] — état visible et actions adaptées sans révéler les factures.
 
 - [[Factures-de-temps-et-projets]]
+
+- [[Avoirs-des-factures-de-temps-et-projets]]

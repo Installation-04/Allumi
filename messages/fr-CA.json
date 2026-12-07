@@ -1714,7 +1714,8 @@
     "applySource": "Appliquer à la facture source",
     "retainAvailable": "Conserver disponible pour remboursement",
     "applicationHint": "L’application réduit le solde impayé de la facture. Un avoir disponible peut aussi concerner une facture déjà payée; il ne s’applique pas automatiquement.",
-    "taxLine": "Taxe"
+    "taxLine": "Taxe",
+    "projectPostingHint": "Pour un avoir lié à une facture issue du temps, la validation reprend le classement courant de la facture dans un projet actif. L’avoir garde ensuite son propre classement, sans suivre les reclassements futurs de la facture. Sans classement source, aucun projet n’est attribué automatiquement. Un projet archivé refuse toute la validation; réactivez-le avant de réessayer."
   },
   "members": {
     "title": "Utilisateurs et permissions",
@@ -4100,7 +4101,7 @@
     "title": "Contribution comptabilisée du projet",
     "printTitle": "Contribution du projet — copie imprimable",
     "scope": "Lecture de gestion selon le classement analytique actuel des écritures entières. Les dates sont celles du grand livre; les contre-passations suivent leur originale à leur propre date. Un reclassement peut modifier un ancien rapport de projet sans changer les comptes, taxes ou écritures.",
-    "limits": "Un seul projet par écriture entière. Les avoirs distincts restent à classer séparément. Ni valorisation des heures, budget, trésorerie, marge complète ou écriture automatique. Classement actuel, sans reconstruction historique à la date.",
+    "limits": "Un seul projet par écriture entière. Les nouveaux avoirs des factures de temps peuvent reprendre le classement source à leur validation; les autres restent à classer séparément. Ni valorisation des heures, budget, trésorerie, marge complète ou écriture automatique. Classement actuel, sans reconstruction historique à la date.",
     "back": "Retour au projet",
     "backReport": "Retour à la contribution",
     "project": "Projet",
@@ -4213,7 +4214,7 @@
     "print": "Impression / PDF",
     "details": "Voir les écritures du réel",
     "reload": "Recharger le budget",
-    "limits": "Synthèse des objectifs et du réel classé, sans valorisation des heures, ventilation des coûts, facture, paie ou marge complète automatique. Les avoirs distincts restent à classer séparément.",
+    "limits": "Synthèse des objectifs et du réel classé, sans valorisation des heures, ventilation des coûts, facture, paie ou marge complète automatique. Les nouveaux avoirs des factures de temps peuvent reprendre le classement source à leur validation; les autres restent à classer séparément.",
     "project": "Projet",
     "scenario": "Scénario",
     "asOf": "Arrêté au",

@@ -946,3 +946,15 @@ Voir [[Factures-de-temps-et-projets]] pour le rattachement automatique après va
 ![Project contribution in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/facture-temps-projet-en-dark-mobile.png" alt="Project contribution on mobile in English" width="412">
+
+## Avoirs des factures de temps et projets
+
+Voir [[Avoirs-des-factures-de-temps-et-projets]].
+
+![Contribution après un avoir](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/avoir-temps-projet-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/avoir-temps-projet-mobile.png" alt="Contribution après un avoir sur mobile" width="412">
+
+![Project credit contribution in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/avoir-temps-projet-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/avoir-temps-projet-en-dark-mobile.png" alt="Project credit contribution on mobile in English" width="412">

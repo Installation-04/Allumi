@@ -470,3 +470,11 @@ Posting a time-derived invoice assigns its journal to the original active projec
 ![Time invoices and project financials](docs/images/facture-temps-projet-desktop.png)
 
 <img src="docs/images/facture-temps-projet-mobile.png" alt="Time invoices and project financials — mobile" width="412">
+
+### Time invoice credits in project reports
+
+New credits for time-derived invoices copy the invoice’s current project classification on posting, then keep their own classification. Partial credits and their reversals update project reports and budget actuals. [Guide](docs/Avoirs-des-factures-de-temps-et-projets.md).
+
+![Time invoice credits in project reports](docs/images/avoir-temps-projet-desktop.png)
+
+<img src="docs/images/avoir-temps-projet-mobile.png" alt="Time invoice credits in project reports — mobile" width="412">
