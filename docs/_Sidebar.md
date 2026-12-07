@@ -182,3 +182,5 @@
 - [[Factures-de-temps-et-projets]]
 
 - [[Avoirs-des-factures-de-temps-et-projets]]
+
+- [[Registre-physique-des-stocks]]

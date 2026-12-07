@@ -2590,5 +2590,51 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.123": {
+    "fr-CA": {
+      "title": "Premier registre physique des stocks",
+      "added": [
+        {
+          "text": "Activez le suivi d’un article puis enregistrez des entrées/sorties exactes et des corrections par mouvement inverse. Consultez les quantités et exportez l’historique complet borné.",
+          "guide": "Registre-physique-des-stocks"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Unité fixe, stock négatif refusé, solde attendu et clés idempotentes protègent les mouvements. Droits Catalogue, interface FR/EN/mobile/sombre; aucune valorisation ou déduction automatique depuis les factures.",
+          "guide": "Registre-physique-des-stocks"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "La mise à jour ajoute deux tables avec RLS, gardes et audit et aligne le client Prisma. Aucune nouvelle dépendance/configuration; les articles existants restent non suivis tant que vous ne les activez pas.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "First physical inventory register",
+      "added": [
+        {
+          "text": "Enable tracking for an item, record exact receipts/issues and correct mistakes through inverse movements. View quantities and export a bounded complete history.",
+          "guide": "Registre-physique-des-stocks"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Fixed units, nonnegative stock, reviewed balances and idempotency keys protect movements. Catalogue permissions, English/French/mobile/dark UI; no valuation or automatic invoice movements.",
+          "guide": "Registre-physique-des-stocks"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "The update adds two tables with RLS, guards and audit and aligns the Prisma client. No new dependency/setting; existing items stay untracked until explicitly enabled.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }

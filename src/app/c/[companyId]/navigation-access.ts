@@ -25,6 +25,7 @@ export const ROUTE_ACCESS: Record<string, readonly Action[]> = {
   "releves-fournisseurs": ["ledger.read", "contact.read"],
   encaissements: ["sales.read", "ledger.read"],
   catalogue: ["catalog.read"],
+  stocks: ["catalog.read"],
   comptes: ["ledger.read"],
   budgets: ["ledger.read"],
   kilometrage: ["mileage.read"],
@@ -53,6 +54,7 @@ export const ROUTE_ACCESS: Record<string, readonly Action[]> = {
 
 const AREA_ACCESS: Partial<Record<Area, readonly Action[]>> = {
   projets: ["time.read"],
+  stocks: ["catalog.read"],
   ventes: ["sales.read"],
   banque: ["bank.read"],
   tresorerie: ["ledger.read"],

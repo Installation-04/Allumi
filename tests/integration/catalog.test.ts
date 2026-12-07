@@ -508,3 +508,10 @@ it('limits time-credit classification to a trigger-only tenant-scoped snapshot c
  expect(f).toMatchObject({result:'trigger',definer:true,config:['search_path=pg_catalog, public'],public_execute:false,app_execute:false});for(const guard of ['app_tenant_id()',"app_module_level('sales')","app_module_level('accounting')",'NEW.credited_document_id','FOR SHARE OF x','NEW.journal_entry_id'])expect(f?.definition).toContain(guard);
  const [t]=await q<{definition:string}>("SELECT pg_get_triggerdef(oid) AS definition FROM pg_trigger WHERE tgrelid='sales_document'::regclass AND tgname='project_time_credit_posting_assignment'");expect(t?.definition).toContain('AFTER UPDATE OF status');expect(t?.definition).toContain('CREDIT_NOTE');
 });
+
+it('keeps the physical stock register tenant-scoped, immutable and Catalogue-controlled',async()=>{
+ const r=await q<{name:string;rls:boolean;force:boolean}>("SELECT relname AS name,relrowsecurity AS rls,relforcerowsecurity AS force FROM pg_class WHERE relname IN ('stock_item','stock_movement')");expect(r).toHaveLength(2);for(const row of r)expect(row).toMatchObject({rls:true,force:true});
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('stock_item_guard','stock_item_audit','stock_movement_guard','stock_movement_audit')")).toHaveLength(4);
+ const [p]=await q("SELECT has_column_privilege('allumi_app','stock_item','id','UPDATE') AS lock,has_column_privilege('allumi_app','stock_item','unit','UPDATE') AS unit,has_table_privilege('allumi_app','stock_movement','UPDATE') AS update,has_table_privilege('allumi_app','stock_movement','DELETE') AS delete,has_function_privilege('public','stock_movement_guard()','EXECUTE') AS public_execute");expect(p).toEqual({lock:true,unit:false,update:false,delete:false,public_execute:false});
+ const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename IN ('stock_item','stock_movement') AND policyname LIKE 'module_%'");expect(policies).toHaveLength(5);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'catalog'");
+});

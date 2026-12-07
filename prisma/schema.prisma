@@ -300,6 +300,8 @@ model Instance {
 }
 
 model User {
+  createdStockItems StockItem[]
+  createdStockMovements StockMovement[]
   id              String    @id @default(uuid(7)) @db.Uuid
   /// Normalisé en minuscules (CHECK).
   email           String    @unique
@@ -409,6 +411,8 @@ model RateLimit {
 // ─────────────────────── Entreprise, membres (RLS) ───────────────────────
 
 model Company {
+  stockItems StockItem[]
+  stockMovements StockMovement[]
   contractTemplate ContractTemplate?
   clientDocuments ClientDocument[]
   clientDocumentDeliveries ClientDocumentDelivery[]
@@ -758,6 +762,7 @@ model Contact {
 }
 
 model Item {
+  stockProfile StockItem?
   id               String   @id @default(uuid(7)) @db.Uuid
   companyId        String   @map("company_id") @db.Uuid
   code             String?
@@ -2170,4 +2175,47 @@ model ProjectTimeInvoiceSource {
  @@unique([companyId,timeEntryId])
  @@unique([companyId,batchId,sourceEntryId])
  @@map("project_time_invoice_source")
+}
+
+model StockItem {
+  id          String          @id @default(uuid(7)) @db.Uuid
+  companyId   String          @map("company_id") @db.Uuid
+  itemId      String          @map("item_id") @db.Uuid
+  unit        String
+  createdById String          @map("created_by_id") @db.Uuid
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  company     Company         @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  item        Item            @relation(fields: [companyId, itemId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "stock_item_item_fkey")
+  createdBy   User            @relation(fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  movements   StockMovement[]
+
+  @@unique([companyId, id])
+  @@unique([companyId, itemId])
+  @@map("stock_item")
+}
+
+model StockMovement {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  companyId     String         @map("company_id") @db.Uuid
+  stockId       String         @map("stock_id") @db.Uuid
+  requestKey    String         @map("request_key") @db.Uuid
+  kind          String
+  workDate      DateTime       @map("work_date") @db.Date
+  delta         BigInt
+  balanceBefore BigInt         @map("balance_before")
+  reason        String
+  reversesId    String?        @map("reverses_id") @db.Uuid
+  createdById   String         @map("created_by_id") @db.Uuid
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  company       Company        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  stockItem     StockItem      @relation(fields: [companyId, stockId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "stock_movement_stock_fkey")
+  createdBy     User           @relation(fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reverses      StockMovement? @relation("StockReversal", fields: [companyId, reversesId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "stock_movement_reverses_fkey")
+  reversedBy    StockMovement? @relation("StockReversal")
+
+  @@unique([companyId, id])
+  @@unique([companyId, requestKey])
+  @@unique([companyId, reversesId])
+  @@index([companyId, stockId, workDate(sort: Desc), createdAt(sort: Desc), id(sort: Desc)], map: "stock_movement_company_stock_date_idx")
+  @@map("stock_movement")
 }

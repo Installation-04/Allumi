@@ -159,3 +159,5 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Factures-de-temps-et-projets]]
 
 - [[Avoirs-des-factures-de-temps-et-projets]]
+
+- [[Registre-physique-des-stocks]]

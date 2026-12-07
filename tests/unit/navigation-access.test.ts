@@ -87,3 +87,7 @@ it("requires sales and accounting, but not Contacts, for customer payment histor
   for(const moduleAccess of [{sales:"none"},{accounting:"none"}] as const)expect(canAccessRoute({role:"READ_ONLY",moduleAccess},route)).toBe(false);
  }
 });
+
+it('offers physical inventory to Catalogue-only members without financial permissions',()=>{
+ const member:AccessContext={role:'USER',moduleAccess:{catalog:'write',sales:'none',accounting:'none',taxes:'none',contacts:'none'}};expect(canAccessArea(member,'stocks')).toBe(true);expect(canAccessRoute(member,'stocks')).toBe(true);expect(canAccessRoute(member,'journal')).toBe(false);expect(canAccessArea({...member,moduleAccess:{catalog:'none'}},'stocks')).toBe(false);
+});

@@ -960,6 +960,20 @@
       "reserved": "Une saisie est déjà réservée par un autre brouillon ou une facture. Recharge la sélection.",
       "deleted": "Ce brouillon a été supprimé. Recalcule un aperçu avant de recréer une facture.",
       "frozen": "Ce brouillon réserve des heures; supprime-le et refais l’aperçu pour changer son contenu."
+    },
+    "stock": {
+      "confirm": "Confirmez explicitement cette opération physique.",
+      "invalid": "Vérifiez les champs, la date et le motif.",
+      "quantity": "Quantité invalide : positive, trois décimales au plus; pièces entières.",
+      "notFound": "Article ou suivi de stock introuvable.",
+      "enabled": "Cet article est déjà suivi. Rechargez sa fiche.",
+      "archived": "Réactivez l’article dans le catalogue avant un mouvement.",
+      "reversal": "Ce mouvement ne peut plus être annulé, ou il est lui-même une annulation.",
+      "request": "Cette demande a déjà été utilisée. Rechargez puis vérifiez le mouvement.",
+      "stale": "Le stock a changé. Rechargez la fiche et révisez le nouveau solde.",
+      "date": "La date ne peut précéder le dernier mouvement ni être future.",
+      "balance": "Le mouvement créerait un stock négatif ou dépasserait la limite.",
+      "limit": "Export limité à 5 000 mouvements."
     }
   },
   "settingsPage": {
@@ -1455,7 +1469,13 @@
       "kilometrage": "Carnet de kilométrage",
       "contrats": "Contrats et liens clients",
       "temps": "Carnet de temps",
-      "projets": "Registre de projets"
+      "projets": "Registre de projets",
+      "stocks": "Stocks"
+    },
+    "stocks": {
+      "title": "Stocks",
+      "description": "Registre physique manuel, indépendant des factures et de la comptabilité. Aucune valorisation ni écriture automatique.",
+      "planned": "Une unité fixe par article, aucun stock négatif. Dates non décroissantes par article, heure de l’Est. Historique immuable; correction par mouvement inverse confirmé. Aucun entrepôt multiple, coût, valorisation, commande ou mouvement automatique depuis les factures."
     }
   },
   "updates": {
@@ -4315,5 +4335,58 @@
     "createDraft": "Créer le brouillon et réserver les heures",
     "confirmCreate": "Je confirme cet aperçu et la réservation de ces heures pour ce brouillon.",
     "frozenHint": "Ce brouillon réserve des heures et sa ligne est figée. Pour modifier le tarif, les dates ou le contenu, supprime le brouillon puis prépare un nouvel aperçu. La suppression libère les heures; la validation et l’annulation de la facture les conservent réservées. À la validation, l’écriture sera automatiquement rattachée au projet d’origine; le projet doit être actif. Ventes et Comptabilité en écriture sont nécessaires. Les factures déjà validées ne sont pas reclassées automatiquement."
+  },
+  "stock": {
+    "title": "Stocks",
+    "detail": "Stock de l’article",
+    "scope": "Registre physique manuel, indépendant des factures et de la comptabilité. Aucune valorisation ni écriture automatique.",
+    "catalogue": "Ouvrir le catalogue",
+    "search": "Rechercher un article",
+    "includeArchived": "Inclure les articles archivés",
+    "truncated": "200 articles affichés au maximum; précisez la recherche.",
+    "empty": "Aucun article suivi. Ouvrez un article du catalogue pour activer son suivi.",
+    "limits": "Une unité fixe par article, aucun stock négatif. Dates non décroissantes par article, heure de l’Est. Historique immuable; correction par mouvement inverse confirmé. Aucun entrepôt multiple, coût, valorisation, commande ou mouvement automatique depuis les factures.",
+    "archived": "Archivé",
+    "archivedHint": "Article archivé : historique consultable. Réactivez-le dans le catalogue avant un mouvement.",
+    "untracked": "Cet article n’est pas encore suivi en stock.",
+    "enable": "Activer le suivi du stock",
+    "enableHint": "Le suivi commence à zéro. Choisissez une unité fixe, puis enregistrez une première entrée pour votre quantité d’ouverture. Aucun historique de facture n’est repris.",
+    "unit": "Unité",
+    "UNIT": "pièces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "mètres",
+    "balance": "Quantité disponible",
+    "count": "{count} mouvements enregistrés",
+    "new": "Enregistrer un mouvement",
+    "record": "Enregistrer le mouvement",
+    "kind": "Type de mouvement",
+    "RECEIPT": "Entrée / ajustement positif",
+    "ISSUE": "Sortie / ajustement négatif",
+    "REVERSAL": "Mouvement inverse",
+    "amount": "Quantité positive",
+    "wholeHint": "Nombre entier de pièces.",
+    "precisionHint": "Trois décimales au maximum, sans arrondi.",
+    "date": "Date du mouvement",
+    "reason": "Motif du mouvement",
+    "confirm": "Je confirme le mouvement physique et son effet sur le stock.",
+    "dateHint": "La date ne peut précéder le dernier mouvement ni être future. Un solde changé dans un autre onglet impose de recharger.",
+    "export": "Exporter les mouvements CSV",
+    "exportLimit": "Export complet limité à 5 000 mouvements.",
+    "back": "Retour aux stocks",
+    "delta": "Variation",
+    "before": "Avant",
+    "after": "Après",
+    "reverse": "Annuler par mouvement inverse",
+    "reverseHint": "Une annulation conserve l’original et ajoute sa quantité inverse une seule fois. Elle est refusée si le stock deviendrait négatif.",
+    "reversed": "Annulé par un mouvement inverse",
+    "noMoves": "Aucun mouvement. Le stock commence à zéro.",
+    "pages": "Pages des mouvements",
+    "page": "Page {page} sur {pages}",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "item": "Article",
+    "yes": "Oui",
+    "no": "Non"
   }
 }
