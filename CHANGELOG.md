@@ -4,6 +4,12 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.123] - 2026-12-06
+
+- Registre physique des stocks facultatif par article : unité fixe, quantités exactes, entrées/sorties motivées et corrections par inverse unique, avec audit et droits Catalogue.
+- Solde courant, recherche des articles suivis/archivés, historique paginé et CSV complet borné; refus des stocks négatifs, anciens formulaires et dates rétroactives, sans valorisation ni mouvement automatique depuis les factures.
+- Navigation et interface FR/EN, mobile et sombre, guides/README/captures; migration de deux tables tenant protégées, schéma/client Prisma alignés, aucune dépendance ou configuration supplémentaire.
+
 ## [0.4.0-alpha.122] - 2026-12-06
 
 - Classement initial automatique des nouveaux avoirs liés aux factures issues du temps selon le classement courant de la facture, dans la transaction de validation et sans suivi ultérieur.

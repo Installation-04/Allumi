@@ -7,6 +7,7 @@ export const NAVIGATION_GROUPS = {
   tresorerie: ["flux-tresorerie", "previsions-tresorerie"],
   kilometrage: ["kilometrage"],
   projets: ["projets", "temps"],
+  stocks: ["stocks"],
   rapports: ["budgets", "resultats", "bilan", "grand-livre", "releves-clients", "releves-fournisseurs", "age-clients", "age-fournisseurs", "sommaire-taxes"],
 } as const;
 

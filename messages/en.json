@@ -960,6 +960,20 @@
       "reserved": "An entry is already reserved by another draft or invoice. Reload the selection.",
       "deleted": "This draft was deleted. Calculate a new preview before creating another invoice.",
       "frozen": "This draft reserves time; delete it and prepare a new preview to change its content."
+    },
+    "stock": {
+      "confirm": "Explicitly confirm this physical operation.",
+      "invalid": "Check the fields, date and reason.",
+      "quantity": "Use a positive quantity with at most three decimal places; pieces must be whole.",
+      "notFound": "Item or stock tracking not found.",
+      "enabled": "This item is already tracked. Reload its details.",
+      "archived": "Reactivate the item in the catalogue before recording a movement.",
+      "reversal": "This movement cannot be reversed again, or is itself a reversal.",
+      "request": "This request has already been used. Reload and review the movement.",
+      "stale": "Stock has changed. Reload the page and review the new balance.",
+      "date": "The date cannot precede the latest movement or be in the future.",
+      "balance": "The movement would create negative stock or exceed the limit.",
+      "limit": "Export is limited to 5,000 movements."
     }
   },
   "settingsPage": {
@@ -1455,7 +1469,13 @@
       "kilometrage": "Mileage log",
       "contrats": "Contracts and client links",
       "temps": "Time log",
-      "projets": "Project registry"
+      "projets": "Project registry",
+      "stocks": "Inventory"
+    },
+    "stocks": {
+      "title": "Inventory",
+      "description": "Manual physical register, separate from invoices and accounting. No valuation or automatic journal entries.",
+      "planned": "One fixed unit per item; negative stock is refused. Dates cannot precede the latest movement, using Eastern time. Immutable history; corrections use confirmed inverse movements. No multiple warehouses, costing, valuation, purchasing orders or automatic invoice movements."
     }
   },
   "updates": {
@@ -4315,5 +4335,58 @@
     "createDraft": "Create draft and reserve time",
     "confirmCreate": "I confirm this preview and reserve this time for the draft.",
     "frozenHint": "This draft reserves time and its line is fixed. To change the rate, dates or content, delete the draft and prepare a new preview. Deletion releases time; posting and voiding the invoice keep it reserved. On posting, the journal entry will be assigned automatically to the original project; the project must be active. Sales and Accounting write access are required. Previously posted invoices are not reclassified automatically."
+  },
+  "stock": {
+    "title": "Inventory",
+    "detail": "Item inventory",
+    "scope": "Manual physical register, separate from invoices and accounting. No valuation or automatic journal entries.",
+    "catalogue": "Open catalogue",
+    "search": "Search items",
+    "includeArchived": "Include archived items",
+    "truncated": "At most 200 items shown; refine your search.",
+    "empty": "No tracked items. Open a catalogue item to enable tracking.",
+    "limits": "One fixed unit per item; negative stock is refused. Dates cannot precede the latest movement, using Eastern time. Immutable history; corrections use confirmed inverse movements. No multiple warehouses, costing, valuation, purchasing orders or automatic invoice movements.",
+    "archived": "Archived",
+    "archivedHint": "Archived item: history remains readable. Reactivate it in the catalogue before recording a movement.",
+    "untracked": "This item is not tracked in inventory yet.",
+    "enable": "Enable stock tracking",
+    "enableHint": "Tracking starts at zero. Choose a fixed unit, then record a first receipt for your opening quantity. No invoice history is imported.",
+    "unit": "Unit",
+    "UNIT": "pieces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "metres",
+    "balance": "Available quantity",
+    "count": "{count} recorded movements",
+    "new": "Record a movement",
+    "record": "Save movement",
+    "kind": "Movement type",
+    "RECEIPT": "Receipt / positive adjustment",
+    "ISSUE": "Issue / negative adjustment",
+    "REVERSAL": "Inverse movement",
+    "amount": "Positive quantity",
+    "wholeHint": "Whole pieces only.",
+    "precisionHint": "Up to three decimal places, without rounding.",
+    "date": "Movement date",
+    "reason": "Movement reason",
+    "confirm": "I confirm the physical movement and its effect on stock.",
+    "dateHint": "The date cannot precede the latest movement or be in the future. Reload if another tab changed the balance.",
+    "export": "Export movements CSV",
+    "exportLimit": "Complete export is limited to 5,000 movements.",
+    "back": "Back to inventory",
+    "delta": "Change",
+    "before": "Before",
+    "after": "After",
+    "reverse": "Reverse movement",
+    "reverseHint": "A reversal preserves the original and adds its inverse quantity once. It is refused if stock would become negative.",
+    "reversed": "Reversed by an inverse movement",
+    "noMoves": "No movements. Stock starts at zero.",
+    "pages": "Movement pages",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "item": "Item",
+    "yes": "Yes",
+    "no": "No"
   }
 }

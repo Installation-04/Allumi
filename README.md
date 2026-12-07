@@ -478,3 +478,11 @@ New credits for time-derived invoices copy the invoice’s current project class
 ![Time invoice credits in project reports](docs/images/avoir-temps-projet-desktop.png)
 
 <img src="docs/images/avoir-temps-projet-mobile.png" alt="Time invoice credits in project reports — mobile" width="412">
+
+### Physical inventory tracking
+
+Opt in per catalogue item, record exact receipts/issues and reverse mistakes without rewriting history. Available quantities, paged movements and complete CSV exports use Catalogue permissions. No automatic invoice movements or accounting valuation. [Guide](docs/Registre-physique-des-stocks.md).
+
+![Physical inventory tracking](docs/images/stock-register-desktop.png)
+
+<img src="docs/images/stock-register-mobile.png" alt="Physical inventory tracking — mobile" width="412">

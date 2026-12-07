@@ -477,3 +477,11 @@ Les nouveaux avoirs des factures issues du temps reprennent le classement couran
 ![Avoirs de factures de temps dans les projets](docs/images/avoir-temps-projet-desktop.png)
 
 <img src="docs/images/avoir-temps-projet-mobile.png" alt="Avoirs de factures de temps dans les projets — mobile" width="412">
+
+### Suivi physique des stocks
+
+Activez le suivi par article, enregistrez des entrées/sorties exactes et corrigez par mouvement inverse sans réécrire l’historique. Soldes, pagination et CSV complet suivent les droits Catalogue, sans mouvement automatique depuis les factures ni valorisation comptable. [Guide](docs/Registre-physique-des-stocks.md).
+
+![Suivi physique des stocks](docs/images/stock-register-desktop.png)
+
+<img src="docs/images/stock-register-mobile.png" alt="Suivi physique des stocks — mobile" width="412">
