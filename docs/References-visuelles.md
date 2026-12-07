@@ -970,3 +970,15 @@ Voir [[Registre-physique-des-stocks]].
 ![Inventory in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-register-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-register-en-dark-mobile.png" alt="Inventory on mobile in English" width="412">
+
+## Seuils et surveillance des stocks
+
+Voir [[Seuils-et-surveillance-des-stocks]].
+
+![Stocks à surveiller](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-mobile.png" alt="Surveillance des stocks sur mobile" width="412">
+
+![Stock watchlist in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-en-dark-mobile.png" alt="Stock watchlist on mobile in English and dark theme" width="412">

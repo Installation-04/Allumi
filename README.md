@@ -93,7 +93,7 @@ This mode uses your existing Docker and Compose installation without configuring
 
 The accounting system uses **double-entry bookkeeping**, exact amounts in cents or Decimal, and immutable posted entries corrected through reversals. Access is enforced in the application and database, with isolation between companies.
 
-Direct bank feeds, inventory tracking, payroll, multiple currencies, qualified signature integrations and scheduled execution of recurring invoices/reminders remain under development. Tax features do not file returns. [Detailed availability and limitations](docs/Fonctionnalites-et-limites.md).
+Direct bank feeds, inventory valuation and purchasing automation, payroll, multiple currencies, qualified signature integrations and scheduled execution of recurring invoices/reminders remain under development. Tax features do not file returns. [Detailed availability and limitations](docs/Fonctionnalites-et-limites.md).
 
 
 ### Move from QuickBooks
@@ -486,3 +486,14 @@ Opt in per catalogue item, record exact receipts/issues and reverse mistakes wit
 ![Physical inventory tracking](docs/images/stock-register-desktop.png)
 
 <img src="docs/images/stock-register-mobile.png" alt="Physical inventory tracking — mobile" width="412">
+
+
+### Stock thresholds and watchlist
+
+Set optional minimum thresholds with a live preview and explicit confirmation. Zero and no threshold are distinct. Filter active items at or below their threshold and export the complete filtered list (up to 1,000 items). Changes are revisioned and audited; physical quantities remain independent of accounting. No notifications or purchasing automation.
+
+[Threshold guide](docs/Seuils-et-surveillance-des-stocks.md)
+
+![Stock watchlist](docs/images/stock-threshold-desktop.png)
+
+<img src="docs/images/stock-threshold-en-dark-mobile.png" alt="Stock watchlist on mobile in English and dark theme" width="412">

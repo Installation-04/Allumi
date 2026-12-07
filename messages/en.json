@@ -962,18 +962,22 @@
       "frozen": "This draft reserves time; delete it and prepare a new preview to change its content."
     },
     "stock": {
-      "confirm": "Explicitly confirm this physical operation.",
+      "confirm": "Explicitly confirm this stock operation.",
       "invalid": "Check the fields, date and reason.",
       "quantity": "Use a positive quantity with at most three decimal places; pieces must be whole.",
       "notFound": "Item or stock tracking not found.",
       "enabled": "This item is already tracked. Reload its details.",
-      "archived": "Reactivate the item in the catalogue before recording a movement.",
+      "archived": "Reactivate the item in the catalogue before changing its stock.",
       "reversal": "This movement cannot be reversed again, or is itself a reversal.",
       "request": "This request has already been used. Reload and review the movement.",
       "stale": "Stock has changed. Reload the page and review the new balance.",
       "date": "The date cannot precede the latest movement or be in the future.",
       "balance": "The movement would create negative stock or exceed the limit.",
-      "limit": "Export is limited to 5,000 movements."
+      "limit": "Export is limited to 5,000 movements.",
+      "policyQuantity": "Enter a valid quantity for this unit.",
+      "policyStale": "The threshold changed. Reload and review it before saving.",
+      "policyNoChange": "This threshold is unchanged.",
+      "listLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
     }
   },
   "settingsPage": {
@@ -4344,7 +4348,7 @@
     "search": "Search items",
     "includeArchived": "Include archived items",
     "truncated": "At most 200 items shown; refine your search.",
-    "empty": "No tracked items. Open a catalogue item to enable tracking.",
+    "empty": "No tracked items match these filters. Change the filters or open the catalogue to enable tracking.",
     "limits": "One fixed unit per item; negative stock is refused. Dates cannot precede the latest movement, using Eastern time. Immutable history; corrections use confirmed inverse movements. No multiple warehouses, costing, valuation, purchasing orders or automatic invoice movements.",
     "archived": "Archived",
     "archivedHint": "Archived item: history remains readable. Reactivate it in the catalogue before recording a movement.",
@@ -4387,6 +4391,25 @@
     "next": "Next",
     "item": "Item",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "threshold": "Minimum stock threshold",
+    "noThreshold": "No threshold",
+    "status": "Stock status",
+    "ALL": "All statuses",
+    "LOW": "Watch stock",
+    "OK": "Above threshold",
+    "NONE": "No threshold",
+    "ARCHIVED": "Archived",
+    "watchlist": "Stock watchlist",
+    "editThreshold": "Change stock threshold",
+    "saveThreshold": "Save threshold",
+    "thresholdHint": "Leave empty to remove the threshold. Zero is a real threshold. Up to three decimals; whole pieces only.",
+    "thresholdScope": "Watch stock when the available quantity is at or below the threshold. No notifications, orders or accounting entries.",
+    "policyConfirm": "I confirm this threshold change or removal.",
+    "preview": "Proposed stock status",
+    "invalidThreshold": "Enter a valid quantity for this unit.",
+    "previewHint": "Preview uses the loaded quantity. Movements may change it; this setting does not reserve stock.",
+    "exportList": "Export filtered stock CSV",
+    "listExportLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
   }
 }

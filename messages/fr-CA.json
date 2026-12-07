@@ -962,18 +962,22 @@
       "frozen": "Ce brouillon réserve des heures; supprime-le et refais l’aperçu pour changer son contenu."
     },
     "stock": {
-      "confirm": "Confirmez explicitement cette opération physique.",
+      "confirm": "Confirmer explicitement cette opération de stock.",
       "invalid": "Vérifiez les champs, la date et le motif.",
       "quantity": "Quantité invalide : positive, trois décimales au plus; pièces entières.",
       "notFound": "Article ou suivi de stock introuvable.",
       "enabled": "Cet article est déjà suivi. Rechargez sa fiche.",
-      "archived": "Réactivez l’article dans le catalogue avant un mouvement.",
+      "archived": "Réactiver l’article dans le catalogue avant de modifier son stock.",
       "reversal": "Ce mouvement ne peut plus être annulé, ou il est lui-même une annulation.",
       "request": "Cette demande a déjà été utilisée. Rechargez puis vérifiez le mouvement.",
       "stale": "Le stock a changé. Rechargez la fiche et révisez le nouveau solde.",
       "date": "La date ne peut précéder le dernier mouvement ni être future.",
       "balance": "Le mouvement créerait un stock négatif ou dépasserait la limite.",
-      "limit": "Export limité à 5 000 mouvements."
+      "limit": "Export limité à 5 000 mouvements.",
+      "policyQuantity": "Saisir une quantité valide pour cette unité.",
+      "policyStale": "Le seuil a changé. Recharger et le vérifier avant d’enregistrer.",
+      "policyNoChange": "Ce seuil est inchangé.",
+      "listLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
     }
   },
   "settingsPage": {
@@ -4344,7 +4348,7 @@
     "search": "Rechercher un article",
     "includeArchived": "Inclure les articles archivés",
     "truncated": "200 articles affichés au maximum; précisez la recherche.",
-    "empty": "Aucun article suivi. Ouvrez un article du catalogue pour activer son suivi.",
+    "empty": "Aucun article suivi ne correspond aux filtres. Modifier les filtres ou ouvrir le catalogue pour activer un suivi.",
     "limits": "Une unité fixe par article, aucun stock négatif. Dates non décroissantes par article, heure de l’Est. Historique immuable; correction par mouvement inverse confirmé. Aucun entrepôt multiple, coût, valorisation, commande ou mouvement automatique depuis les factures.",
     "archived": "Archivé",
     "archivedHint": "Article archivé : historique consultable. Réactivez-le dans le catalogue avant un mouvement.",
@@ -4387,6 +4391,25 @@
     "next": "Suivante",
     "item": "Article",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "threshold": "Seuil minimal de stock",
+    "noThreshold": "Aucun seuil",
+    "status": "État du stock",
+    "ALL": "Tous les états",
+    "LOW": "À surveiller",
+    "OK": "Au-dessus du seuil",
+    "NONE": "Aucun seuil",
+    "ARCHIVED": "Archivé",
+    "watchlist": "Liste de surveillance des stocks",
+    "editThreshold": "Modifier le seuil de stock",
+    "saveThreshold": "Enregistrer le seuil",
+    "thresholdHint": "Laisser vide pour retirer le seuil. Zéro est un vrai seuil. Trois décimales au maximum; pièces entières seulement.",
+    "thresholdScope": "À surveiller lorsque la quantité disponible atteint le seuil ou passe en dessous. Aucune notification, commande ni écriture comptable.",
+    "policyConfirm": "Je confirme la modification ou le retrait de ce seuil.",
+    "preview": "État de stock proposé",
+    "invalidThreshold": "Saisir une quantité valide pour cette unité.",
+    "previewHint": "L’aperçu utilise la quantité chargée. Les mouvements peuvent la modifier; ce réglage ne réserve aucun stock.",
+    "exportList": "Exporter les stocks filtrés en CSV",
+    "listExportLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
   }
 }

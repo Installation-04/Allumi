@@ -93,7 +93,7 @@ Ce mode utilise Docker et Compose déjà installés, sans configurer le pare-feu
 
 La comptabilité utilise la **partie double**, des montants exacts en cents ou Decimal, et des écritures validées immuables corrigées par contre-passation. Les accès sont contrôlés côté application et en base, avec isolation par entreprise.
 
-Les flux bancaires directs, le suivi des stocks, la paie, la multidevise, les intégrations de signature qualifiée et l’exécution planifiée des récurrences/relances restent à développer. Les fonctionnalités fiscales ne constituent pas un dépôt de déclaration. [Disponibilités et limites détaillées](docs/Fonctionnalites-et-limites.md).
+Les flux bancaires directs, la valorisation et l’automatisation des achats de stocks, la paie, la multidevise, les intégrations de signature qualifiée et l’exécution planifiée des récurrences/relances restent à développer. Les fonctionnalités fiscales ne constituent pas un dépôt de déclaration. [Disponibilités et limites détaillées](docs/Fonctionnalites-et-limites.md).
 
 ### Migrer depuis QuickBooks
 
@@ -485,3 +485,14 @@ Activez le suivi par article, enregistrez des entrées/sorties exactes et corrig
 ![Suivi physique des stocks](docs/images/stock-register-desktop.png)
 
 <img src="docs/images/stock-register-mobile.png" alt="Suivi physique des stocks — mobile" width="412">
+
+
+### Seuils et surveillance des stocks
+
+Seuil minimal facultatif par article, aperçu et confirmation; zéro et absence de seuil distincts. Filtre des articles actifs au niveau ou sous le seuil et CSV complet des résultats (1 000 articles maximum). Révisions et audit; quantités physiques indépendantes de la comptabilité. Aucune notification ni commande automatique.
+
+[Guide des seuils](docs/Seuils-et-surveillance-des-stocks.md)
+
+![Stocks à surveiller](docs/images/stock-threshold-desktop.png)
+
+<img src="docs/images/stock-threshold-mobile.png" alt="Surveillance des stocks sur mobile" width="412">

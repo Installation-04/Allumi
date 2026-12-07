@@ -54,3 +54,7 @@ La [[Mise-a-jour]] habituelle applique la migration. Pas de nouvelle dépendance
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-register-en-dark-mobile.png" alt="Physical inventory on mobile in English" width="412">
 
 Captures réelles sur des données fictives : entrée de 12,375 kg, sortie de 2,125 kg, solde disponible de 10,25 kg.
+
+## Seuil facultatif et surveillance
+
+La fiche propose aussi un seuil minimal révisionné, avec aperçu et confirmation. Un article actif au niveau ou sous ce seuil est à surveiller; vide et zéro restent distincts. La liste offre filtres et export courant séparé de l’historique des mouvements. Voir [[Seuils-et-surveillance-des-stocks]].

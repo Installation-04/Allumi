@@ -4,6 +4,12 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.124] - 2026-12-07
+
+- Seuil minimal facultatif par article suivi, distinct de zéro, aperçu et confirmation, révisions contre les anciens formulaires et audit; droits Catalogue et gardes SQL tenant/unité.
+- Liste des stocks à surveiller au niveau ou sous le seuil, filtres/recherche/archives et CSV privé complet borné; état recalculé après les mouvements, sans toucher au journal ni à l’export historique.
+- Interface et guides FR/EN, mobile et sombre, captures de référence; table de réglages séparée et schéma/client Prisma alignés, sans notifications, commandes ou nouvelle configuration.
+
 ## [0.4.0-alpha.123] - 2026-12-06
 
 - Registre physique des stocks facultatif par article : unité fixe, quantités exactes, entrées/sorties motivées et corrections par inverse unique, avec audit et droits Catalogue.
