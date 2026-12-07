@@ -515,3 +515,11 @@ it('keeps the physical stock register tenant-scoped, immutable and Catalogue-con
  const [p]=await q("SELECT has_column_privilege('allumi_app','stock_item','id','UPDATE') AS lock,has_column_privilege('allumi_app','stock_item','unit','UPDATE') AS unit,has_table_privilege('allumi_app','stock_movement','UPDATE') AS update,has_table_privilege('allumi_app','stock_movement','DELETE') AS delete,has_function_privilege('public','stock_movement_guard()','EXECUTE') AS public_execute");expect(p).toEqual({lock:true,unit:false,update:false,delete:false,public_execute:false});
  const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename IN ('stock_item','stock_movement') AND policyname LIKE 'module_%'");expect(policies).toHaveLength(5);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'catalog'");
 });
+
+it('keeps stock thresholds separate, tenant scoped, Catalogue controlled and audited',async()=>{
+ const [r]=await q("SELECT relrowsecurity AS rls,relforcerowsecurity AS force FROM pg_class WHERE relname='stock_policy'");expect(r).toEqual({rls:true,force:true});
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('stock_policy_guard','stock_policy_audit')")).toHaveLength(2);
+ const [p]=await q("SELECT has_table_privilege('allumi_app','stock_policy','UPDATE') AS update,has_table_privilege('allumi_app','stock_policy','DELETE') AS delete,has_function_privilege('public','stock_policy_guard()','EXECUTE') AS public_execute");expect(p).toEqual({update:true,delete:false,public_execute:false});
+ const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename='stock_policy' AND policyname LIKE 'module_%'");expect(policies).toHaveLength(3);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'catalog'");
+ expect(await q("SELECT conname FROM pg_constraint WHERE conrelid='stock_policy'::regclass AND conname IN ('stock_policy_stock_fkey','stock_policy_values','stock_policy_company_id_stock_id_key')")).toHaveLength(3);
+});

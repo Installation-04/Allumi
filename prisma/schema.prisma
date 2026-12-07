@@ -300,6 +300,7 @@ model Instance {
 }
 
 model User {
+  createdStockPolicies StockPolicy[]
   createdStockItems StockItem[]
   createdStockMovements StockMovement[]
   id              String    @id @default(uuid(7)) @db.Uuid
@@ -411,6 +412,7 @@ model RateLimit {
 // ─────────────────────── Entreprise, membres (RLS) ───────────────────────
 
 model Company {
+  stockPolicies StockPolicy[]
   stockItems StockItem[]
   stockMovements StockMovement[]
   contractTemplate ContractTemplate?
@@ -2178,6 +2180,7 @@ model ProjectTimeInvoiceSource {
 }
 
 model StockItem {
+  policy StockPolicy?
   id          String          @id @default(uuid(7)) @db.Uuid
   companyId   String          @map("company_id") @db.Uuid
   itemId      String          @map("item_id") @db.Uuid
@@ -2218,4 +2221,20 @@ model StockMovement {
   @@unique([companyId, reversesId])
   @@index([companyId, stockId, workDate(sort: Desc), createdAt(sort: Desc), id(sort: Desc)], map: "stock_movement_company_stock_date_idx")
   @@map("stock_movement")
+}
+
+model StockPolicy {
+  id String @id @default(uuid(7)) @db.Uuid
+  companyId String @map("company_id") @db.Uuid
+  stockId String @map("stock_id") @db.Uuid
+  threshold BigInt?
+  revision Int @default(1)
+  createdById String @map("created_by_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  company Company @relation(fields:[companyId],references:[id],onDelete:Restrict,onUpdate:Cascade)
+  stockItem StockItem @relation(fields:[companyId,stockId],references:[companyId,id],onDelete:Restrict,onUpdate:Cascade,map:"stock_policy_stock_fkey")
+  createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict,onUpdate:Cascade)
+  @@unique([companyId,stockId])
+  @@map("stock_policy")
 }

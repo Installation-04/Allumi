@@ -2636,5 +2636,59 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.124": {
+    "en": {
+      "title": "Optional stock thresholds and watchlist",
+      "added": [
+        {
+          "text": "Set an optional minimum threshold on each tracked item, preview its status and confirm the change. Empty removes it; zero remains a real threshold.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        },
+        {
+          "text": "Filter items at or below their threshold and export up to 1,000 filtered items with exact quantities, thresholds and statuses.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Revision checks refuse old forms; changes are audited with Catalogue permissions. Status follows physical movements without changing their history or accounting.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "The usual server update applies one settings-table migration. No new configuration. This watchlist sends no notifications and creates no purchase orders.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ]
+    },
+    "fr-CA": {
+      "title": "Seuils facultatifs et surveillance des stocks",
+      "added": [
+        {
+          "text": "Définissez un seuil minimal facultatif par article suivi, vérifiez l’aperçu et confirmez le changement. Vide retire le seuil; zéro reste un vrai seuil.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        },
+        {
+          "text": "Filtrez les articles au niveau ou sous leur seuil et exportez jusqu’à 1 000 articles filtrés avec quantités exactes, seuils et états.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les révisions refusent les anciens formulaires; les changements sont audités selon les droits Catalogue. L’état suit les mouvements physiques sans modifier leur historique ou la comptabilité.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "La mise à jour habituelle applique une migration de table de réglages. Aucune nouvelle configuration. Cette liste n’envoie aucune notification et ne crée aucune commande.",
+          "guide": "Seuils-et-surveillance-des-stocks"
+        }
+      ]
+    }
   }
 }

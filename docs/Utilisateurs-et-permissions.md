@@ -111,3 +111,5 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 [[Avoirs-des-factures-de-temps-et-projets]] : les nouveaux avoirs de factures issues du temps reprennent le classement courant source à leur validation puis gardent leur propre classement. Projet archivé : refus atomique; source détachée : pas de projet automatique. Les autres avoirs restent à classer manuellement.
 
 [[Registre-physique-des-stocks]] : suivi facultatif des quantités par article, unité fixe, entrées/sorties motivées et inverses immuables, stock négatif refusé, pagination et CSV complet borné. Droits Catalogue; aucune valorisation, comptabilisation ou déduction automatique depuis les factures.
+
+[[Seuils-et-surveillance-des-stocks]] : consultation et export avec Catalogue lecture, réglage confirmé d’un article actif avec Catalogue écriture. Les plafonds de lecture seule et l’isolation tenant restent appliqués; aucun droit financier ajouté.
