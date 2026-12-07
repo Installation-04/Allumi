@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.122] - 2026-12-06
+
 - Classement initial automatique des nouveaux avoirs liés aux factures issues du temps selon le classement courant de la facture, dans la transaction de validation et sans suivi ultérieur.
 - Rapports et budgets prenant en compte les avoirs partiels et leur contre-passation, affectés ou disponibles; projets archivés refusés atomiquement, sources détachées sans affectation automatique et réessais sûrs.
 - Notice FR/EN, guides, README et captures ordinateur/mobile/sombre; migration trigger-only sans nouvelle table, colonne, dépendance ou réglage, aucun rattrapage des anciens avoirs ni extension des droits.
