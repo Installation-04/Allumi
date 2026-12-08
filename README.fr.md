@@ -496,3 +496,14 @@ Seuil minimal facultatif par article, aperçu et confirmation; zéro et absence 
 ![Stocks à surveiller](docs/images/stock-threshold-desktop.png)
 
 <img src="docs/images/stock-threshold-mobile.png" alt="Surveillance des stocks sur mobile" width="412">
+
+
+### Aperçu de commande fournisseur
+
+Proposition privée en CAD, jusqu’à 50 lignes, prix d’achat explicites, quantités exactes et taux fiscaux effectifs. Impression et CSV complets; recalcul après modification. Les copies indiquent **non enregistré et non envoyé**. Aucune commande persistante, numéro, facture fournisseur, réception ou écriture créée.
+
+[Guide de l’aperçu](docs/Apercu-de-commande-fournisseur.md)
+
+![Aperçu de proposition fournisseur](docs/images/commande-fournisseur-apercu-desktop.png)
+
+<img src="docs/images/commande-fournisseur-apercu-mobile.png" alt="Aperçu de commande fournisseur sur mobile" width="412">

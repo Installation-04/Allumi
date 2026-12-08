@@ -4,6 +4,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Assistant d’aperçu de commande fournisseur en CAD : fournisseur actif, jusqu’à 50 lignes, unités/quantités et prix d’achat exacts, taxes effectives et arrondi de l’entreprise dans un instantané cohérent.
+- Aperçu privé non enregistré/non envoyé, invalidé après modification, copie imprimable et CSV complet protégé contre les formules; lectures Comptabilité/Contacts/Catalogue/Taxes, aucun mouvement, document ou numéro créé.
+- Navigation Dépenses et interface FR/EN/mobile/sombre, guides/README et captures; aucune migration, dépendance ou configuration nouvelle. Confirmation persistante et réception des commandes restent hors de cet aperçu.
+
 ## [0.4.0-alpha.124] - 2026-12-07
 
 - Seuil minimal facultatif par article suivi, distinct de zéro, aperçu et confirmation, révisions contre les anciens formulaires et audit; droits Catalogue et gardes SQL tenant/unité.

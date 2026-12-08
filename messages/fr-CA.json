@@ -978,6 +978,12 @@
       "policyStale": "Le seuil a changé. Recharger et le vérifier avant d’enregistrer.",
       "policyNoChange": "Ce seuil est inchangé.",
       "listLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
+    },
+    "orderPreview": {
+      "invalid": "Vérifier les dates et les 1 à 50 lignes : quantités exactes positives, pièces entières et prix à deux décimales.",
+      "reference": "Un fournisseur, article ou code actif est indisponible, ou l’unité fixe ne correspond pas. Recharger et vérifier.",
+      "rate": "Une taxe est inactive ou n’a pas de taux unique pour cette date.",
+      "amount": "Le total doit être positif et respecter les limites des documents."
     }
   },
   "settingsPage": {
@@ -1474,7 +1480,8 @@
       "contrats": "Contrats et liens clients",
       "temps": "Carnet de temps",
       "projets": "Registre de projets",
-      "stocks": "Stocks"
+      "stocks": "Stocks",
+      "apercu-commande": "Aperçu de commande fournisseur"
     },
     "stocks": {
       "title": "Stocks",
@@ -4411,5 +4418,45 @@
     "previewHint": "L’aperçu utilise la quantité chargée. Les mouvements peuvent la modifier; ce réglage ne réserve aucun stock.",
     "exportList": "Exporter les stocks filtrés en CSV",
     "listExportLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
+  },
+  "orderPreview": {
+    "title": "Aperçu de commande fournisseur",
+    "intro": "Calculer une proposition de commande en CAD. Vérifier les quantités, prix et taxes avant de préparer une commande.",
+    "watermark": "APERÇU — NON ENREGISTRÉ ET NON ENVOYÉ. Aucun numéro de commande ni réception de stock.",
+    "supplier": "Fournisseur",
+    "date": "Date proposée de commande",
+    "expectedDate": "Livraison prévue (facultatif)",
+    "reference": "Votre référence (facultatif)",
+    "memo": "Notes",
+    "description": "Description",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "unitPrice": "Prix d’achat unitaire (CAD)",
+    "amount": "Montant net",
+    "taxCode": "Code fiscal",
+    "subtotal": "Sous-total",
+    "taxes": "Taxes",
+    "total": "Total (CAD)",
+    "rounding": "Arrondi des taxes",
+    "PER_LINE": "Par ligne",
+    "PER_DOCUMENT": "Par document",
+    "UNIT": "pièces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "mètres",
+    "optionsLimit": "500 fournisseurs, articles et codes fiscaux proposés au maximum par liste. Fournisseur et code actifs requis.",
+    "choose": "Choisir…",
+    "priceHint": "Saisir explicitement le prix d’achat, avec deux décimales au maximum. Le prix de vente du catalogue n’est pas repris. Quantités à trois décimales; pièces entières et unité fixe pour les articles suivis.",
+    "line": "Ligne {number}",
+    "item": "Article du catalogue (facultatif)",
+    "manual": "Description manuelle",
+    "removeLine": "Retirer la ligne {number}",
+    "addLine": "Ajouter une ligne (50 maximum)",
+    "calculating": "Calcul en cours…",
+    "calculate": "Calculer l’aperçu",
+    "changed": "Le formulaire a changé. Recalculer pour imprimer ou exporter un aperçu à jour.",
+    "result": "Aperçu de commande calculé",
+    "print": "Imprimer l’aperçu",
+    "export": "Exporter l’aperçu CSV"
   }
 }

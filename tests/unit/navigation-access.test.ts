@@ -91,3 +91,8 @@ it("requires sales and accounting, but not Contacts, for customer payment histor
 it('offers physical inventory to Catalogue-only members without financial permissions',()=>{
  const member:AccessContext={role:'USER',moduleAccess:{catalog:'write',sales:'none',accounting:'none',taxes:'none',contacts:'none'}};expect(canAccessArea(member,'stocks')).toBe(true);expect(canAccessRoute(member,'stocks')).toBe(true);expect(canAccessRoute(member,'journal')).toBe(false);expect(canAccessArea({...member,moduleAccess:{catalog:'none'}},'stocks')).toBe(false);
 });
+
+it('requires all four read modules for the non-financial supplier order preview',()=>{
+ const moduleAccess={accounting:'read',contacts:'read',catalog:'read',taxes:'read',sales:'none'} as const;const member:AccessContext={role:'READ_ONLY',moduleAccess};expect(canAccessRoute(member,'apercu-commande')).toBe(true);
+ for(const key of ['accounting','contacts','catalog','taxes'] as const){const hidden={...member,moduleAccess:{...moduleAccess,[key]:'none' as const}};expect(canAccessRoute(hidden,'apercu-commande')).toBe(false);expect(visibleAreaRoutes(hidden,'depenses')).not.toContain('apercu-commande');}
+});

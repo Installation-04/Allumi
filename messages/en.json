@@ -978,6 +978,12 @@
       "policyStale": "The threshold changed. Reload and review it before saving.",
       "policyNoChange": "This threshold is unchanged.",
       "listLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
+    },
+    "orderPreview": {
+      "invalid": "Check the dates and 1 to 50 lines: positive exact quantities, whole pieces and prices with two decimals.",
+      "reference": "An active supplier, item or tax code is unavailable, or the fixed item unit changed. Reload and review.",
+      "rate": "A tax is inactive or has no unique rate for this date.",
+      "amount": "The total must be positive and within document limits."
     }
   },
   "settingsPage": {
@@ -1474,7 +1480,8 @@
       "contrats": "Contracts and client links",
       "temps": "Time log",
       "projets": "Project registry",
-      "stocks": "Inventory"
+      "stocks": "Inventory",
+      "apercu-commande": "Supplier order preview"
     },
     "stocks": {
       "title": "Inventory",
@@ -4411,5 +4418,45 @@
     "previewHint": "Preview uses the loaded quantity. Movements may change it; this setting does not reserve stock.",
     "exportList": "Export filtered stock CSV",
     "listExportLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
+  },
+  "orderPreview": {
+    "title": "Supplier order preview",
+    "intro": "Calculate a proposed supplier order in CAD. Review quantities, prices and taxes before preparing an order.",
+    "watermark": "PREVIEW — NOT SAVED AND NOT SENT. No order number or stock receipt.",
+    "supplier": "Supplier",
+    "date": "Proposed order date",
+    "expectedDate": "Expected delivery date (optional)",
+    "reference": "Your reference (optional)",
+    "memo": "Notes",
+    "description": "Description",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "unitPrice": "Unit purchase price (CAD)",
+    "amount": "Net amount",
+    "taxCode": "Tax code",
+    "subtotal": "Subtotal",
+    "taxes": "Taxes",
+    "total": "Total (CAD)",
+    "rounding": "Tax rounding",
+    "PER_LINE": "Per line",
+    "PER_DOCUMENT": "Per document",
+    "UNIT": "pieces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "metres",
+    "optionsLimit": "At most 500 suppliers, items and tax codes offered per selector. An active supplier and tax code are required.",
+    "choose": "Choose…",
+    "priceHint": "Enter the purchase price explicitly, with up to two decimal places. Catalogue selling prices are not copied. Quantities use up to three decimals; pieces must be whole and tracked items keep their fixed unit.",
+    "line": "Line {number}",
+    "item": "Catalogue item (optional)",
+    "manual": "Manual description",
+    "removeLine": "Remove line {number}",
+    "addLine": "Add a line (maximum 50)",
+    "calculating": "Calculating…",
+    "calculate": "Calculate preview",
+    "changed": "The form changed. Calculate again to print or export a current preview.",
+    "result": "Calculated order preview",
+    "print": "Print preview",
+    "export": "Export preview CSV"
   }
 }

@@ -1,0 +1,18 @@
+/** Fictional supplier, tracked material and explicit taxes for the read-only order preview. */
+import { randomUUID } from 'node:crypto';
+import { closePrisma } from '@/platform/db';
+import { saveContact } from '@/modules/contacts';
+import { listAccounts } from '@/modules/ledger';
+import { createTax,createTaxCode,saveItem } from '@/modules/taxes';
+import { enableStock } from '@/modules/stock';
+import { E2E_DB } from './db';
+for(const key of ['DATABASE_URL','APP_DATABASE_URL'])if(new URL(process.env[key]??'').pathname!==`/${E2E_DB}`)throw new Error('Refusing non-E2E database');
+process.env.APP_URL??=`http://127.0.0.1:${process.env.E2E_PORT??3100}`;process.env.AUTH_SECRET??='e2e-order-preview-only-e2e-order-preview-only';process.env.ENCRYPTION_KEY??=Buffer.alloc(32,7).toString('base64');
+const [userId,companyId]=process.argv.slice(2);if(![userId,companyId].every(v=>v&&/^[0-9a-f-]{36}$/.test(v)))throw new Error('Invalid fixture identifiers');const actor={userId:userId!,companyId:companyId!};
+try{
+ const supplier=await saveContact(actor,{kind:'SUPPLIER',displayName:'Fournitures Exemple — aperçu',addressLine1:'125 rue Exemple',city:'Québec',province:'QC',notes:'ORDER125-PRIVATE-NOTES',email:'private-order125@example.test'});
+ const accounts=(await listAccounts(actor)).filter(a=>a.type==='LIABILITY'&&a.subtype==='SALES_TAX'&&a.isActive);if(accounts.length<2)throw new Error('Missing tax accounts');
+ const taxes:string[]=[];for(const [i,[code,percent]]of [['ORDER125-GST','5'],['ORDER125-QST','9.975']].entries())taxes.push(await createTax(actor,{code,nameFr:code,nameEn:code,percent,from:'2000-01-01',payableAccountId:accounts[i]!.id,recoverableAccountId:''}));
+ const code=await createTaxCode(actor,{code:'ORDER125-TAX',nameFr:'TPS et TVQ exemple',nameEn:'Example GST and QST',treatment:'STANDARD',taxIds:taxes});
+ const item=await saveItem(actor,{code:'ORDER125',name:'Matière exemple',description:'Article fictif',unitPrice:'999',incomeAccountId:'',expenseAccountId:'',defaultTaxCodeId:''});await enableStock(actor,item,'KG',randomUUID(),true);process.stdout.write(JSON.stringify({supplier:supplier.id,item,code}));
+}finally{await closePrisma();}

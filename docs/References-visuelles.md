@@ -982,3 +982,15 @@ Voir [[Seuils-et-surveillance-des-stocks]].
 ![Stock watchlist in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/stock-threshold-en-dark-mobile.png" alt="Stock watchlist on mobile in English and dark theme" width="412">
+
+## Aperçu de commande fournisseur
+
+Voir [[Apercu-de-commande-fournisseur]].
+
+![Proposition fournisseur, taxes et total](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-mobile.png" alt="Aperçu de commande fournisseur sur mobile" width="412">
+
+![Supplier proposal in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-en-dark-mobile.png" alt="English supplier proposal on mobile in dark theme" width="412">

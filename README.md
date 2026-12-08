@@ -497,3 +497,14 @@ Set optional minimum thresholds with a live preview and explicit confirmation. Z
 ![Stock watchlist](docs/images/stock-threshold-desktop.png)
 
 <img src="docs/images/stock-threshold-en-dark-mobile.png" alt="Stock watchlist on mobile in English and dark theme" width="412">
+
+
+### Supplier order preview
+
+Prepare a private CAD supplier proposal with up to 50 lines, explicit purchase prices, exact quantities and effective tax rates. Print or export the full preview; edits require recalculation. Copies are marked **not saved and not sent**. No stored order, order number, bill, stock receipt or journal entry is created.
+
+[Preview guide](docs/Apercu-de-commande-fournisseur.md)
+
+![Supplier proposal preview](docs/images/commande-fournisseur-apercu-en-dark-desktop.png)
+
+<img src="docs/images/commande-fournisseur-apercu-en-dark-mobile.png" alt="Supplier order preview on mobile" width="412">

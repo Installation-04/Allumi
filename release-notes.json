@@ -2690,5 +2690,59 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.125": {
+    "en": {
+      "title": "Supplier order preview",
+      "added": [
+        {
+          "text": "In Expenses, prepare a supplier order preview in CAD with up to 50 lines, explicit purchase prices, exact quantities and tax rates effective on the proposed date.",
+          "guide": "Apercu-de-commande-fournisseur"
+        },
+        {
+          "text": "Print or export the full preview as CSV. Every copy is marked as not saved and not sent; changing the form hides the old preview until recalculation.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Accounting, Contacts, Catalogue and Taxes read access are explicitly required. A tracked item keeps its fixed unit; catalogue selling prices are not treated as purchase costs.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Use the usual server update; no migration or new configuration. This preview creates no order number, stored order, supplier bill, inventory receipt or accounting entry.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ]
+    },
+    "fr-CA": {
+      "title": "Aperçu de commande fournisseur",
+      "added": [
+        {
+          "text": "Dans Dépenses, préparez un aperçu de commande fournisseur en CAD avec jusqu’à 50 lignes, prix d’achat explicites, quantités exactes et taxes applicables à la date proposée.",
+          "guide": "Apercu-de-commande-fournisseur"
+        },
+        {
+          "text": "Imprimez ou exportez l’aperçu complet en CSV. Chaque copie indique qu’elle n’est ni enregistrée ni envoyée; modifier le formulaire masque l’ancien aperçu jusqu’au recalcul.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les lectures Comptabilité, Contacts, Catalogue et Taxes sont explicitement requises. Un article suivi garde son unité fixe; le prix de vente du catalogue n’est pas traité comme un coût d’achat.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Utilisez la mise à jour serveur habituelle; aucune migration ou configuration nouvelle. Cet aperçu ne crée ni numéro, commande enregistrée, facture fournisseur, réception de stock ou écriture comptable.",
+          "guide": "Apercu-de-commande-fournisseur"
+        }
+      ]
+    }
   }
 }
