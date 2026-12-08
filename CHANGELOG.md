@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.126] - 2026-12-08
+
 - Commandes fournisseurs persistantes : brouillons révisionnés, aperçu fiscal signé avant confirmation, numéro PO unique et document figé, annulation ou abandon motivé sans suppression historique.
 - Module de permissions commerciales indépendant et activé explicitement par l’admin, acheteur sans grand livre, RLS/audit et calcul SQL exact avec annulation atomique si l’aperçu diffère; aucun stock, facture ou journal créé.
 - Liste/recherche/états, édition et copies imprimables/CSV FR/EN/mobile/sombre, guides/README et captures; trois migrations et schéma/client alignés. Réception et conversion en facture restent des étapes distinctes.
