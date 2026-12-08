@@ -14,6 +14,7 @@ export const ROUTE_ACCESS: Record<string, readonly Action[]> = {
   "credits-fournisseurs": ["ledger.read"],
   depenses: ["ledger.read"],
   achats: ["ledger.read"],
+  commandes: ["purchaseOrder.read", "contact.read", "catalog.read", "taxes.read"],
   "apercu-commande": ["ledger.read", "contact.read", "catalog.read", "taxes.read"],
   factures: ["sales.read"],
   devis: ["sales.read"],

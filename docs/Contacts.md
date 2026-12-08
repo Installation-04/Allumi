@@ -37,3 +37,5 @@ Ce qui est conservé : les écritures, les montants et les taxes, car les regist
 Tous les membres peuvent consulter les contacts de leur entreprise. Seuls le propriétaire et le comptable peuvent créer, modifier, archiver et restaurer; seul le propriétaire peut anonymiser. Les changements sont inscrits par la base dans la [[Piste-d-audit]]. Chaque opération vérifie les permissions et l’entreprise côté serveur; la base applique également l’isolation.
 
 Ce lot ne crée ni facture, ni paiement, ni solde client. Le catalogue, les paramètres fiscaux des contacts, l’import et les opérations en lot ne sont pas encore exposés. Voir [[Feuille-de-route]] et [[References-visuelles]].
+
+Les [[Commandes-fournisseurs]] confirmées conservent aussi leur instantané commercial figé (nom/adresse nécessaires au document). Archiver ou anonymiser la fiche ne supprime pas cet historique; aucune nouvelle confirmation ne peut utiliser un contact anonymisé. Les notes privées et courriels de la fiche ne sont pas copiés dans la commande.

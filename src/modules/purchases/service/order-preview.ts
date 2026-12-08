@@ -5,8 +5,8 @@ import { AppError } from '@/platform/errors';
 import { quantity,type StockUnit } from '@/modules/stock';
 import { parseQuantity } from '@/modules/stock/client';
 import { orderPreviewSchema,orderAmounts,orderPriceCents,type OrderPreview } from '../domain/order-preview';
-async function access(tx:Tx){for(const action of ['ledger.read','contact.read','catalog.read','taxes.read'] as const)await requireRole(tx,action);}
-export async function getOrderPreviewOptions(actor:CompanyContext){return withCompany(actor,async tx=>{await access(tx);
+async function access(tx:Tx,buyer=false){for(const action of [buyer?'purchaseOrder.read':'ledger.read','contact.read','catalog.read','taxes.read'] as const)await requireRole(tx,action);}
+export async function getOrderPreviewOptions(actor:CompanyContext,buyer=false){return withCompany(actor,async tx=>{await access(tx,buyer);
  const [r]=await tx.$queryRaw<{suppliers:{id:string;name:string}[];items:{id:string;name:string;code:string|null;unit:StockUnit|null}[];codes:{id:string;code:string}[]}[]>`SELECT
  coalesce((SELECT jsonb_agg(v) FROM(SELECT id,display_name AS name FROM contact WHERE company_id=${actor.companyId}::uuid AND is_active AND is_supplier AND anonymized_at IS NULL ORDER BY display_name,id LIMIT 501)v),'[]'::jsonb) AS suppliers,
  coalesce((SELECT jsonb_agg(v) FROM(SELECT i.id,i.name,i.code,s.unit FROM item i LEFT JOIN stock_item s ON s.company_id=i.company_id AND s.item_id=i.id WHERE i.company_id=${actor.companyId}::uuid AND i.is_active ORDER BY i.name,i.id LIMIT 501)v),'[]'::jsonb) AS items,
@@ -15,7 +15,10 @@ export async function getOrderPreviewOptions(actor:CompanyContext){return withCo
 type Code={id:string;code:string;taxes:{id:string;code:string;active:boolean;rate:string|null;count:number}[]};
 export async function previewPurchaseOrder(actor:CompanyContext,input:unknown):Promise<OrderPreview>{
  const parsed=orderPreviewSchema.safeParse(input);if(!parsed.success)throw new AppError('orderPreview.invalid');const data=parsed.data;
- return withCompany(actor,async tx=>{await access(tx);
+ return withCompany(actor,tx=>calculateOrderPreview(tx,actor,data));
+}
+export async function calculateOrderPreview(tx:Tx,actor:CompanyContext,input:unknown,buyer=false):Promise<OrderPreview>{
+ const parsed=orderPreviewSchema.safeParse(input);if(!parsed.success)throw new AppError('orderPreview.invalid');const data=parsed.data;await access(tx,buyer);
  // A single snapshot prevents mixed supplier, unit and effective-rate revisions. No row locks or writes.
  const [r]=await tx.$queryRaw<{company:string;currency:string;rounding:'PER_LINE'|'PER_DOCUMENT';supplier:{name:string;address:string[]}|null;items:{id:string;code:string|null;unit:StockUnit|null}[];codes:Code[]}[]>`
  WITH input AS(SELECT ${JSON.stringify(data)}::jsonb AS d)
@@ -29,6 +32,7 @@ export async function previewPurchaseOrder(actor:CompanyContext,input:unknown):P
  if(code.taxes.some(t=>!t.active||t.count!==1||t.rate===null))throw new AppError('orderPreview.rate');return {...l,itemCode:item?.code??'',taxCode:code.code,quantity:quantity(parseQuantity(l.quantity)!),taxes:code.taxes.map(t=>({id:t.id,rate:t.rate!}))};});
  let totals:ReturnType<typeof orderAmounts>;try{totals=orderAmounts(lines,r.rounding);}catch{throw new AppError('orderPreview.amount');}
  const taxes=new Map(r.codes.flatMap(c=>c.taxes).map(t=>[t.id,t.code]));
- return {company:r.company,supplier:r.supplier.name,address:r.supplier.address.filter((s):s is string=>typeof s==='string'&&!!s),date:data.date,expectedDate:data.expectedDate,reference:data.reference,memo:data.memo,rounding:r.rounding,lines:lines.map((l,i)=>({description:l.description,itemCode:l.itemCode,unit:l.unit,quantity:l.quantity,unitPriceCents:orderPriceCents(l.unitPrice).toString(),amountCents:totals.amounts[i]!.toString(),taxCode:l.taxCode})),taxes:totals.taxes.map(t=>({code:taxes.get(t.id)!,rate:t.rate,amountCents:t.amountCents.toString()})),subtotalCents:totals.subtotalCents.toString(),taxCents:totals.taxCents.toString(),totalCents:totals.totalCents.toString()};
- });
+ return {company:r.company,supplier:r.supplier.name,address:r.supplier.address.filter((s):s is string=>typeof s==='string'&&!!s),date:data.date,expectedDate:data.expectedDate,reference:data.reference,memo:data.memo,rounding:r.rounding,lines:lines.map((l,i)=>({description:l.description,itemCode:l.itemCode,unit:l.unit,quantity:l.quantity,unitPriceCents:orderPriceCents(l.unitPrice).toString(),amountCents:totals.amounts[i]!.toString(),taxCode:l.taxCode})),taxes:totals.taxes.map(t=>({code:taxes.get(t.id)!,rate:t.rate,amountCents:t.amountCents.toString()})).sort((a,b)=>a.code<b.code?-1:a.code>b.code?1:0),subtotalCents:totals.subtotalCents.toString(),taxCents:totals.taxCents.toString(),totalCents:totals.totalCents.toString()};
 }
+
+export async function previewBuyerOrder(actor:CompanyContext,input:unknown){return withCompany(actor,tx=>calculateOrderPreview(tx,actor,input,true));}

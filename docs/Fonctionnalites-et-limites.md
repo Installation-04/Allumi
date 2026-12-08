@@ -114,3 +114,5 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 [[Seuils-et-surveillance-des-stocks]] : seuil minimal facultatif par article actif suivi, aperçu/confirmation et audit/révision, filtre des quantités au niveau ou sous le seuil et CSV courant borné. Vide et zéro distincts; sans notifications, commandes ni valorisation.
 
 [[Apercu-de-commande-fournisseur]] : proposition privée en CAD, jusqu’à 50 lignes, prix d’achat explicites et taxes effectives exactes, impression/CSV marqués non enregistrés/non envoyés. Lectures Comptabilité/Contacts/Catalogue/Taxes requises; aucune commande persistante, réception ou écriture créée.
+
+[[Commandes-fournisseurs]] : brouillons persistants, confirmation après aperçu signé, numéro PO et document figé, annulation/abandon motivés, copies imprimables/CSV et permissions commerciales indépendantes. Réception, réservation, conversion en facture et valorisation restent distinctes.

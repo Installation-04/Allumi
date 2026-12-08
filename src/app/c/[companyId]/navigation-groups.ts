@@ -1,6 +1,6 @@
 /** One canonical home per tool keeps global navigation distinct from contextual tabs. */
 export const NAVIGATION_GROUPS = {
-  depenses: ["apercu-commande", "achats", "depenses", "credits-fournisseurs", "decaissements", "remboursements-fournisseurs"],
+  depenses: ["commandes", "apercu-commande", "achats", "depenses", "credits-fournisseurs", "decaissements", "remboursements-fournisseurs"],
   ventes: ["devis", "contrats", "factures", "recurrences", "relances", "avoirs", "encaissements", "remboursements", "contacts", "catalogue"],
   banque: ["transactions", "depots", "rapprochement", "integrations"],
   comptabilite: ["comptes", "journal", "balance", "exercices"],

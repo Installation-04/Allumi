@@ -52,3 +52,7 @@ Open **Expenses → Supplier order preview**. Choose an active supplier, propose
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-en-dark-mobile.png" alt="English supplier order preview on mobile in dark theme" width="412">
 
 Captures réelles avec données fictives : 12,375 kg à 10 CAD, TPS de 6,19 CAD et TVQ de 12,34 CAD, total de 142,28 CAD. Aucun document fournisseur enregistré.
+
+## Enregistrer une vraie commande
+
+Pour sauvegarder, confirmer et numéroter un document, utiliser le parcours distinct [[Commandes-fournisseurs]], après activation de son module par l’admin. L’aperçu de cette page reste éphémère et n’enregistre rien.
