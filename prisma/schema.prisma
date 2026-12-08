@@ -300,6 +300,7 @@ model Instance {
 }
 
 model User {
+  createdPurchaseOrders PurchaseOrder[]
   createdStockPolicies StockPolicy[]
   createdStockItems StockItem[]
   createdStockMovements StockMovement[]
@@ -412,6 +413,8 @@ model RateLimit {
 // ─────────────────────── Entreprise, membres (RLS) ───────────────────────
 
 model Company {
+  purchaseOrders PurchaseOrder[]
+  purchaseOrderCounter PurchaseOrderCounter?
   stockPolicies StockPolicy[]
   stockItems StockItem[]
   stockMovements StockMovement[]
@@ -719,6 +722,7 @@ model JournalLine {
 // ─────────────────────── Contacts et articles ───────────────────────
 
 model Contact {
+  purchaseOrders PurchaseOrder[]
   id                 String    @id @default(uuid(7)) @db.Uuid
   companyId          String    @map("company_id") @db.Uuid
   isCustomer         Boolean   @default(false) @map("is_customer")
@@ -2237,4 +2241,32 @@ model StockPolicy {
   createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict,onUpdate:Cascade)
   @@unique([companyId,stockId])
   @@map("stock_policy")
+}
+
+model PurchaseOrderCounter {
+ companyId String @id @map("company_id") @db.Uuid
+ nextValue BigInt @map("next_value")
+ company Company @relation(fields:[companyId],references:[id],onDelete:Restrict,onUpdate:Cascade)
+ @@map("purchase_order_counter")
+}
+model PurchaseOrder {
+ id String @id @default(uuid(7)) @db.Uuid
+ companyId String @map("company_id") @db.Uuid
+ contactId String @map("contact_id") @db.Uuid
+ status String @default("DRAFT")
+ payload Json
+ snapshot Json?
+ number String?
+ revision Int @default(1)
+ reason String?
+ createdById String @map("created_by_id") @db.Uuid
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+ updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+ company Company @relation(fields:[companyId],references:[id],onDelete:Restrict,onUpdate:Cascade)
+ contact Contact @relation(fields:[companyId,contactId],references:[companyId,id],onDelete:Restrict,onUpdate:Cascade,map:"purchase_order_contact_fkey")
+ createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict,onUpdate:Cascade)
+ @@unique([companyId,id])
+ @@unique([companyId,number])
+ @@index([companyId,updatedAt(sort:Desc),id(sort:Desc)],map:"purchase_order_company_updated_idx")
+ @@map("purchase_order")
 }

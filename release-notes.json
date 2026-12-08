@@ -2744,5 +2744,59 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.126": {
+    "en": {
+      "title": "Saved and confirmed supplier orders",
+      "added": [
+        {
+          "text": "Save and edit supplier order drafts, prepare an exact fiscal preview, then explicitly confirm a frozen document with a unique PO number. Cancel or discard with a reason while retaining history.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "Search by status, supplier, reference or number, then print or export a complete numbered copy. Confirmation rechecks the reviewed data and refuses stale or changed results.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Admins can explicitly enable the independent Supplier orders module with Contacts, Catalogue and Taxes read access. Buyers need no Accounting access. Non-admin defaults remain disabled and commercial audit visibility follows order access.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "The usual server update applies three migrations and aligns Prisma. No new secret or environment setting. Orders create no receipt, reservation, supplier bill, tax filing amount or journal entry; receiving and billing remain separate.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ]
+    },
+    "fr-CA": {
+      "title": "Commandes fournisseurs enregistrées et confirmées",
+      "added": [
+        {
+          "text": "Enregistrez et modifiez des brouillons de commande, préparez l’aperçu fiscal exact puis confirmez explicitement un document figé avec numéro PO unique. Annulez ou abandonnez avec un motif en conservant l’historique.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "Recherchez par état, fournisseur, référence ou numéro, puis imprimez ou exportez une copie numérotée complète. La confirmation revérifie l’aperçu et refuse les résultats périmés ou modifiés.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Les admins peuvent activer explicitement le module Commandes avec Contacts, Catalogue et Taxes en lecture. L’acheteur n’a pas besoin de Comptabilité. Le module est désactivé par défaut hors admins et ses audits suivent les droits commerciaux.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "La mise à jour habituelle applique trois migrations et aligne Prisma. Aucun secret ou réglage d’environnement nouveau. Les commandes ne créent ni réception, réservation, facture, montant de déclaration fiscale ou écriture; réception et facturation restent séparées.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ]
+    }
   }
 }

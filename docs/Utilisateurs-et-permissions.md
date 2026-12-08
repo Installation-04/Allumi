@@ -115,3 +115,7 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 [[Seuils-et-surveillance-des-stocks]] : consultation et export avec Catalogue lecture, réglage confirmé d’un article actif avec Catalogue écriture. Les plafonds de lecture seule et l’isolation tenant restent appliqués; aucun droit financier ajouté.
 
 [[Apercu-de-commande-fournisseur]] : proposition privée en CAD, jusqu’à 50 lignes, prix d’achat explicites et taxes effectives exactes, impression/CSV marqués non enregistrés/non envoyés. Lectures Comptabilité/Contacts/Catalogue/Taxes requises; aucune commande persistante, réception ou écriture créée.
+
+## Commandes fournisseurs indépendantes
+
+Le module Commandes fournisseurs est désactivé par défaut hors admins. Accorder lecture/écriture explicitement avec Contacts, Catalogue et Taxes lecture. Il permet un profil acheteur sans Comptabilité; pour ce profil désactiver Ventes et Audit selon les dépendances existantes. Lecture seule reste plafonnée. Les événements d’audit des commandes/compteur sont masqués sans accès commercial et ses dépendances, même pour un auditeur financier. Les autres permissions et dépendances gardent leur comportement. Voir [[Commandes-fournisseurs]].

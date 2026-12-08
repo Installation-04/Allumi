@@ -6,6 +6,8 @@ import { moduleLevel, type AccessContext, type Module } from "./module-access";
 export type Role = "OWNER" | "USER" | "ACCOUNTANT" | "READ_ONLY";
 
 export type Action =
+  | "purchaseOrder.read"
+  | "purchaseOrder.manage"
   | "migration.manage"
   | "contact.anonymize"
   | "bank.read"
@@ -41,6 +43,8 @@ export type Action =
   | "audit.read";
 
 const ALLOWED: Record<Action, readonly Role[]> = {
+  "purchaseOrder.read": ["OWNER", "USER", "ACCOUNTANT", "READ_ONLY"],
+  "purchaseOrder.manage": ["OWNER", "USER", "ACCOUNTANT"],
   "migration.manage": ["OWNER"],
   "contact.anonymize": ["OWNER"],
   "bank.read": ["OWNER", "USER", "ACCOUNTANT", "READ_ONLY"],
@@ -83,7 +87,7 @@ export function can(subject: Role | AccessContext, action: Action): boolean {
   if (ALLOWED[action].length === 1 && ALLOWED[action][0] === "OWNER") return context.role === "OWNER";
   if (action === "company.read") return true;
   const prefix = action.split(".")[0];
-  const moduleKey: Module = prefix === "contact" ? "contacts" : prefix === "catalog" ? "catalog" : prefix === "sales" ? "sales" : prefix === "taxes" ? "taxes" : prefix === "audit" ? "audit" : "accounting";
+  const moduleKey: Module = prefix === "purchaseOrder" ? "purchases" : prefix === "contact" ? "contacts" : prefix === "catalog" ? "catalog" : prefix === "sales" ? "sales" : prefix === "taxes" ? "taxes" : prefix === "audit" ? "audit" : "accounting";
   const level = moduleLevel(context, moduleKey);
   return action.endsWith(".read") ? level !== "none" : level === "write";
 }

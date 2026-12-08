@@ -507,3 +507,14 @@ Proposition privée en CAD, jusqu’à 50 lignes, prix d’achat explicites, qua
 ![Aperçu de proposition fournisseur](docs/images/commande-fournisseur-apercu-desktop.png)
 
 <img src="docs/images/commande-fournisseur-apercu-mobile.png" alt="Aperçu de commande fournisseur sur mobile" width="412">
+
+
+### Commandes fournisseurs enregistrées
+
+Sauvegarde/édition des brouillons, aperçu fiscal puis confirmation d’un document figé et numéroté PO. Annulation ou abandon motivé avec historique conservé. Module accordé explicitement par l’admin; acheteur avec Contacts/Catalogue/Taxes lecture, sans Comptabilité. Impression et CSV du document numéroté. Réception, facturation et comptabilisation restent séparées.
+
+[Guide des commandes](docs/Commandes-fournisseurs.md)
+
+![Commande fournisseur confirmée](docs/images/commandes-fournisseurs-desktop.png)
+
+<img src="docs/images/commandes-fournisseurs-mobile.png" alt="Commande confirmée sur mobile" width="412">

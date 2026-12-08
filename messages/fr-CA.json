@@ -575,7 +575,7 @@
       "password": "Indiquez un nom et un mot de passe d’au moins 12 caractères, différent du courriel.",
       "invitationInvalid": "Invitation invalide, expirée, révoquée ou déjà utilisée. Si le compte existe, connectez-vous avec le courriel invité avant de réessayer.",
       "rateLimited": "Trop de tentatives. Réessayez dans 15 minutes.",
-      "dependencies": "Permissions incompatibles : consultez les dépendances indiquées dans le formulaire.",
+      "dependencies": "Les modules choisis nécessitent leurs accès de lecture associés. Ventes écriture exige Comptabilité écriture. Les commandes nécessitent Contacts, Catalogue et Taxes, sans Comptabilité.",
       "confirm": "Confirmez l’action avant de continuer."
     },
     "integrations": {
@@ -984,6 +984,15 @@
       "reference": "Un fournisseur, article ou code actif est indisponible, ou l’unité fixe ne correspond pas. Recharger et vérifier.",
       "rate": "Une taxe est inactive ou n’a pas de taux unique pour cette date.",
       "amount": "Le total doit être positif et respecter les limites des documents."
+    },
+    "purchaseOrders": {
+      "notFound": "Commande introuvable.",
+      "invalid": "Vérifier les champs, quantités, prix et dates.",
+      "stale": "Cette commande a changé. Recharger et vérifier.",
+      "closed": "Cette commande ne peut plus être modifiée ou confirmée.",
+      "confirm": "Confirmer explicitement cette opération.",
+      "review": "Cet aperçu est modifié, expiré ou appartient à un autre membre. Le recalculer.",
+      "changed": "Le fournisseur, les articles ou les réglages fiscaux ont changé. Recalculer l’aperçu de confirmation."
     }
   },
   "settingsPage": {
@@ -1481,7 +1490,8 @@
       "temps": "Carnet de temps",
       "projets": "Registre de projets",
       "stocks": "Stocks",
-      "apercu-commande": "Aperçu de commande fournisseur"
+      "apercu-commande": "Aperçu de commande fournisseur",
+      "commandes": "Commandes fournisseurs"
     },
     "stocks": {
       "title": "Stocks",
@@ -1761,7 +1771,8 @@
       "sales": "Ventes et factures",
       "accounting": "Comptabilité et rapports",
       "taxes": "Taxes",
-      "audit": "Piste d’audit"
+      "audit": "Piste d’audit",
+      "purchases": "Commandes fournisseurs"
     },
     "levels": {
       "default": "Selon le rôle",
@@ -1799,7 +1810,8 @@
     "serverAccessHint": "Inclut les sauvegardes de toutes les entreprises et les mises à jour du serveur. Réservé aux personnes de confiance.",
     "grantServer": "Autoriser l’administration du serveur",
     "revokeServer": "Retirer l’administration du serveur",
-    "adminPassword": "Votre mot de passe actuel"
+    "adminPassword": "Votre mot de passe actuel",
+    "purchaseOrdersHint": "Les commandes fournisseurs sont désactivées par défaut hors admins. Accorder Contacts, Catalogue et Taxes en lecture, puis les commandes en lecture/écriture. La Comptabilité n’est pas requise pour ce module."
   },
   "integrations": {
     "title": "Intégrations",
@@ -4458,5 +4470,38 @@
     "result": "Aperçu de commande calculé",
     "print": "Imprimer l’aperçu",
     "export": "Exporter l’aperçu CSV"
+  },
+  "purchaseOrders": {
+    "title": "Commandes fournisseurs",
+    "new": "Nouvelle commande fournisseur",
+    "save": "Enregistrer le brouillon",
+    "edit": "Modifier le brouillon",
+    "back": "Retour aux commandes",
+    "backDocument": "Retour à la commande",
+    "scope": "Commandes commerciales seulement : aucune réception, réservation, facture ou écriture créée. Aucun envoi automatique.",
+    "draftHint": "Enregistrer un brouillon d’abord. Les prix et taxes restent provisoires jusqu’à une confirmation séparée après vérification.",
+    "search": "Rechercher une commande",
+    "status": "État",
+    "ALL": "Tous les états",
+    "DRAFT": "Brouillon",
+    "CONFIRMED": "Commande confirmée — aucun envoi automatique",
+    "CANCELLED": "Commande annulée — montants originaux conservés",
+    "DISCARDED": "Brouillon abandonné",
+    "limit": "200 commandes affichées au maximum; préciser la recherche ou l’état.",
+    "empty": "Aucune commande ne correspond aux filtres.",
+    "document": "Document de commande fournisseur",
+    "documentTitle": "Commande fournisseur {number}",
+    "reason": "Motif d’annulation ou d’abandon",
+    "review": "Préparer l’aperçu de confirmation",
+    "reviewHint": "L’aperçu relit le brouillon enregistré, le fournisseur, les articles et les réglages fiscaux courants. Il expire après 30 minutes.",
+    "loading": "Calcul en cours…",
+    "confirm": "Confirmer et numéroter la commande",
+    "confirmHint": "La confirmation fige le document vérifié et attribue un numéro PO unique. Elle ne crée aucune réception ou écriture comptable.",
+    "confirmCheck": "Je confirme cette commande vérifiée et sa numérotation.",
+    "discard": "Abandonner le brouillon",
+    "cancel": "Annuler la commande",
+    "closeCheck": "Je confirme la fermeture de ce document avec le motif indiqué.",
+    "print": "Imprimer la commande",
+    "export": "Exporter la commande CSV"
   }
 }

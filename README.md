@@ -508,3 +508,14 @@ Prepare a private CAD supplier proposal with up to 50 lines, explicit purchase p
 ![Supplier proposal preview](docs/images/commande-fournisseur-apercu-en-dark-desktop.png)
 
 <img src="docs/images/commande-fournisseur-apercu-en-dark-mobile.png" alt="Supplier order preview on mobile" width="412">
+
+
+### Saved supplier orders
+
+Save and edit drafts, review an exact fiscal preview, then confirm a frozen document with a unique PO number. Cancel or discard with a reason while retaining history. Admins explicitly enable order permissions; buyers need Contacts, Catalogue and Taxes read access, without Accounting access. Print or export the numbered document. Receiving, billing and accounting remain separate.
+
+[Supplier order guide](docs/Commandes-fournisseurs.md)
+
+![Confirmed supplier order](docs/images/commandes-fournisseurs-en-dark-desktop.png)
+
+<img src="docs/images/commandes-fournisseurs-en-dark-mobile.png" alt="Confirmed supplier order on mobile" width="412">

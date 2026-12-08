@@ -1,0 +1,11 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { can } from '@/modules/companies';
+import { listPurchaseOrders,ORDER_STATUSES } from '@/modules/purchases';
+import { getTranslations } from '@/platform/i18n/server';
+import { orderCompany } from './_access';
+export const dynamic='force-dynamic';
+export default async function Page({params,searchParams}:{params:Promise<{companyId:string}>;searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const {actor,company}=await orderCompany(params),t=await getTranslations('purchaseOrders'),p=await searchParams,q=p.q??'',status=p.status??'DRAFT';if(typeof q!=='string'||q.trim().length>100||/[\p{Cc}\p{Zl}\p{Zp}]/u.test(q)||typeof status!=='string'||!['ALL',...ORDER_STATUSES].includes(status))notFound();const r=await listPurchaseOrders(actor,q,status),base=`/c/${company.id}/commandes`;
+ return <section className="min-w-0 space-y-5 break-words"><div className="flex flex-wrap items-center justify-between gap-4"><h1 className="text-2xl font-semibold">{t('title')}</h1>{can(company,'purchaseOrder.manage')&&<Link className="inline-flex min-h-11 items-center rounded-full bg-brand-700 px-5 text-white" href={`${base}/nouvelle`}>{t('new')}</Link>}</div><p>{t('scope')}</p><form className="flex flex-wrap gap-3"><label>{t('search')}<input name="q" maxLength={100} defaultValue={q} className="block min-h-11 rounded border bg-white px-3 dark:bg-stone-900"/></label><div><label htmlFor="order-status">{t('status')}</label><select id="order-status" name="status" defaultValue={status} className="block min-h-11 rounded border bg-white px-3 dark:bg-stone-900">{(['ALL',...ORDER_STATUSES] as const).map(s=><option key={s} value={s}>{t(s)}</option>)}</select></div><button className="min-h-11 self-end rounded border px-4">{t('search')}</button></form>{r.truncated&&<p role="status">{t('limit')}</p>}<ul className="grid gap-3 lg:grid-cols-2">{r.rows.map(o=><li key={o.id}><Link className="block space-y-2 rounded border bg-white p-5 dark:bg-stone-900" href={`${base}/${o.id}`}><h2 className="font-semibold underline">{(o.number??o.reference)||t('DRAFT')}</h2><p>{o.supplier}</p><p>{o.date} · {t(o.status)}</p></Link></li>)}</ul>{!r.rows.length&&<p>{t('empty')}</p>}</section>;
+}

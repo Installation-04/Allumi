@@ -78,9 +78,10 @@ export async function revokeInvitation(actor: CompanyContext, id: string) {
 
 function validateModules(role: typeof MEMBER_ROLES[number], moduleAccess: ModuleAccess) {
   const level = (module: typeof MODULES[number]) => moduleLevel({ role, moduleAccess }, module);
-  if ((level("sales") !== "none" && ["contacts", "catalog", "accounting", "taxes"].some(m => level(m as typeof MODULES[number]) === "none")) ||
+  const buyer=level("purchases")!=="none";
+  if ((buyer && ["contacts","catalog","taxes"].some(m=>level(m as typeof MODULES[number])==="none")) || (level("sales") !== "none" && ["contacts", "catalog", "accounting", "taxes"].some(m => level(m as typeof MODULES[number]) === "none")) ||
       (level("sales") === "write" && level("accounting") !== "write") ||
-      (level("catalog") !== "none" && (level("accounting") === "none" || level("taxes") === "none")) ||
-      (level("taxes") !== "none" && level("accounting") === "none") ||
-      (level("audit") !== "none" && MODULES.some(m => m !== "audit" && level(m) === "none"))) throw new AppError("members.dependencies");
+      (level("catalog") !== "none" && ((level("accounting") === "none" && !buyer) || level("taxes") === "none")) ||
+      (level("taxes") !== "none" && level("accounting") === "none" && !buyer) ||
+      (level("audit") !== "none" && MODULES.some(m => m !== "audit" && m !== "purchases" && level(m) === "none"))) throw new AppError("members.dependencies");
 }

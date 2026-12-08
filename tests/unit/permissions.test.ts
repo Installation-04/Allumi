@@ -44,3 +44,8 @@ it("honours modular permissions without elevating privileged actions or viewer w
   expect(can({role:"USER",moduleAccess:{accounting:"write"}},"members.manage")).toBe(false);
   expect(can({role:"USER",moduleAccess:{accounting:"write"}},"integration.manage")).toBe(false);
 });
+
+it('keeps supplier orders opt-in and does not grant buyers accounting write access',()=>{
+ for(const role of ['USER','ACCOUNTANT','READ_ONLY'] as const){expect(can({role},'purchaseOrder.read')).toBe(false);expect(can({role},'purchaseOrder.manage')).toBe(false);}
+ const buyer={role:'USER' as const,moduleAccess:{purchases:'write',accounting:'none'}};expect(can(buyer,'purchaseOrder.manage')).toBe(true);expect(can(buyer,'entry.post')).toBe(false);expect(can({...buyer,role:'READ_ONLY'},'purchaseOrder.manage')).toBe(false);expect(can({...buyer,role:'READ_ONLY'},'purchaseOrder.read')).toBe(true);
+});

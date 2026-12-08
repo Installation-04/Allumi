@@ -575,7 +575,7 @@
       "password": "Enter a name and a password of at least 12 characters, different from the email.",
       "invitationInvalid": "Invalid, expired, revoked or already used invitation. If the account exists, sign in with the invited email before trying again.",
       "rateLimited": "Too many attempts. Try again in 15 minutes.",
-      "dependencies": "Incompatible permissions: see the dependencies shown in the form.",
+      "dependencies": "The selected modules require their supporting read access. Sales write needs Accounting write. Supplier orders need Contacts, Catalogue and Taxes, without Accounting.",
       "confirm": "Confirm the action before continuing."
     },
     "integrations": {
@@ -984,6 +984,15 @@
       "reference": "An active supplier, item or tax code is unavailable, or the fixed item unit changed. Reload and review.",
       "rate": "A tax is inactive or has no unique rate for this date.",
       "amount": "The total must be positive and within document limits."
+    },
+    "purchaseOrders": {
+      "notFound": "Order not found.",
+      "invalid": "Check the order fields, quantities, prices and dates.",
+      "stale": "This order changed. Reload and review it.",
+      "closed": "This order can no longer be edited or confirmed.",
+      "confirm": "Explicitly confirm this operation.",
+      "review": "This preview is altered, expired or belongs to another member. Calculate it again.",
+      "changed": "Supplier, items or tax settings changed. Calculate a new confirmation preview."
     }
   },
   "settingsPage": {
@@ -1481,7 +1490,8 @@
       "temps": "Time log",
       "projets": "Project registry",
       "stocks": "Inventory",
-      "apercu-commande": "Supplier order preview"
+      "apercu-commande": "Supplier order preview",
+      "commandes": "Supplier orders"
     },
     "stocks": {
       "title": "Inventory",
@@ -1761,7 +1771,8 @@
       "sales": "Sales and invoices",
       "accounting": "Accounting and reports",
       "taxes": "Taxes",
-      "audit": "Audit trail"
+      "audit": "Audit trail",
+      "purchases": "Supplier orders"
     },
     "levels": {
       "default": "Role default",
@@ -1799,7 +1810,8 @@
     "serverAccessHint": "Includes backups of all companies and server updates. Grant only to trusted operators.",
     "grantServer": "Grant server administration",
     "revokeServer": "Revoke server administration",
-    "adminPassword": "Your current password"
+    "adminPassword": "Your current password",
+    "purchaseOrdersHint": "Supplier orders are disabled by default for non-admin members. Grant Contacts, Catalogue and Taxes read access, then order read/write access. Accounting is not required for this module."
   },
   "integrations": {
     "title": "Integrations",
@@ -4458,5 +4470,38 @@
     "result": "Calculated order preview",
     "print": "Print preview",
     "export": "Export preview CSV"
+  },
+  "purchaseOrders": {
+    "title": "Supplier orders",
+    "new": "New supplier order",
+    "save": "Save draft",
+    "edit": "Edit draft",
+    "back": "Back to orders",
+    "backDocument": "Back to order",
+    "scope": "Commercial orders only: no stock receipt, reservation, bill or journal entry is created. No automatic sending.",
+    "draftHint": "Save a draft first. Prices and taxes remain provisional until a separate reviewed confirmation.",
+    "search": "Search orders",
+    "status": "Status",
+    "ALL": "All statuses",
+    "DRAFT": "Draft",
+    "CONFIRMED": "Confirmed order — not automatically sent",
+    "CANCELLED": "Cancelled order — original amounts retained",
+    "DISCARDED": "Discarded draft",
+    "limit": "At most 200 orders shown; refine the search or status.",
+    "empty": "No orders match these filters.",
+    "document": "Supplier order document",
+    "documentTitle": "Supplier order {number}",
+    "reason": "Cancellation / discard reason",
+    "review": "Prepare confirmation preview",
+    "reviewHint": "The preview reads the saved draft and current supplier, items and tax settings. It expires after 30 minutes.",
+    "loading": "Calculating…",
+    "confirm": "Confirm and number order",
+    "confirmHint": "Confirmation freezes the reviewed document and assigns one PO number. It creates no stock receipt or accounting entry.",
+    "confirmCheck": "I confirm this reviewed order and its numbering.",
+    "discard": "Discard draft",
+    "cancel": "Cancel order",
+    "closeCheck": "I confirm closing this document with the stated reason.",
+    "print": "Print order",
+    "export": "Export order CSV"
   }
 }

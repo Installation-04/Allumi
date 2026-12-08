@@ -994,3 +994,15 @@ Voir [[Apercu-de-commande-fournisseur]].
 ![Supplier proposal in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commande-fournisseur-apercu-en-dark-mobile.png" alt="English supplier proposal on mobile in dark theme" width="412">
+
+## Commandes fournisseurs enregistrées
+
+Voir [[Commandes-fournisseurs]]. Les captures utilisent une entreprise et un fournisseur fictifs.
+
+![Commande fournisseur confirmée](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-mobile.png" alt="Commande fournisseur confirmée sur mobile" width="412">
+
+![Confirmed supplier order in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-en-dark-mobile.png" alt="Confirmed supplier order on mobile in English and dark theme" width="412">

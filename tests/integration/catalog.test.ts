@@ -523,3 +523,11 @@ it('keeps stock thresholds separate, tenant scoped, Catalogue controlled and aud
  const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename='stock_policy' AND policyname LIKE 'module_%'");expect(policies).toHaveLength(3);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'catalog'");
  expect(await q("SELECT conname FROM pg_constraint WHERE conrelid='stock_policy'::regclass AND conname IN ('stock_policy_stock_fkey','stock_policy_values','stock_policy_company_id_stock_id_key')")).toHaveLength(3);
 });
+
+it('isolates supplier orders and their allocation counter from accounting and protects commercial audit rows',async()=>{
+ const rows=await q<{rls:boolean;force:boolean}>("SELECT relrowsecurity AS rls,relforcerowsecurity AS force FROM pg_class WHERE relname IN ('purchase_order','purchase_order_counter')");expect(rows).toHaveLength(2);for(const r of rows)expect(r).toEqual({rls:true,force:true});
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('purchase_order_guard','purchase_order_audit','purchase_order_counter_guard','purchase_order_counter_audit')")).toHaveLength(4);
+ const [p]=await q("SELECT has_table_privilege('allumi_app','purchase_order','DELETE') AS delete,has_function_privilege('public','purchase_order_guard()','EXECUTE') AS public_execute,has_function_privilege('public','purchase_order_counter_guard()','EXECUTE') AS counter_execute");expect(p).toEqual({delete:false,public_execute:false,counter_execute:false});
+ const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename IN ('purchase_order','purchase_order_counter') AND policyname LIKE 'module_%'");expect(policies).toHaveLength(6);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'purchases'");expect(await q("SELECT policyname FROM pg_policies WHERE tablename='audit_log' AND policyname='purchase_order_audit_scope' AND permissive='RESTRICTIVE'")).toHaveLength(1);
+ expect(await q("SELECT conname FROM pg_constraint WHERE conrelid='purchase_order'::regclass AND conname='purchase_order_contact_fkey'")).toHaveLength(1);
+});
