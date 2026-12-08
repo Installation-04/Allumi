@@ -188,3 +188,10 @@ main:has(> .company-workspace) { max-width: none; padding: 0; }
 }
 
 @media print { .client-document-print { overflow-wrap:anywhere; } .client-document-print header, .client-document-print section { break-inside:avoid; } }
+
+@media print {
+  body:has(.purchase-order-preview) .print-controls { display: none !important; }
+  .purchase-order-preview, .purchase-order-preview * { color: black !important; background: white !important; box-shadow: none !important; }
+  .purchase-order-preview { border: 0; border-radius: 0; padding: 0; overflow-wrap: anywhere; }
+  .purchase-order-preview li { break-inside: avoid; }
+}
