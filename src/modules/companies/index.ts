@@ -7,3 +7,4 @@ export { PROVINCES, LOCALES, TAX_ROUNDINGS, FILING_FREQUENCIES, type CompanyProf
 
 export { listMembers, inviteMember, changeMemberRole, removeMember, revokeInvitation, MEMBER_ROLES } from "./service/members";
 export { MODULES, moduleLevel, type ModuleAccess, type AccessContext } from "./domain/module-access";
+export { OPERATIONAL_PROFILES, operationalProfile, type OperationalProfile } from './domain/operational-profiles';

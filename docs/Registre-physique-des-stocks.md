@@ -58,3 +58,7 @@ Captures réelles sur des données fictives : entrée de 12,375 kg, sortie de 2,
 ## Seuil facultatif et surveillance
 
 La fiche propose aussi un seuil minimal révisionné, avec aperçu et confirmation. Un article actif au niveau ou sous ce seuil est à surveiller; vide et zéro restent distincts. La liste offre filtres et export courant séparé de l’historique des mouvements. Voir [[Seuils-et-surveillance-des-stocks]].
+
+## Préparer un profil depuis les paramètres admin
+
+[[Profils-operationnels]] propose Catalogue/Stocks écriture ou lecture seule. La validation admin accepte Catalogue seul sans Taxes, Comptabilité, Ventes, Contacts ou Commandes; le modèle écriture autorise aussi les champs de base et prix du catalogue. Les références financières/fiscales existantes restent protégées. Choisir un modèle ne crée pas de mouvement et nécessite d’enregistrer les accès.

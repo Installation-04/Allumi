@@ -4,6 +4,12 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.128] - 2026-12-08
+
+- Modèles de permissions ajustables pour Catalogue/Stocks en écriture, lecture seule et Acheteur : remplissage limité au formulaire, rôle et sept niveaux explicites, sauvegarde ou invitation volontaire et saisie conservée après un refus.
+- Correction de la validation admin : Catalogue/Stocks peut être accordé seul, sans Comptabilité/Taxes/Ventes/Commandes. Références comptables/fiscales protégées, plafonds lecture seule et dépendances des autres modules conservés.
+- Parcours réels admin/invitation/opérateur, interface FR/EN/mobile/sombre, guides et captures README/wiki; aucune migration ni changement des droits existants. Réceptions fournisseurs toujours séparées.
+
 ## [0.4.0-alpha.126] - 2026-12-08
 
 - Commandes fournisseurs persistantes : brouillons révisionnés, aperçu fiscal signé avant confirmation, numéro PO unique et document figé, annulation ou abandon motivé sans suppression historique.

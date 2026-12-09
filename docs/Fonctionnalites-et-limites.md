@@ -116,3 +116,5 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 [[Apercu-de-commande-fournisseur]] : proposition privée en CAD, jusqu’à 50 lignes, prix d’achat explicites et taxes effectives exactes, impression/CSV marqués non enregistrés/non envoyés. Lectures Comptabilité/Contacts/Catalogue/Taxes requises; aucune commande persistante, réception ou écriture créée.
 
 [[Commandes-fournisseurs]] : brouillons persistants, confirmation après aperçu signé, numéro PO et document figé, annulation/abandon motivés, copies imprimables/CSV et permissions commerciales indépendantes. Réception, réservation, conversion en facture et valorisation restent distinctes.
+
+[[Profils-operationnels]] : modèles de permissions ajustables Catalogue/Stocks et Acheteur, validation admin alignée pour Catalogue seul, références financières protégées et sauvegarde explicite. Réception de commandes et accès serveur restent distincts.

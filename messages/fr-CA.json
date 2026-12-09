@@ -575,7 +575,7 @@
       "password": "Indiquez un nom et un mot de passe d’au moins 12 caractères, différent du courriel.",
       "invitationInvalid": "Invitation invalide, expirée, révoquée ou déjà utilisée. Si le compte existe, connectez-vous avec le courriel invité avant de réessayer.",
       "rateLimited": "Trop de tentatives. Réessayez dans 15 minutes.",
-      "dependencies": "Les modules choisis nécessitent leurs accès de lecture associés. Ventes écriture exige Comptabilité écriture. Les commandes nécessitent Contacts, Catalogue et Taxes, sans Comptabilité.",
+      "dependencies": "Il manque des lectures nécessaires. Ventes écriture nécessite Comptabilité écriture; Audit conserve ses dépendances financières. Taxes nécessite Comptabilité sauf avec Commandes. Catalogue et stocks peuvent être utilisés seuls.",
       "confirm": "Confirmez l’action avant de continuer."
     },
     "integrations": {
@@ -1764,7 +1764,7 @@
     "superAdmin": "Vous êtes super administrateur de cette instance. Les droits d’entreprise et l’accès au serveur sont distincts.",
     "role": "Rôle",
     "permissions": "Permissions par module",
-    "permissionHint": "Admin : tous les droits. Lecteur : lecture au maximum. Ventes en modification exige Comptabilité en modification et Contacts, Produits et Taxes en lecture au minimum. L’audit exige la lecture de tous les modules. La lecture des ventes exige Contacts, Produits, Comptabilité et Taxes en lecture; Produits exige Comptabilité et Taxes, et Taxes exige Comptabilité.",
+    "permissionHint": "L’admin conserve tous les droits; Lecture seule reste plafonné en lecture. Ventes exige Contacts, Catalogue, Comptabilité et Taxes en lecture, et Comptabilité écriture pour Ventes écriture. Audit exige la lecture de ces cinq modules. Taxes exige Comptabilité sauf lorsque Commandes est activé avec ses lectures nécessaires.",
     "modules": {
       "contacts": "Contacts",
       "catalog": "Produits et services",
@@ -1811,7 +1811,15 @@
     "grantServer": "Autoriser l’administration du serveur",
     "revokeServer": "Retirer l’administration du serveur",
     "adminPassword": "Votre mot de passe actuel",
-    "purchaseOrdersHint": "Les commandes fournisseurs sont désactivées par défaut hors admins. Accorder Contacts, Catalogue et Taxes en lecture, puis les commandes en lecture/écriture. La Comptabilité n’est pas requise pour ce module."
+    "purchaseOrdersHint": "Les commandes fournisseurs sont désactivées par défaut hors admins. Accorder Contacts, Catalogue et Taxes en lecture, puis les commandes en lecture/écriture. La Comptabilité n’est pas requise pour ce module.",
+    "profilesTitle": "Partir d’un modèle de permissions",
+    "profilesHint": "Ces boutons remplacent le rôle et les sept niveaux de ce formulaire. Vérifie et ajuste les champs, puis enregistre ou envoie l’invitation. Ils n’accordent aucun accès au serveur.",
+    "catalogOnlyHint": "Catalogue et stocks peuvent être utilisés sans Comptabilité, Taxes, Ventes, Contacts ou Commandes. Les champs de base et prix de vente suivent les droits Catalogue; modifier les références comptables ou fiscales nécessite les lectures correspondantes.",
+    "profiles": {
+      "catalogWriter": "Catalogue et stocks — écriture",
+      "catalogReader": "Catalogue et stocks — lecture seule",
+      "buyer": "Commandes fournisseurs — acheteur"
+    }
   },
   "integrations": {
     "title": "Intégrations",

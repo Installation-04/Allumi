@@ -74,3 +74,7 @@ Admins explicitly enable **Supplier orders** with Contacts, Catalogue and Taxes 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-en-dark-mobile.png" alt="English confirmed supplier order on mobile" width="412">
 
 Captures réelles de données fictives, avec un acheteur sans accès Comptabilité : 12,375 kg à 10 CAD, TPS de 6,19 CAD et TVQ de 12,34 CAD, total figé de 142,28 CAD.
+
+## Préparer les permissions de l’acheteur
+
+Le modèle ajustable Acheteur remplit Commandes écriture et Contacts/Catalogue/Taxes lecture, sans Comptabilité/Ventes/Audit. Il faut enregistrer ou inviter après vérification; Catalogue lecture ne donne pas la gestion du stock. Voir [[Profils-operationnels]].

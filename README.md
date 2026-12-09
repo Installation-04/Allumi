@@ -519,3 +519,13 @@ Save and edit drafts, review an exact fiscal preview, then confirm a frozen docu
 ![Confirmed supplier order](docs/images/commandes-fournisseurs-en-dark-desktop.png)
 
 <img src="docs/images/commandes-fournisseurs-en-dark-mobile.png" alt="Confirmed supplier order on mobile" width="412">
+
+## Operational permission templates
+
+Start member access or invitations from editable Catalogue/stock edit, view-only or Buyer templates. Review and save the fields; catalogue operators need no financial access, and existing accounting/tax defaults stay protected. Server delegations remain separate.
+
+[Permission templates guide](docs/Profils-operationnels.md)
+
+![Operational permissions](docs/images/profils-operationnels-desktop.png)
+
+<img src="docs/images/profils-operationnels-mobile.png" alt="Permission templates on mobile" width="412">

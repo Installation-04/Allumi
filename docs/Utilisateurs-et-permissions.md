@@ -119,3 +119,7 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 ## Commandes fournisseurs indépendantes
 
 Le module Commandes fournisseurs est désactivé par défaut hors admins. Accorder lecture/écriture explicitement avec Contacts, Catalogue et Taxes lecture. Il permet un profil acheteur sans Comptabilité; pour ce profil désactiver Ventes et Audit selon les dépendances existantes. Lecture seule reste plafonnée. Les événements d’audit des commandes/compteur sont masqués sans accès commercial et ses dépendances, même pour un auditeur financier. Les autres permissions et dépendances gardent leur comportement. Voir [[Commandes-fournisseurs]].
+
+## Modèles ajustables de permissions
+
+[[Profils-operationnels]] : Catalogue/Stocks écriture ou lecture seule, et Acheteur. Chaque modèle remplit uniquement le rôle et les sept niveaux du formulaire courant, puis nécessite enregistrement ou invitation. Catalogue/Stocks peut être accordé seul sans Comptabilité/Taxes; les références financières/fiscales restent protégées et les dépendances des autres modules conservées. Les délégations serveur restent distinctes.
