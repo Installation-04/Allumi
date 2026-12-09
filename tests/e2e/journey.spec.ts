@@ -5156,7 +5156,10 @@ test('stored supplier orders support independent buyer permissions, immutable co
 test('operational permission templates configure real catalogue-only access and stay scoped to their form',async({page,browser})=>{
  test.setTimeout(180000);cspViolations.length=0;watchCsp(page.context());if(updateCookies)await page.context().addCookies(updateCookies);await page.goto('/');
  if(!updateCookies){await expect(page).toHaveURL(/\/setup$/);await page.locator('[name="setupToken"]').fill('e2e-setup-token-123456789');await page.getByLabel("Nom de l'entreprise").fill('Atelier Exemple inc.');await page.getByLabel('Ton nom').fill('Alex Exemple');await page.getByLabel('Courriel').fill(EMAIL);await page.getByLabel('Mot de passe',{exact:true}).fill(PASSWORD);await page.getByLabel('Confirmation du mot de passe').fill(PASSWORD);await page.getByRole('button',{name:"Créer l'entreprise et commencer",exact:true}).click();await expect(page).toHaveURL(/\/c\/[0-9a-f-]{36}$/);}
+ // Exercise the company chooser in isolated runs too, matching the full serial journey.
+ await page.goto('/');
  if(!/^\/c\/[0-9a-f-]{36}/.test(new URL(page.url()).pathname))await page.getByRole('link',{name:'Atelier Exemple inc.',exact:true}).click();
+ await expect(page).toHaveURL(/\/c\/[0-9a-f-]{36}$/);
  const company=new URL(page.url()).pathname.match(/^\/c\/[0-9a-f-]{36}/)![0],companyId=company.split('/')[2],db=new pg.Client({connectionString:e2eUrls().owner});await db.connect();let operator='',guestContext:BrowserContext|undefined;
  try{
   const userId=(await db.query('SELECT m.user_id FROM membership m JOIN app_user u ON u.id=m.user_id WHERE m.company_id=$1 AND u.email=$2',[companyId,EMAIL])).rows[0].user_id;
