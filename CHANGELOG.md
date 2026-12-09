@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+## [0.4.0-alpha.129] - 2026-12-09
+
 - Réceptions partielles de commandes confirmées : aperçu signé puis confirmation idempotente par ligne suivie, reçu/restant exact, mouvement de stock lié atomiquement et corrections par inverse immuable.
 - Gardes tenant/RLS/audit et liens de base : dépassements, unités incompatibles, dates et stock négatif refusés; ancien aperçu invalidé même après retour au même solde. Aucun inverse manuel d’un mouvement lié, aucune donnée commerciale privée copiée dans le registre Catalogue.
 - Historique paginé, rapport complet imprimable/CSV privé FR/EN/mobile/sombre, guides/README et captures; une migration et schéma/client alignés. Annulation commerciale sans effet implicite sur le stock; aucune facture, valorisation ou écriture comptable créée.
