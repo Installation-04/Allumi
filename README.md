@@ -529,3 +529,13 @@ Start member access or invitations from editable Catalogue/stock edit, view-only
 ![Operational permissions](docs/images/profils-operationnels-desktop.png)
 
 <img src="docs/images/profils-operationnels-mobile.png" alt="Permission templates on mobile" width="412">
+
+## Partial supplier order receiving
+
+Receive a tracked order line after a signed preview, with exact received/remaining quantities and one linked stock movement. Correct it with an immutable linked inverse, then print or export its complete private history. Accounting, inventory valuation and supplier bills stay separate.
+
+[Receiving guide](docs/Receptions-de-commandes-fournisseurs.md)
+
+![Linked order receipts](docs/images/receptions-commandes-en-dark-desktop.png)
+
+<img src="docs/images/receptions-commandes-en-dark-mobile.png" alt="Order receipts on mobile" width="412">

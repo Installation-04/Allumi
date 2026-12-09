@@ -528,3 +528,13 @@ Prépare les accès ou invitations avec un modèle ajustable Catalogue/Stocks é
 ![Permissions opérationnelles](docs/images/profils-operationnels-desktop.png)
 
 <img src="docs/images/profils-operationnels-mobile.png" alt="Modèles de permissions sur mobile" width="412">
+
+## Réceptions partielles de commandes
+
+Réceptionne une ligne suivie après aperçu signé, avec reçu/restant exact et mouvement de stock lié. Corrige par un inverse immuable, puis imprime ou exporte son historique privé complet. Comptabilité, valorisation et factures restent séparées.
+
+[Guide des réceptions](docs/Receptions-de-commandes-fournisseurs.md)
+
+![Réceptions liées au stock](docs/images/receptions-commandes-desktop.png)
+
+<img src="docs/images/receptions-commandes-mobile.png" alt="Réceptions sur mobile" width="412">

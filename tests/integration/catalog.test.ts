@@ -531,3 +531,14 @@ it('isolates supplier orders and their allocation counter from accounting and pr
  const policies=await q<{qual:string|null;with_check:string|null}>("SELECT qual,with_check FROM pg_policies WHERE tablename IN ('purchase_order','purchase_order_counter') AND policyname LIKE 'module_%'");expect(policies).toHaveLength(6);for(const p of policies)expect((p.qual??'')+(p.with_check??'')).toContain("'purchases'");expect(await q("SELECT policyname FROM pg_policies WHERE tablename='audit_log' AND policyname='purchase_order_audit_scope' AND permissive='RESTRICTIVE'")).toHaveLength(1);
  expect(await q("SELECT conname FROM pg_constraint WHERE conrelid='purchase_order'::regclass AND conname='purchase_order_contact_fkey'")).toHaveLength(1);
 });
+
+it('enforces atomic tenant receipt links, immutable guards and restricted commercial audit',async()=>{
+ expect(await q("SELECT relname FROM pg_class WHERE relname='order_receipt' AND relrowsecurity AND relforcerowsecurity")).toHaveLength(1);
+ expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN('order_receipt_guard','order_receipt_audit','stock_order_link_guard')")).toHaveLength(3);
+ const [link]=await q<{deferrable:boolean;deferred:boolean;validated:boolean}>("SELECT condeferrable AS deferrable,condeferred AS deferred,convalidated AS validated FROM pg_constraint WHERE conname='stock_movement_order_receipt_fkey'");expect(link).toEqual({deferrable:true,deferred:true,validated:true});
+ expect(await q("SELECT conname FROM pg_constraint WHERE conname IN('order_receipt_order_fkey','order_receipt_stock_fkey','order_receipt_movement_fkey','order_receipt_reverses_fkey')")).toHaveLength(4);
+ const policies=await q<{cmd:string;qual:string|null;with_check:string|null}>("SELECT cmd,qual,with_check FROM pg_policies WHERE tablename='order_receipt' AND permissive='RESTRICTIVE'");expect(policies.map(x=>x.cmd).sort()).toEqual(['INSERT','SELECT']);for(const p of policies){expect(`${p.qual}${p.with_check}`).toContain('purchases');expect(`${p.qual}${p.with_check}`).toContain('catalog');}
+ for(const f of await q<{definer:boolean;public_execute:boolean}>("SELECT prosecdef AS definer,has_function_privilege('public',oid,'EXECUTE') AS public_execute FROM pg_proc WHERE proname IN('order_receipt_guard','stock_order_link_guard')"))expect(f).toEqual({definer:false,public_execute:false});
+ expect((await q("SELECT has_table_privilege('allumi_app','order_receipt','UPDATE') AS upd,has_table_privilege('allumi_app','order_receipt','DELETE') AS del,has_table_privilege('allumi_app','order_receipt','TRUNCATE') AS trunc"))[0]).toEqual({upd:false,del:false,trunc:false});
+ expect((await q("SELECT qual FROM pg_policies WHERE tablename='audit_log' AND policyname='order_receipt_audit_scope'"))[0]?.qual).toContain('purchases');
+});

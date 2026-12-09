@@ -118,3 +118,5 @@ Depuis alpha.119, [[Brouillons-de-factures-depuis-les-heures]] crée un brouillo
 [[Commandes-fournisseurs]] : brouillons persistants, confirmation après aperçu signé, numéro PO et document figé, annulation/abandon motivés, copies imprimables/CSV et permissions commerciales indépendantes. Réception, réservation, conversion en facture et valorisation restent distinctes.
 
 [[Profils-operationnels]] : modèles de permissions ajustables Catalogue/Stocks et Acheteur, validation admin alignée pour Catalogue seul, références financières protégées et sauvegarde explicite. Réception de commandes et accès serveur restent distincts.
+
+[[Receptions-de-commandes-fournisseurs]] : réceptions partielles par ligne suivie, aperçu signé et confirmation idempotente, reçu/restant exact et mouvement atomique, inverse lié et historique/rapport privé complet borné. Aucune réception automatique à la confirmation/annulation commerciale, ni facture, valorisation ou écriture.
