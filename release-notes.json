@@ -2798,5 +2798,69 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.127": {
+    "en": {
+      "title": "Operational permission templates",
+      "added": [
+        {
+          "text": "Start member access or an invitation from Catalogue/stock edit, view-only or Buyer templates. Each fills the role and all seven module fields in that form, ready to review and adjust before saving.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Catalogue-only operators can maintain basic item fields and physical stock without access to Accounting, Taxes, Sales, Contacts or Supplier orders. Existing financial and tax defaults remain protected.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "fixed": [
+        {
+          "text": "Admin validation now accepts standalone Catalogue/stock access consistently with services and database rules. Read-only ceilings and all other module dependencies remain enforced.",
+          "guide": "Profils-operationnels"
+        },
+        {
+          "text": "Refused access changes or invitations retain their entered role, module levels and email for correction.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "installation": [
+        {
+          "text": "Usual update; no migration, dependency or environment change. Existing access and global server delegations are unchanged. Templates only fill a form; receiving supplier orders is still a separate feature.",
+          "guide": "Profils-operationnels"
+        }
+      ]
+    },
+    "fr-CA": {
+      "title": "Modèles de permissions opérationnels",
+      "added": [
+        {
+          "text": "Préparez les accès ou une invitation avec un modèle Catalogue/Stocks écriture, lecture seule ou Acheteur. Chacun remplit le rôle et les sept modules du formulaire, à vérifier et ajuster avant enregistrement.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Un opérateur Catalogue peut gérer les champs de base et le stock physique sans Comptabilité, Taxes, Ventes, Contacts ou Commandes. Les références comptables et fiscales existantes restent protégées.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "fixed": [
+        {
+          "text": "La validation admin accepte désormais Catalogue/Stocks seul, comme les services et la base. Le plafond lecture seule et les dépendances des autres modules restent appliqués.",
+          "guide": "Profils-operationnels"
+        },
+        {
+          "text": "Une sauvegarde d’accès ou invitation refusée conserve le rôle, les niveaux et le courriel saisis pour correction.",
+          "guide": "Profils-operationnels"
+        }
+      ],
+      "installation": [
+        {
+          "text": "Mise à jour habituelle, sans migration, dépendance ou configuration nouvelle. Les accès existants et délégations serveur ne sont pas modifiés. Les modèles remplissent un formulaire; recevoir une commande reste une fonction distincte.",
+          "guide": "Profils-operationnels"
+        }
+      ]
+    }
   }
 }

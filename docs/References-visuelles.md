@@ -1006,3 +1006,15 @@ Voir [[Commandes-fournisseurs]]. Les captures utilisent une entreprise et un fou
 ![Confirmed supplier order in English and dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/commandes-fournisseurs-en-dark-mobile.png" alt="Confirmed supplier order on mobile in English and dark theme" width="412">
+
+## Profils opérationnels
+
+Voir [[Profils-operationnels]].
+
+![Modèles de permissions](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-mobile.png" alt="Permissions sur mobile" width="412">
+
+![English permission templates in dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-en-dark-mobile.png" alt="English permission templates on mobile" width="412">

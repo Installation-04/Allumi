@@ -166,3 +166,5 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Apercu-de-commande-fournisseur]]
 
 - [[Commandes-fournisseurs]]
+
+[[Profils-operationnels]] : modèles ajustables Catalogue/Stocks et Acheteur pour les accès et invitations.

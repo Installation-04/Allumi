@@ -575,7 +575,7 @@
       "password": "Enter a name and a password of at least 12 characters, different from the email.",
       "invitationInvalid": "Invalid, expired, revoked or already used invitation. If the account exists, sign in with the invited email before trying again.",
       "rateLimited": "Too many attempts. Try again in 15 minutes.",
-      "dependencies": "The selected modules require their supporting read access. Sales write needs Accounting write. Supplier orders need Contacts, Catalogue and Taxes, without Accounting.",
+      "dependencies": "The supporting read access is missing. Sales write needs Accounting write; Audit keeps its financial dependencies. Taxes needs Accounting unless Supplier orders is enabled. Catalogue and stock can be used alone.",
       "confirm": "Confirm the action before continuing."
     },
     "integrations": {
@@ -1764,7 +1764,7 @@
     "superAdmin": "You are a super administrator of this instance. Company permissions and server access are separate.",
     "role": "Role",
     "permissions": "Module permissions",
-    "permissionHint": "Admin: full access. Viewer: read access at most. Sales write access requires Accounting write access and at least read access to Contacts, Products and Taxes. Audit requires read access to every module. Reading Sales requires Contacts, Products, Accounting and Taxes read access; Products requires Accounting and Taxes, and Taxes requires Accounting.",
+    "permissionHint": "Admins keep full company access; Read only remains capped at read. Sales needs Contacts, Catalogue, Accounting and Taxes read, plus Accounting write for Sales write. Audit needs read access to those five modules. Taxes needs Accounting unless Supplier orders is enabled with its required reads.",
     "modules": {
       "contacts": "Contacts",
       "catalog": "Products and services",
@@ -1811,7 +1811,15 @@
     "grantServer": "Grant server administration",
     "revokeServer": "Revoke server administration",
     "adminPassword": "Your current password",
-    "purchaseOrdersHint": "Supplier orders are disabled by default for non-admin members. Grant Contacts, Catalogue and Taxes read access, then order read/write access. Accounting is not required for this module."
+    "purchaseOrdersHint": "Supplier orders are disabled by default for non-admin members. Grant Contacts, Catalogue and Taxes read access, then order read/write access. Accounting is not required for this module.",
+    "profilesTitle": "Start from a permission template",
+    "profilesHint": "These buttons replace the role and all seven module fields in this form. Review and adjust them, then save or send the invitation. They do not grant server access.",
+    "catalogOnlyHint": "Catalogue and stock can be used without Accounting, Taxes, Sales, Contacts or Supplier orders. Basic product fields and selling prices follow Catalogue access; changing financial or tax defaults requires the corresponding read access.",
+    "profiles": {
+      "catalogWriter": "Catalogue and stock — edit",
+      "catalogReader": "Catalogue and stock — view only",
+      "buyer": "Supplier orders — buyer"
+    }
   },
   "integrations": {
     "title": "Integrations",

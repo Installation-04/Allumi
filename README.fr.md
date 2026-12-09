@@ -518,3 +518,13 @@ Sauvegarde/édition des brouillons, aperçu fiscal puis confirmation d’un docu
 ![Commande fournisseur confirmée](docs/images/commandes-fournisseurs-desktop.png)
 
 <img src="docs/images/commandes-fournisseurs-mobile.png" alt="Commande confirmée sur mobile" width="412">
+
+## Modèles de permissions opérationnels
+
+Prépare les accès ou invitations avec un modèle ajustable Catalogue/Stocks écriture, lecture seule ou Acheteur. Vérifie puis enregistre les champs; les opérateurs Catalogue n’ont pas besoin d’accès financier et les références comptables/fiscales restent protégées. Les délégations serveur restent distinctes.
+
+[Guide des modèles](docs/Profils-operationnels.md)
+
+![Permissions opérationnelles](docs/images/profils-operationnels-desktop.png)
+
+<img src="docs/images/profils-operationnels-mobile.png" alt="Modèles de permissions sur mobile" width="412">
