@@ -1,0 +1,20 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { can } from '@/modules/companies';
+import { getReceiptLedger,RECEIPT_EXPORT_LIMIT } from '@/modules/purchases';
+import { quantity } from '@/modules/stock';
+import { todayIso } from '@/modules/ledger';
+import { AppError } from '@/platform/errors';
+import { getTranslations } from '@/platform/i18n/server';
+import { orderCompany } from '../../_access';
+import { ReceiptForm } from './form';
+import { prepareAction,confirmAction } from './actions';
+export const dynamic='force-dynamic';
+export default async function Page({params,searchParams}:{params:Promise<{companyId:string;orderId:string}>;searchParams:Promise<{page?:string}>}){
+ const {actor,company,locale}=await orderCompany(params),{orderId}=await params,query=await searchParams;if(query.page!==undefined&&(typeof query.page!=='string'||!/^\d+$/.test(query.page)))notFound();
+ const r=await getReceiptLedger(actor,orderId,Number(query.page??1)).catch(e=>{if(e instanceof AppError&&e.key==='orderReceipts.notFound')notFound();throw e;});if(!['CONFIRMED','CANCELLED'].includes(r.status))notFound();
+ const t=await getTranslations('orderReceipts'),s=await getTranslations('stock'),manage=can(company,'purchaseOrder.manage')&&can(company,'catalog.manage'),base=`/c/${company.id}/commandes/${orderId}`,q=(n:string)=>quantity(BigInt(n),locale),prepare=prepareAction.bind(null,company.id,orderId),confirm=confirmAction.bind(null,company.id,orderId);
+ return <section className="min-w-0 max-w-5xl space-y-5 break-words"><h1 className="text-2xl font-semibold">{t('title')} · {r.number}</h1><p>{t('scope')}</p><p>{t('rightsHint')}</p><Link className="inline-flex min-h-11 items-center underline" href={base}>{t('back')}</Link>{r.count<=RECEIPT_EXPORT_LIMIT?<Link className="ml-4 inline-flex min-h-11 items-center underline" href={`${base}/receptions/rapport`}>{t('report')}</Link>:<p>{t('exportLimit')}</p>}{r.status==='CANCELLED'&&<p role="status">{t('cancelledHint')}</p>}
+ <div className="space-y-4">{r.lines.map(l=><article key={l.index} className="space-y-3 rounded border p-4"><h2 className="font-semibold">{l.index+1}. {l.description}</h2><p>{t('ordered')}: {q(l.ordered)} {s(l.unit)} · {t('received')}: {q(l.received)} · {t('remaining')}: {q((BigInt(l.ordered)-BigInt(l.received)).toString())}</p><p>{t('available')}: {q(l.balance)} {s(l.stockUnit??l.unit)}</p>{l.stockId&&<Link className="inline-flex min-h-11 items-center underline" href={`/c/${company.id}/stocks/${l.itemId}`}>{t('stock')}</Link>}{(!l.stockId||l.stockUnit!==l.unit||!l.active)?<p>{t('unavailable')}</p>:r.status==='CONFIRMED'&&BigInt(l.received)<BigInt(l.ordered)&&manage&&<details key={`${r.receiptCount}:${l.stockCount}`}><summary className="min-h-11 cursor-pointer underline">{t('receive')}</summary><ReceiptForm prepare={prepare} confirm={confirm} lineIndex={l.index} today={todayIso()} locale={locale}/></details>}</article>)}</div>
+ <h2 className="text-xl font-semibold">{t('history')}</h2>{r.count===0&&<p>{t('empty')}</p>}<ul className="space-y-3">{r.entries.map(e=>{const l=r.lines[e.lineIndex]!;return <li key={e.id} className="space-y-2 rounded border p-4"><h3 className="font-semibold">{e.date} · {t(e.kind)} · {e.lineIndex+1}. {l.description}</h3><p>{t('delta')}: {q(e.delta)} {s(l.unit)} · {t('before')}: {q(e.before)} → {q((BigInt(e.before)+BigInt(e.delta)).toString())}</p><p>{e.reason}</p>{e.reversed&&<p>{t('reversed')}</p>}{manage&&l.active&&e.kind==='RECEIPT'&&!e.reversed&&<details key={`${r.receiptCount}:${l.stockCount}`}><summary className="min-h-11 cursor-pointer underline">{t('reverse')}</summary><ReceiptForm prepare={prepare} confirm={confirm} lineIndex={e.lineIndex} reversesId={e.id} today={todayIso()} locale={locale}/></details>}</li>;})}</ul><nav aria-label={t('history')} className="flex flex-wrap gap-4"><p>{t('page',{page:r.page,pages:r.pages})}</p>{r.page>1&&<Link className="min-h-11 underline" href={`${base}/receptions?page=${r.page-1}`}>{t('previous')}</Link>}{r.page<r.pages&&<Link className="min-h-11 underline" href={`${base}/receptions?page=${r.page+1}`}>{t('next')}</Link>}</nav></section>;
+}

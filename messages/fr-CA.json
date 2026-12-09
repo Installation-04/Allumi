@@ -977,7 +977,8 @@
       "policyQuantity": "Saisir une quantité valide pour cette unité.",
       "policyStale": "Le seuil a changé. Recharger et le vérifier avant d’enregistrer.",
       "policyNoChange": "Ce seuil est inchangé.",
-      "listLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
+      "listLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres.",
+      "linked": "Corrige cette réception depuis la commande; un inverse manuel désynchroniserait le reçu et le stock."
     },
     "orderPreview": {
       "invalid": "Vérifier les dates et les 1 à 50 lignes : quantités exactes positives, pièces entières et prix à deux décimales.",
@@ -993,6 +994,20 @@
       "confirm": "Confirmer explicitement cette opération.",
       "review": "Cet aperçu est modifié, expiré ou appartient à un autre membre. Le recalculer.",
       "changed": "Le fournisseur, les articles ou les réglages fiscaux ont changé. Recalculer l’aperçu de confirmation."
+    },
+    "orderReceipts": {
+      "notFound": "Commande introuvable.",
+      "limit": "Rapport trop volumineux : limite de 5 000 mouvements.",
+      "invalid": "Vérifie la ligne, la quantité, la date et le motif.",
+      "item": "Réactive un article suivi avec la même unité avant de recevoir ou corriger.",
+      "closed": "La commande doit être confirmée pour recevoir; aucune réception nouvelle après annulation.",
+      "inverse": "Cette réception ne peut plus être inversée. Recharge son historique.",
+      "date": "Choisis une date valide, non future, au plus tôt le dernier mouvement.",
+      "quantity": "La quantité doit être positive, respecter l’unité et ne pas dépasser le restant à recevoir.",
+      "balance": "Le mouvement dépasserait les limites du stock ou rendrait son solde négatif.",
+      "review": "Aperçu expiré ou invalide : prépare un nouvel aperçu avec ton compte.",
+      "confirm": "Confirme explicitement le mouvement physique.",
+      "stale": "La commande ou le stock a changé. Recharge puis prépare un nouvel aperçu; aucun mouvement n’a été ajouté."
     }
   },
   "settingsPage": {
@@ -4437,7 +4452,8 @@
     "invalidThreshold": "Saisir une quantité valide pour cette unité.",
     "previewHint": "L’aperçu utilise la quantité chargée. Les mouvements peuvent la modifier; ce réglage ne réserve aucun stock.",
     "exportList": "Exporter les stocks filtrés en CSV",
-    "listExportLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres."
+    "listExportLimit": "L’export complet est limité à 1 000 articles. Préciser les filtres.",
+    "linked": "Mouvement lié à une commande : correction depuis sa réception par un membre autorisé."
   },
   "orderPreview": {
     "title": "Aperçu de commande fournisseur",
@@ -4511,5 +4527,58 @@
     "closeCheck": "Je confirme la fermeture de ce document avec le motif indiqué.",
     "print": "Imprimer la commande",
     "export": "Exporter la commande CSV"
+  },
+  "orderReceipts": {
+    "title": "Réceptions de commande",
+    "scope": "Registre physique uniquement : aucune facture, valorisation, taxe à déclarer ou écriture comptable créée.",
+    "rightsHint": "Recevoir ou corriger nécessite Commandes et Catalogue en écriture, avec Contacts et Taxes en lecture.",
+    "back": "Retour à la commande",
+    "report": "Rapport complet, impression et CSV",
+    "exportLimit": "Le rapport complet est limité à 5 000 mouvements; aucun export partiel n’est proposé.",
+    "cancelledHint": "L’annulation commerciale ne change pas le stock reçu. Aucune nouvelle réception après annulation; une correction physique liée reste possible.",
+    "ordered": "Commandé",
+    "received": "Reçu net",
+    "remaining": "Restant à recevoir",
+    "available": "Stock disponible",
+    "stock": "Ouvrir le stock",
+    "unavailable": "Réception indisponible : article actif suivi et unité identique requis. Les lignes manuelles et services non suivis ne créent pas de stock.",
+    "receive": "Recevoir cette ligne",
+    "reverse": "Corriger par inverse lié",
+    "amount": "Quantité à recevoir",
+    "date": "Date du mouvement",
+    "reason": "Motif privé de réception ou correction",
+    "dateHint": "Date non future, au plus tôt le dernier mouvement de l’article. Quantités exactes à trois décimales; pièces entières.",
+    "prepare": "Préparer l’aperçu de réception",
+    "loading": "Calcul en cours…",
+    "review": "Vérifier le mouvement physique",
+    "delta": "Variation",
+    "before": "Stock avant",
+    "after": "Stock après",
+    "reviewHint": "Aperçu lié au membre, valable trente minutes. Toute modification ou évolution de l’historique exige un nouvel aperçu.",
+    "confirm": "Confirmer le mouvement lié",
+    "confirmCheck": "Je confirme les quantités et le mouvement de stock présenté.",
+    "history": "Historique des réceptions et corrections",
+    "empty": "Aucune réception enregistrée.",
+    "reversed": "Réception corrigée par un inverse lié.",
+    "page": "Page {page} sur {pages}",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "print": "Imprimer le rapport complet",
+    "csv": "Exporter les réceptions CSV",
+    "state": "État commercial",
+    "lines": "Quantités par ligne",
+    "order": "Commande",
+    "line": "Ligne",
+    "kind": "Type",
+    "yes": "Oui",
+    "no": "Non",
+    "RECEIPT": "Réception",
+    "REVERSAL": "Inverse lié",
+    "UNIT": "pièces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "mètres",
+    "CONFIRMED": "Commande confirmée — aucun envoi automatique",
+    "CANCELLED": "Commande annulée — montants originaux conservés"
   }
 }

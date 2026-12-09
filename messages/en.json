@@ -977,7 +977,8 @@
       "policyQuantity": "Enter a valid quantity for this unit.",
       "policyStale": "The threshold changed. Reload and review it before saving.",
       "policyNoChange": "This threshold is unchanged.",
-      "listLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
+      "listLimit": "Complete stock list export is limited to 1,000 items. Refine the filters.",
+      "linked": "Correct this receipt from its order; a manual inverse would desynchronize received quantities and stock."
     },
     "orderPreview": {
       "invalid": "Check the dates and 1 to 50 lines: positive exact quantities, whole pieces and prices with two decimals.",
@@ -993,6 +994,20 @@
       "confirm": "Explicitly confirm this operation.",
       "review": "This preview is altered, expired or belongs to another member. Calculate it again.",
       "changed": "Supplier, items or tax settings changed. Calculate a new confirmation preview."
+    },
+    "orderReceipts": {
+      "notFound": "Order not found.",
+      "limit": "Report too large: 5,000 movement limit.",
+      "invalid": "Check the line, quantity, date and reason.",
+      "item": "Reactivate a tracked item with the same unit before receiving or correcting.",
+      "closed": "An order must be confirmed to receive; no new receipt after cancellation.",
+      "inverse": "This receipt can no longer be reversed. Reload its history.",
+      "date": "Choose a valid date, not in the future or before the latest movement.",
+      "quantity": "Quantity must be positive, match the unit and not exceed the remaining amount.",
+      "balance": "The movement would exceed stock limits or make its balance negative.",
+      "review": "Expired or invalid preview: prepare a fresh preview using your account.",
+      "confirm": "Explicitly confirm the physical movement.",
+      "stale": "The order or stock changed. Reload and prepare a fresh preview; no movement was added."
     }
   },
   "settingsPage": {
@@ -4437,7 +4452,8 @@
     "invalidThreshold": "Enter a valid quantity for this unit.",
     "previewHint": "Preview uses the loaded quantity. Movements may change it; this setting does not reserve stock.",
     "exportList": "Export filtered stock CSV",
-    "listExportLimit": "Complete stock list export is limited to 1,000 items. Refine the filters."
+    "listExportLimit": "Complete stock list export is limited to 1,000 items. Refine the filters.",
+    "linked": "Movement linked to an order: an authorized member must correct it from its receipt."
   },
   "orderPreview": {
     "title": "Supplier order preview",
@@ -4511,5 +4527,58 @@
     "closeCheck": "I confirm closing this document with the stated reason.",
     "print": "Print order",
     "export": "Export order CSV"
+  },
+  "orderReceipts": {
+    "title": "Order receipts",
+    "scope": "Physical register only: no supplier bill, valuation, tax filing amount or journal entry is created.",
+    "rightsHint": "Receiving or correcting needs Supplier orders and Catalogue write, with Contacts and Taxes read.",
+    "back": "Back to order",
+    "report": "Complete report, print and CSV",
+    "exportLimit": "The complete report is limited to 5,000 movements; partial exports are refused.",
+    "cancelledHint": "Commercial cancellation does not change received stock. No new receipt after cancellation; a linked physical correction remains possible.",
+    "ordered": "Ordered",
+    "received": "Net received",
+    "remaining": "Remaining to receive",
+    "available": "Available stock",
+    "stock": "Open inventory",
+    "unavailable": "Receiving unavailable: an active tracked item with a matching unit is required. Manual lines and untracked services do not generate stock.",
+    "receive": "Receive this line",
+    "reverse": "Correct with linked inverse",
+    "amount": "Quantity to receive",
+    "date": "Movement date",
+    "reason": "Private receipt or correction reason",
+    "dateHint": "No future date or date before the item’s latest movement. Three exact decimals; whole pieces.",
+    "prepare": "Prepare receipt preview",
+    "loading": "Calculating…",
+    "review": "Review physical movement",
+    "delta": "Change",
+    "before": "Stock before",
+    "after": "Stock after",
+    "reviewHint": "Member-bound preview valid for thirty minutes. Any edit or history change needs a fresh preview.",
+    "confirm": "Confirm linked movement",
+    "confirmCheck": "I confirm the quantities and stock movement shown.",
+    "history": "Receipt and correction history",
+    "empty": "No receipt recorded.",
+    "reversed": "Receipt corrected with a linked inverse.",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "print": "Print complete report",
+    "csv": "Export receipts CSV",
+    "state": "Commercial status",
+    "lines": "Quantities by line",
+    "order": "Order",
+    "line": "Line",
+    "kind": "Type",
+    "yes": "Yes",
+    "no": "No",
+    "RECEIPT": "Receipt",
+    "REVERSAL": "Linked inverse",
+    "UNIT": "pieces",
+    "KG": "kg",
+    "L": "litres",
+    "M": "metres",
+    "CONFIRMED": "Confirmed order — not automatically sent",
+    "CANCELLED": "Cancelled order — original amounts retained"
   }
 }

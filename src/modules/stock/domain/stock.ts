@@ -9,11 +9,11 @@ export function parseQuantity(value:unknown):bigint|null {
  const [whole,fraction='']=value.trim().replace(',','.').split('.'),n=BigInt(whole!)*1000n+BigInt(fraction.padEnd(3,'0'));return n<=MAX_STOCK?n:null;
 }
 export function quantity(n:bigint,locale:Locale='en'):string {const sign=n<0n?'-':'';n=n<0n?-n:n;const f=(n%1000n).toString().padStart(3,'0').replace(/0+$/,'');return sign+(n/1000n).toString()+(f?(locale==='en'?'.':',')+f:'');}
-export type StockMove={id:string;kind:'RECEIPT'|'ISSUE'|'REVERSAL';date:string;delta:bigint;before:bigint;reason:string;reversesId:string|null;reversed:boolean};
+export type StockMove={id:string;kind:'RECEIPT'|'ISSUE'|'REVERSAL';date:string;delta:bigint;before:bigint;reason:string;reversesId:string|null;reversed:boolean;linked?:boolean};
 export type StockDetail={itemId:string;stockId:string|null;name:string;code:string|null;active:boolean;unit:StockUnit|null;balance:bigint;threshold:bigint|null;policyRevision:number;latest:string|null;count:number;page:number;pages:number;moves:StockMove[]};
 export function validDate(date:string,today:string,latest:string|null){return isValidIsoDate(date)&&date<=today&&(!latest||date>=latest);}
-export type StockLabel='title'|'scope'|'item'|'unit'|'balance'|'date'|'kind'|'delta'|'before'|'after'|'reason'|'reversed'|'yes'|'no'|StockUnit|StockMove['kind'];
-export function stockCsv(r:StockDetail,locale:Locale,t:(k:StockLabel)=>string){if(!r.stockId||r.moves.length!==r.count||r.count>EXPORT_LIMIT)throw new RangeError('incomplete stock export');return toCsv([[t('title')],[t('scope')],[t('item'),r.code??'',r.name],[t('unit'),t(r.unit!)],[t('balance'),quantity(r.balance,locale)],[t('date'),t('kind'),t('delta'),t('before'),t('after'),t('reason'),t('reversed')],...r.moves.map(m=>[m.date,t(m.kind),quantity(m.delta,locale),quantity(m.before,locale),quantity(m.before+m.delta,locale),m.reason,t(m.reversed?'yes':'no')])],csvFormatFor(locale));}
+export type StockLabel='title'|'scope'|'item'|'unit'|'balance'|'date'|'kind'|'delta'|'before'|'after'|'reason'|'reversed'|'yes'|'no'|'linked'|StockUnit|StockMove['kind'];
+export function stockCsv(r:StockDetail,locale:Locale,t:(k:StockLabel)=>string){if(!r.stockId||r.moves.length!==r.count||r.count>EXPORT_LIMIT)throw new RangeError('incomplete stock export');return toCsv([[t('title')],[t('scope')],[t('item'),r.code??'',r.name],[t('unit'),t(r.unit!)],[t('balance'),quantity(r.balance,locale)],[t('date'),t('kind'),t('delta'),t('before'),t('after'),t('reason'),t('reversed')],...r.moves.map(m=>[m.date,t(m.kind),quantity(m.delta,locale),quantity(m.before,locale),quantity(m.before+m.delta,locale),m.linked?t('linked'):m.reason,t(m.reversed?'yes':'no')])],csvFormatFor(locale));}
 
 export const STOCK_STATUSES=['ALL','LOW','OK','NONE'] as const;
 export type StockFilter=typeof STOCK_STATUSES[number];

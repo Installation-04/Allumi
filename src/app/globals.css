@@ -195,3 +195,8 @@ main:has(> .company-workspace) { max-width: none; padding: 0; }
   .purchase-order-preview { border: 0; border-radius: 0; padding: 0; overflow-wrap: anywhere; }
   .purchase-order-preview li { break-inside: avoid; }
 }
+
+@media print {
+  .receipt-report, .receipt-report * { color: #000 !important; background: #fff !important; border-color: #000 !important; box-shadow: none !important; }
+  .receipt-report > div { break-inside: avoid; }
+}

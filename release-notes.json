@@ -2862,5 +2862,59 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.129": {
+    "en": {
+      "title": "Partial supplier order receipts",
+      "added": [
+        {
+          "text": "Receive part or all of a confirmed tracked order line after reviewing a signed preview. Net received, remaining quantities and stock move together in one idempotent transaction.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        },
+        {
+          "text": "Correct a receipt with a linked immutable inverse and consult its complete history, print report or private CSV in French or English.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Catalogue identifies linked movements and refuses manual inverses that would desynchronize order quantities. Private commercial reasons, supplier details, prices and taxes stay out of its log.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "The usual server update applies one migration and aligns Prisma. Supplier orders and Catalogue write plus Contacts/Taxes read are required; the Buyer template needs explicit Catalogue write. No Accounting permission is added, and no bill, valuation or journal entry is created.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ]
+    },
+    "fr-CA": {
+      "title": "Réceptions partielles de commandes fournisseurs",
+      "added": [
+        {
+          "text": "Réceptionnez une partie ou tout le restant d’une ligne suivie confirmée après aperçu signé. Reçu net, restant et stock évoluent ensemble dans une transaction idempotente.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        },
+        {
+          "text": "Corrigez une réception par un inverse lié immuable et consultez son historique, son rapport imprimable ou son CSV privé complet en français/anglais.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Catalogue identifie les mouvements liés et refuse les inverses manuels qui désynchroniseraient les quantités commandées. Motifs privés, fournisseur, prix et taxes restent hors de son registre.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "La mise à jour habituelle applique une migration et aligne Prisma. Commandes et Catalogue écriture, Contacts/Taxes lecture requis; accorder Catalogue écriture explicitement au modèle Acheteur. Aucun droit comptable ajouté, aucune facture, valorisation ou écriture créée.",
+          "guide": "Receptions-de-commandes-fournisseurs"
+        }
+      ]
+    }
   }
 }

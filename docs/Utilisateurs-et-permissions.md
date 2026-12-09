@@ -123,3 +123,7 @@ Le module Commandes fournisseurs est désactivé par défaut hors admins. Accord
 ## Modèles ajustables de permissions
 
 [[Profils-operationnels]] : Catalogue/Stocks écriture ou lecture seule, et Acheteur. Chaque modèle remplit uniquement le rôle et les sept niveaux du formulaire courant, puis nécessite enregistrement ou invitation. Catalogue/Stocks peut être accordé seul sans Comptabilité/Taxes; les références financières/fiscales restent protégées et les dépendances des autres modules conservées. Les délégations serveur restent distinctes.
+
+## Réceptions de commandes
+
+[[Receptions-de-commandes-fournisseurs]] : consultation avec Commandes et ses lectures dépendantes; réception/correction avec Commandes et Catalogue écriture, Contacts/Taxes lecture, sans Comptabilité. Le modèle Acheteur nécessite un passage explicite de Catalogue lecture à écriture. Les plafonds lecture seule restent appliqués. Le registre Catalogue ne dévoile pas le motif commercial privé et ne permet pas de contourner les inverses liés.

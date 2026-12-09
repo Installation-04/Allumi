@@ -62,3 +62,7 @@ La fiche propose aussi un seuil minimal révisionné, avec aperçu et confirmati
 ## Préparer un profil depuis les paramètres admin
 
 [[Profils-operationnels]] propose Catalogue/Stocks écriture ou lecture seule. La validation admin accepte Catalogue seul sans Taxes, Comptabilité, Ventes, Contacts ou Commandes; le modèle écriture autorise aussi les champs de base et prix du catalogue. Les références financières/fiscales existantes restent protégées. Choisir un modèle ne crée pas de mouvement et nécessite d’enregistrer les accès.
+
+## Mouvements liés à une réception
+
+[[Receptions-de-commandes-fournisseurs]] ajoute des réceptions explicites et leurs inverses atomiquement liés. Le registre Catalogue montre une origine générique, sans motif commercial privé, prix, fournisseur ou taxes; un inverse manuel est refusé pour ces mouvements, même sans accès Commandes. Corriger depuis la réception avec Commandes et Catalogue écriture. Les mouvements manuels existants restent séparés et ne changent pas le reçu d’une commande.

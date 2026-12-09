@@ -24,3 +24,6 @@ export type { OrderPreview,OrderPreviewInput,OrderLabel } from './domain/order-p
 export { previewBuyerOrder } from './service/order-preview';
 export { getPurchaseOrder,listPurchaseOrders,savePurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder } from './service/orders';
 export * from './domain/orders';
+
+export { getReceiptLedger,prepareReceipt,confirmReceipt } from './service/receipts';
+export * from './domain/receipts';

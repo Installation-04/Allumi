@@ -168,3 +168,5 @@ Suggestions : [[Suggestions-de-recherche]] — résultats autorisés pendant la 
 - [[Commandes-fournisseurs]]
 
 [[Profils-operationnels]] : modèles ajustables Catalogue/Stocks et Acheteur pour les accès et invitations.
+
+[[Receptions-de-commandes-fournisseurs]] : reçus/restants exacts, réceptions partielles et inverses liés au stock.

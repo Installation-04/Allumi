@@ -53,7 +53,7 @@ La simulation conserve ses copies distinctes marquées **non enregistré et non 
 
 ## Comptabilité et limites
 
-Les taxes affichées sont celles de la commande commerciale et n’alimentent ni déclaration fiscale ni CTI/RTI. Les factures fournisseurs validées restent les pièces comptables. Aucune conversion automatique en facture, réception partielle, mouvement de stock, réservation, valorisation ou paiement n’est livré par ce parcours. Le registre physique reste séparé : [[Registre-physique-des-stocks]].
+Les taxes affichées sont celles de la commande commerciale et n’alimentent ni déclaration fiscale ni CTI/RTI. Les factures fournisseurs validées restent les pièces comptables. La confirmation commerciale ne crée pas de mouvement. Une réception partielle explicite avec correction liée est disponible séparément : [[Receptions-de-commandes-fournisseurs]]. Aucune conversion automatique en facture, réservation, valorisation ou paiement. Le registre physique reste séparé : [[Registre-physique-des-stocks]].
 
 L’historique et les changements sont audités. Identité/entreprise/auteur fixes, révisions et états contrôlés, instantanés confirmés immuables et absence de suppression sont imposés par la base. Aucun droit de validation comptable n’est ajouté à un acheteur.
 
@@ -78,3 +78,7 @@ Captures réelles de données fictives, avec un acheteur sans accès Comptabilit
 ## Préparer les permissions de l’acheteur
 
 Le modèle ajustable Acheteur remplit Commandes écriture et Contacts/Catalogue/Taxes lecture, sans Comptabilité/Ventes/Audit. Il faut enregistrer ou inviter après vérification; Catalogue lecture ne donne pas la gestion du stock. Voir [[Profils-operationnels]].
+
+## Réception physique explicite
+
+Ouvrir Réceptions de commande pour recevoir une ligne suivie, après aperçu et confirmation, avec Commandes et Catalogue écriture. Annuler commercialement ne corrige pas le stock; les inverses sont liés et explicites. Voir [[Receptions-de-commandes-fournisseurs]].

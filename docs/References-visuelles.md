@@ -1018,3 +1018,15 @@ Voir [[Profils-operationnels]].
 ![English permission templates in dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-en-dark-desktop.png)
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/profils-operationnels-en-dark-mobile.png" alt="English permission templates on mobile" width="412">
+
+## Réceptions de commandes fournisseurs
+
+Voir [[Receptions-de-commandes-fournisseurs]].
+
+![Rapport des réceptions](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/receptions-commandes-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/receptions-commandes-mobile.png" alt="Réceptions sur mobile" width="412">
+
+![English receipt report in dark theme](https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/receptions-commandes-en-dark-desktop.png)
+
+<img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/receptions-commandes-en-dark-mobile.png" alt="English receipts on mobile" width="412">
