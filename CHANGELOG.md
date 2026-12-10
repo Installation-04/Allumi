@@ -4,6 +4,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Aperçu de facture fournisseur depuis une commande confirmée, avec sélection des lignes, quantités partielles et taxes à la date de facture.
+
 ## [0.4.0-alpha.129] - 2026-12-09
 
 - Réceptions partielles de commandes confirmées : aperçu signé puis confirmation idempotente par ligne suivie, reçu/restant exact, mouvement de stock lié atomiquement et corrections par inverse immuable.
