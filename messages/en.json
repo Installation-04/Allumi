@@ -4528,6 +4528,13 @@
     "print": "Print order",
     "export": "Export order CSV"
   },
+  "orderBillPreview": {
+    "title": "Supplier bill preview",
+    "scope": "Select the lines to compare and choose expense accounts. Taxes use the bill date. This preview creates no draft or reservation.",
+    "ordered": "Ordered: {quantity} {unit} × {price} CAD",
+    "calculate": "Calculate preview",
+    "loading": "Calculating…"
+  },
   "orderReceipts": {
     "title": "Order receipts",
     "scope": "Physical register only: no supplier bill, valuation, tax filing amount or journal entry is created.",

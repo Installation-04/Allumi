@@ -6,7 +6,7 @@ import { AppError, isConflict, toAppError } from "@/platform/errors";
 import { withCompany, type CompanyContext, type Tx } from "@/platform/tenant";
 import { expenseSchema } from "../domain/expense";
 import { acceptsDisbursements } from "@/modules/payments";
-import { draftSchema } from "../domain/draft";
+import { draftSchema, type DraftInput } from "../domain/draft";
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 async function run<T>(actor: CompanyContext, write: boolean, fn: (tx: Tx) => Promise<T>) {
   try { return await withCompany(actor, async tx => { await requireRole(tx, write ? "entry.post" : "ledger.read"); return fn(tx); }); }
@@ -50,6 +50,28 @@ export async function getDraft(actor: CompanyContext, id: string, kind: "BILL" |
     throw new AppError("purchases.stale");
   });
 }
+export async function calculateDraft(tx: Tx, actor: CompanyContext, data: DraftInput, rounding: "PER_LINE" | "PER_DOCUMENT") {
+  if (!await tx.contact.findFirst({ where: { id: data.contactId, companyId: actor.companyId, isActive: true, isSupplier: true, anonymizedAt: null } })) throw new AppError("purchases.supplierReference");
+  // Rate scheduling locks the same tax rows before changing effective intervals.
+  await tx.$queryRaw`SELECT id FROM tax WHERE company_id=${actor.companyId}::uuid ORDER BY id FOR SHARE`;
+  const calculated = [];
+  for (const line of data.lines) {
+    if (!await tx.account.findFirst({ where: { id: line.accountId, companyId: actor.companyId, isActive: true, type: "EXPENSE" } })) throw new AppError("purchases.supplierReference");
+    if (line.itemId && !await tx.item.findFirst({ where: { id: line.itemId, companyId: actor.companyId, isActive: true } })) throw new AppError("purchases.supplierReference");
+    const code = await tx.taxCode.findFirst({ where: { id: line.taxCodeId, companyId: actor.companyId, isActive: true }, include: { components: { include: { tax: { include: { rates: true } } } } } });
+    if (!code) throw new AppError("purchases.supplierReference");
+    const taxes = code.components.map(c => {
+      if (!c.tax.isActive || !c.tax.recoverableAccountId) throw new AppError("purchases.supplierReference");
+      try { return { id: c.taxId, rate: effectiveRate(c.tax.rates.map(r => ({ rate: r.rate.toString(), from: iso(r.effectiveFrom), to: r.effectiveTo ? iso(r.effectiveTo) : null })), data.documentDate) }; }
+      catch { throw new AppError("purchases.rate"); }
+    });
+    calculated.push({ ...line, taxes });
+  }
+  const amounts = calculated.map(line => calculateTaxes([line], rounding).subtotalCents);
+  const total = calculateTaxes(calculated, rounding);
+  if (amounts.some(n => n > MAX_LINE_CENTS) || total.totalCents > MAX_LINE_CENTS || total.totalCents <= 0n) throw new AppError("purchases.invalid");
+  return { amounts, total };
+}
 export async function saveDraft(actor: CompanyContext, input: unknown, id?: string, kind: "BILL" | "EXPENSE" = "BILL") {
   const expense = kind === "EXPENSE" ? expenseSchema.safeParse(input) : null;
   const parsed = draftSchema.safeParse(kind === "EXPENSE" && expense?.success ? { ...expense.data, dueDate: expense.data.documentDate } : input);
@@ -60,26 +82,8 @@ export async function saveDraft(actor: CompanyContext, input: unknown, id?: stri
     if (id && await lock(tx, actor, id, true, kind) !== data.revision) throw new AppError("purchases.stale");
     const company = await tx.company.findFirstOrThrow({ where: { id: actor.companyId } });
     const previous = id ? await tx.purchaseDocument.findFirstOrThrow({ where: { companyId: actor.companyId, id } }) : null;
-    if (!await tx.contact.findFirst({ where: { id: data.contactId, companyId: actor.companyId, isActive: true, isSupplier: true, anonymizedAt: null } })) throw new AppError("purchases.supplierReference");
-    // Rate scheduling locks the same tax rows before changing effective intervals.
-    await tx.$queryRaw`SELECT id FROM tax WHERE company_id=${actor.companyId}::uuid ORDER BY id FOR SHARE`;
-    const calculated = [];
-    for (const line of data.lines) {
-      if (!await tx.account.findFirst({ where: { id: line.accountId, companyId: actor.companyId, isActive: true, type: "EXPENSE" } })) throw new AppError("purchases.supplierReference");
-      if (line.itemId && !await tx.item.findFirst({ where: { id: line.itemId, companyId: actor.companyId, isActive: true } })) throw new AppError("purchases.supplierReference");
-      const code = await tx.taxCode.findFirst({ where: { id: line.taxCodeId, companyId: actor.companyId, isActive: true }, include: { components: { include: { tax: { include: { rates: true } } } } } });
-      if (!code) throw new AppError("purchases.supplierReference");
-      const taxes = code.components.map(c => {
-        if (!c.tax.isActive || !c.tax.recoverableAccountId) throw new AppError("purchases.supplierReference");
-        try { return { id: c.taxId, rate: effectiveRate(c.tax.rates.map(r => ({ rate: r.rate.toString(), from: iso(r.effectiveFrom), to: r.effectiveTo ? iso(r.effectiveTo) : null })), data.documentDate) }; }
-        catch { throw new AppError("purchases.rate"); }
-      });
-      calculated.push({ ...line, taxes });
-    }
     const rounding = previous?.taxRounding ?? company.taxRounding;
-    const amounts = calculated.map(line => calculateTaxes([line], rounding).subtotalCents);
-    const total = calculateTaxes(calculated, rounding);
-    if (amounts.some(n => n > MAX_LINE_CENTS) || total.totalCents > MAX_LINE_CENTS || total.totalCents <= 0n) throw new AppError("purchases.invalid");
+    const { amounts, total } = await calculateDraft(tx, actor, data, rounding);
     if (expense?.success) {
       const account = await tx.account.findFirst({ where: { companyId: actor.companyId, id: expense.data.paymentAccountId } });
       if (!account || !acceptsDisbursements(account)) throw new AppError("purchases.paymentAccount");
