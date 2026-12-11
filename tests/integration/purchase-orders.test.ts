@@ -1,7 +1,7 @@
 import { beforeAll,afterAll,it,expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
-import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,saveDraft,getDraft } from '@/modules/purchases';
+import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,confirmOrderBill,getOrderBillPreviewOptions,saveDraft,getDraft,deleteDraft,postBill,voidBill } from '@/modules/purchases';
 import { changeMemberRole } from '@/modules/companies';
 import { owner } from './helpers';
 import { W,seedWorld,appClient,inContext,asOwnerA,asOwnerB,sqlstate } from './world';
@@ -101,4 +101,87 @@ it('previews a partial bill with the same dated taxes as an ordinary draft, with
   expect(preview.taxes).toEqual(draft?.taxes.map(tax => ({ code: tax.code, amountCents: String(tax.amountCents) })));
   await closePurchaseOrder(actor, id, 2, 'Preview test complete', true);
   await expect(previewOrderBill(actor, id, input)).rejects.toMatchObject({ key: 'purchaseOrders.closed' });
+});
+
+it('reserves quantities atomically, rejects a competing bill, and releases only a deleted draft', async () => {
+  const id = randomUUID();
+  await savePurchaseOrder(actor, id, 0, data);
+  await confirmPurchaseOrder(actor, id, (await preparePurchaseOrder(actor, id)).token, true);
+  const input = {
+    revision: 2, documentDate: '2026-06-01', dueDate: '2026-07-01', supplierReference: 'LINKED-ORDER-BILL',
+    lines: [{ index: 0, quantity: '7', accountId: W.expenses }],
+  };
+  const before = await untouched();
+  const [a, b] = await Promise.all([previewOrderBill(actor, id, input), previewOrderBill(actor, id, input)]);
+  await expect(confirmOrderBill(actor, id, a.token, false)).rejects.toMatchObject({ key: 'purchaseOrders.confirm' });
+  await expect(confirmOrderBill(actor, id, a.token + 'A', true)).rejects.toMatchObject({ key: 'purchaseOrders.review' });
+  await expect(confirmOrderBill({ ...actor, userId: W.userAccountant }, id, a.token, true)).rejects.toMatchObject({ key: 'purchaseOrders.review' });
+  const results = await Promise.allSettled([confirmOrderBill(actor, id, a.token, true), confirmOrderBill(actor, id, b.token, true)]);
+  const winner = results.findIndex(result => result.status === 'fulfilled');
+  expect(results.filter(result => result.status === 'fulfilled')).toHaveLength(1);
+  const billId = (results[winner] as PromiseFulfilledResult<string>).value;
+  const token = winner === 0 ? a.token : b.token;
+  expect(await confirmOrderBill(actor, id, token, true)).toBe(billId);
+  const bill = (await getDraft(actor, billId))!;
+  expect(bill).toMatchObject({ orderId: id, documentDate: input.documentDate, dueDate: input.dueDate,
+    supplierReference: input.supplierReference, totalCents: BigInt(a.totalCents) });
+  expect((await untouched()).map(({ bills: _bills, ...rest }) => rest)).toEqual(before.map(({ bills: _bills, ...rest }) => rest));
+  expect((await getOrderBillPreviewOptions(actor, id)).lines[0]?.remaining).toBe('5.375');
+  await expect(previewOrderBill(actor, id, input)).rejects.toMatchObject({ key: 'purchases.orderBillQuantity' });
+  await expect(saveDraft(actor, { ...bill, memo: 'Attempted change' }, billId)).rejects.toMatchObject({ key: 'purchases.linkedDraft' });
+  expect(await sqlstate(() => inContext(app, asOwnerA, () => app.query(
+    "UPDATE purchase_document_line SET description='Forged' WHERE document_id=$1", [billId])))).toBe('AL004');
+  expect(await sqlstate(() => inContext(app, asOwnerA, () => app.query(
+    'UPDATE order_bill_draft SET document_id=NULL,released_at=now() WHERE document_id=$1', [billId])))).toBe('AL004');
+  expect(await sqlstate(() => inContext(app, asOwnerA, () => app.query(
+    'UPDATE order_bill_fence SET revision=revision+1 WHERE order_id=$1', [id])))).toBe('AL004');
+  expect((await inContext(app, asOwnerB, () => app.query('SELECT id FROM order_bill_draft WHERE document_id=$1', [billId]))).rows).toEqual([]);
+  const copiedId = randomUUID();
+  expect(await sqlstate(() => inContext(app, asOwnerA, async () => {
+    await app.query(`INSERT INTO purchase_document
+      (id, company_id, kind, contact_id, document_date, posting_date, due_date, tax_rounding, subtotal_cents,
+       tax_total_cents, total_cents, created_by_id, updated_at)
+      SELECT $2, company_id, kind, contact_id, document_date, posting_date, due_date, tax_rounding, subtotal_cents,
+       tax_total_cents, total_cents, created_by_id, now() FROM purchase_document WHERE id=$1`, [billId, copiedId]);
+    await app.query(`INSERT INTO purchase_document_line
+      (id,company_id,document_id,position,item_id,description,quantity,unit_price,amount_cents,account_id,tax_code_id)
+      SELECT gen_random_uuid(),company_id,$2,position,item_id,description,quantity,unit_price,amount_cents,account_id,tax_code_id
+      FROM purchase_document_line WHERE document_id=$1`, [billId, copiedId]);
+    await app.query(`INSERT INTO order_bill_draft (id,company_id,order_id,document_id,original_document_id,order_revision,sources,created_by_id)
+      SELECT gen_random_uuid(),company_id,order_id,$2,$2,order_revision,sources,created_by_id FROM order_bill_draft WHERE document_id=$1`, [billId, copiedId]);
+  }))).toBe('AL004');
+  expect(await getDraft(actor, copiedId)).toBeNull();
+  const accountant = { ...actor, userId: W.userAccountant };
+  try {
+    await db.query("UPDATE membership SET module_access='{\"purchases\":\"read\"}' WHERE company_id=$1 AND user_id=$2", [W.companyA,W.userAccountant]);
+    const preview = await previewOrderBill(accountant, id, { ...input, lines: [{ ...input.lines[0], quantity: '4' }] });
+    await expect(confirmOrderBill(accountant, id, preview.token, true)).rejects.toMatchObject({ key: 'forbidden' });
+  } finally {
+    await db.query("UPDATE membership SET module_access='{}' WHERE company_id=$1 AND user_id=$2", [W.companyA,W.userAccountant]);
+  }
+  await deleteDraft(accountant, billId, bill.revision);
+  expect((await getOrderBillPreviewOptions(actor, id)).lines[0]?.remaining).toBe('12.375');
+  await expect(confirmOrderBill(actor, id, token, true)).rejects.toMatchObject({ key: 'purchaseOrders.stale' });
+  expect((await db.query("SELECT document_id, original_document_id, released_at IS NOT NULL AS released FROM order_bill_draft WHERE order_id=$1", [id])).rows)
+    .toEqual([{ document_id: null, original_document_id: billId, released: true }]);
+  expect(await untouched()).toEqual(before);
+
+  await db.query("INSERT INTO number_sequence(company_id,key,next_value,prefix,padding) VALUES ($1,'JOURNAL_ENTRY',1,'J-',5),($1,'PURCHASE_DOCUMENT',1,'A-',5) ON CONFLICT DO NOTHING", [W.companyA]);
+  const replacement = await confirmOrderBill(actor, id, (await previewOrderBill(actor, id, input)).token, true);
+  await postBill(actor, replacement, (await getDraft(actor, replacement))!.revision, input.documentDate);
+  await voidBill(actor, replacement, '2026-06-02', 'Fictional invoice reversal');
+  expect((await getOrderBillPreviewOptions(actor, id)).lines[0]?.remaining).toBe('5.375');
+  expect((await db.query('SELECT status FROM purchase_document WHERE id=$1', [replacement])).rows[0].status).toBe('VOID');
+});
+
+it('requires a fresh review after another reservation changes the same line', async () => {
+  const id = randomUUID();
+  await savePurchaseOrder(actor, id, 0, data);
+  await confirmPurchaseOrder(actor, id, (await preparePurchaseOrder(actor, id)).token, true);
+  const input = { revision: 2, documentDate: '2026-06-01', lines: [{ index: 0, quantity: '2', accountId: W.expenses }] };
+  const earlier = await previewOrderBill(actor, id, input);
+  const bill = await confirmOrderBill(actor, id, (await previewOrderBill(actor, id, input)).token, true);
+  await expect(confirmOrderBill(actor, id, earlier.token, true)).rejects.toMatchObject({ key: 'purchaseOrders.changed' });
+  await deleteDraft(actor, bill, (await getDraft(actor, bill))!.revision);
+  await expect(confirmOrderBill(actor, id, earlier.token, true)).rejects.toMatchObject({ key: 'purchaseOrders.changed' });
 });

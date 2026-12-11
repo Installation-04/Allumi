@@ -300,6 +300,7 @@ model Instance {
 }
 
 model User {
+  orderBillDrafts OrderBillDraft[]
   createdOrderReceipts OrderReceipt[]
   createdPurchaseOrders PurchaseOrder[]
   createdStockPolicies StockPolicy[]
@@ -1026,6 +1027,7 @@ model SalesDocumentTax {
 // ─────────────────────── Achats : factures fournisseurs, crédits, dépenses ───────────────────────
 
 model PurchaseDocument {
+  orderBillOrigin OrderBillDraft?
   id                 String               @id @default(uuid(7)) @db.Uuid
   companyId          String               @map("company_id") @db.Uuid
   kind               PurchaseDocumentKind
@@ -2257,6 +2259,8 @@ model PurchaseOrderCounter {
  @@map("purchase_order_counter")
 }
 model PurchaseOrder {
+ billDrafts OrderBillDraft[]
+ billFence OrderBillFence?
  receipts OrderReceipt[]
  id String @id @default(uuid(7)) @db.Uuid
  companyId String @map("company_id") @db.Uuid
@@ -2306,4 +2310,36 @@ model OrderReceipt {
  @@unique([companyId,reversesId])
  @@index([companyId,orderId,createdAt(sort:Desc),id(sort:Desc)],map:"order_receipt_history_idx")
  @@map("order_receipt")
+}
+
+model OrderBillFence {
+  id        String @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId String @map("company_id") @db.Uuid
+  orderId   String @map("order_id") @db.Uuid
+  revision  Int    @default(1)
+  order PurchaseOrder @relation(fields: [companyId, orderId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "order_bill_fence_order_fkey")
+
+  @@id([companyId, orderId])
+  @@map("order_bill_fence")
+}
+
+model OrderBillDraft {
+  id                 String   @id @db.Uuid
+  companyId          String   @map("company_id") @db.Uuid
+  orderId            String   @map("order_id") @db.Uuid
+  documentId         String?  @map("document_id") @db.Uuid
+  originalDocumentId String   @map("original_document_id") @db.Uuid
+  orderRevision      Int      @map("order_revision")
+  sources            Json
+  createdById        String   @map("created_by_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  releasedAt         DateTime? @map("released_at") @db.Timestamptz(6)
+  creator  User @relation(fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  order    PurchaseOrder @relation(fields: [companyId, orderId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "order_bill_draft_order_fkey")
+  document PurchaseDocument? @relation(fields: [companyId, documentId], references: [companyId, id], onDelete: Restrict, onUpdate: Cascade, map: "order_bill_draft_document_fkey")
+
+  @@unique([companyId, documentId])
+  @@unique([companyId, originalDocumentId])
+  @@index([companyId, orderId], map: "order_bill_draft_order_idx")
+  @@map("order_bill_draft")
 }

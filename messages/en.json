@@ -424,6 +424,8 @@
       "exportLimit": "More than 10,000 payments match these filters. Narrow the date range or search before exporting."
     },
     "purchases": {
+      "linkedDraft": "Delete the linked draft to release its quantities and start over.",
+      "orderBillQuantity": "This quantity exceeds the remaining amount to bill. Check other drafts and bills.",
       "paymentAccount": "Choose an active bank, cash or credit card account of this company.",
       "invalidCredit": "Enter a reason and a positive amount on at least one line, without exceeding the original amount or two decimal places.",
       "creditSource": "Choose a posted invoice and a date on or after its posting date.",
@@ -4530,10 +4532,15 @@
   },
   "orderBillPreview": {
     "title": "Supplier bill preview",
-    "scope": "Select the lines to compare and choose expense accounts. Taxes use the bill date. This preview creates no draft or reservation.",
+    "scope": "Select lines, enter the bill date and choose expense accounts. Confirmation reserves quantities and creates a draft. Post the bill separately from the draft page.",
     "ordered": "Ordered: {quantity} {unit} × {price} CAD",
     "calculate": "Calculate preview",
-    "loading": "Calculating…"
+    "loading": "Calculating…",
+    "remaining": "Available to bill: {quantity} {unit}",
+    "create": "Create linked draft",
+    "confirm": "I confirm creation of the draft and reservation of these quantities.",
+    "linkedDraft": "Linked draft lines are locked. Delete the draft to release its quantities.",
+    "sourceOrder": "View source order"
   },
   "orderReceipts": {
     "title": "Order receipts",

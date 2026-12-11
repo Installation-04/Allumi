@@ -5211,6 +5211,28 @@ test('linked order receipts track partial quantities, reject stale confirmations
   await expectNoPageOverflow(page);
   await page.getByLabel('Quantité', { exact: true }).fill('4');
   await expect(billPreview).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Créer le brouillon lié', exact: true })).toHaveCount(0);
+  await page.getByLabel('Quantité', { exact: true }).fill('3,125');
+  await expect(page.getByRole('button', { name: 'Créer le brouillon lié', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Calculer l’aperçu', exact: true }).click();
+  await expect(billPreview).toContainText(/35,93\s*\$/);
+  await page.getByRole('checkbox', { name: 'Je confirme la création du brouillon et la réservation des quantités.' }).check();
+  await page.getByRole('button', { name: 'Créer le brouillon lié', exact: true }).click();
+  await expect(page).toHaveURL(/\/achats\/[0-9a-f-]{36}$/);
+  const linkedDraftUrl = page.url();
+  await page.getByRole('link', { name: 'Voir la commande d’origine' }).click();
+  await page.getByRole('link', { name: 'Aperçu de facture fournisseur', exact: true }).click();
+  await expect(page.getByText(/Disponible à facturer : 9,25/)).toBeVisible();
+  expect((await financial()).map(({ bills: _bills, ...entries }) => entries)).toEqual(before.map(({ bills: _bills, ...entries }) => entries));
+  await page.goto(linkedDraftUrl);
+  const removeDraft = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Supprimer le brouillon' }) });
+  await removeDraft.locator('summary').click();
+  await removeDraft.getByRole('checkbox').check();
+  await removeDraft.getByRole('button', { name: 'Supprimer le brouillon', exact: true }).click();
+  await expect(page).toHaveURL(/\/achats$/);
+  await page.goto(order + '/apercu-facture');
+  await expect(page.getByText(/Disponible à facturer : 12,375/)).toBeVisible();
+
   const permissions=async(role:string,levels:Record<string,string>)=>{await page.goto(company+'/utilisateurs');const member=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Réception exemple',exact:true})}),form=member.locator('form').filter({has:page.locator('select[name="role"]')});await form.locator('select[name="role"]').selectOption(role);await form.getByText('Permissions par module',{exact:true}).click();for(const [key,value]of Object.entries(levels))await form.locator(`select[name="${key}"]`).selectOption(value);await form.getByRole('button',{name:'Enregistrer les accès',exact:true}).click();await expect(form.getByRole('status')).toBeVisible();};
   await permissions('USER',{purchases:'write',catalog:'read',contacts:'read',taxes:'read',accounting:'none',sales:'none',audit:'none'});
   guestContext=watchCsp(await browser.newContext({...devices[process.env.E2E_MOBILE==='1'?'Pixel 7':'Desktop Chrome'],locale:'fr-CA'}));const guest=await guestContext.newPage();await guest.goto('/connexion');await guest.getByLabel('Courriel',{exact:true}).fill('buyer-receipt129@example.test');await guest.getByLabel('Mot de passe',{exact:true}).fill(PASSWORD);await guest.getByRole('button',{name:'Se connecter',exact:true}).click();await expect(guest).not.toHaveURL(/\/connexion/);await guest.goto(order);await expect(guest.getByRole('link',{name:'Aperçu de facture fournisseur',exact:true})).toHaveCount(0);expect((await guest.request.get(order+'/apercu-facture')).status()).toBe(404);await guest.getByRole('link',{name:'Réceptions de commande',exact:true}).click();await expect(guest).toHaveURL(new RegExp('/receptions$'));await expect(guest.locator('details')).toHaveCount(0);

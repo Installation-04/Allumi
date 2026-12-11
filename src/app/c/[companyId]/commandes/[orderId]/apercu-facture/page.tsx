@@ -6,7 +6,7 @@ import { getOrderBillPreviewOptions } from "@/modules/purchases";
 import { AppError } from "@/platform/errors";
 import { getTranslations } from "@/platform/i18n/server";
 import { orderCompany } from "../../_access";
-import { previewBillAction } from "./actions";
+import { confirmBillAction, previewBillAction } from "./actions";
 import { BillPreviewForm } from "./form";
 
 export default async function Page({ params }: {
@@ -30,6 +30,7 @@ export default async function Page({ params }: {
     <p>{options.number} · {options.supplier}</p>
     <p>{t("scope")}</p>
     <BillPreviewForm action={previewBillAction.bind(null, company.id, orderId, options.revision)}
+      confirm={can(company, "purchaseOrder.manage") ? confirmBillAction.bind(null, company.id, orderId) : undefined}
       today={todayIso()} lines={options.lines} accounts={accounts} locale={locale} />
   </section>;
 }
