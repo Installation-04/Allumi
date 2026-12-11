@@ -4530,6 +4530,26 @@
     "print": "Imprimer la commande",
     "export": "Exporter la commande CSV"
   },
+  "orderBillingLedger": {
+    "title": "Suivi de la facturation",
+    "navigation": "Parcours de la commande",
+    "back": "Retour à la commande",
+    "preview": "Aperçu de facture fournisseur",
+    "scope": "Le reçu net inclut les corrections de stock. Les brouillons, les factures validées et les factures annulées occupent leur part du solde à facturer.",
+    "ordered": "Commandé",
+    "received": "Reçu net",
+    "reserved": "Réservé à la facturation",
+    "remaining": "Reste à facturer",
+    "history": "Historique des pièces liées",
+    "empty": "Aucune pièce liée à cette commande.",
+    "DRAFT": "Brouillon",
+    "POSTED": "Facture validée",
+    "VOID": "Facture annulée",
+    "RELEASED": "Brouillon supprimé",
+    "openDraft": "Ouvrir le brouillon",
+    "linkedOn": "Lié le",
+    "releasedDate": "Quantités libérées le {date}"
+  },
   "orderBillPreview": {
     "title": "Aperçu de facture fournisseur",
     "scope": "Sélectionnez les lignes, saisissez la date de facture et choisissez les comptes de charge. La confirmation réserve les quantités et crée un brouillon. La validation comptable se fait dans la fiche du brouillon.",
