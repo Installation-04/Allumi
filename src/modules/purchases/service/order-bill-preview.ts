@@ -111,8 +111,9 @@ async function calculateOrderBill(tx: Tx, actor: CompanyContext, order: Purchase
   const { taxRounding } = await tx.company.findFirstOrThrow({ where: { id: actor.companyId } });
   const calculated = await calculateDraft(tx, actor, bill.data, taxRounding);
   const { amounts, total } = calculated;
+  const taxes = [...total.taxes].sort((a, b) => a.id.localeCompare(b.id));
   const taxRows = await tx.tax.findMany({
-    where: { companyId: actor.companyId, id: { in: total.taxes.map(tax => tax.id) } },
+    where: { companyId: actor.companyId, id: { in: taxes.map(tax => tax.id) } },
     select: { id: true, code: true },
   });
   const codes = new Map(taxRows.map(tax => [tax.id, tax.code]));
@@ -124,14 +125,14 @@ async function calculateOrderBill(tx: Tx, actor: CompanyContext, order: Purchase
       description: line.description, quantity: line.quantity, unit: line.unit,
       amountCents: amounts[index]!.toString(),
     })),
-    taxes: total.taxes.map(tax => ({ code: codes.get(tax.id) ?? "", amountCents: tax.amountCents.toString() })),
+    taxes: taxes.map(tax => ({ code: codes.get(tax.id) ?? "", amountCents: tax.amountCents.toString() })),
     subtotalCents: total.subtotalCents.toString(),
     totalCents: total.totalCents.toString(),
   };
   const sources = selected.map(line => line.source);
   const digest = createHash("sha256").update(canonicalJson({
     sources, preview, rounding: taxRounding, data: bill.data, history: selected.map(line => line.history),
-    taxes: total.taxes.map(tax => ({
+    taxes: taxes.map(tax => ({
       id: tax.id, rate: tax.rate, base: tax.baseCents.toString(), cents: tax.amountCents.toString(),
     })),
   })).digest("hex");

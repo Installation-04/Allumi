@@ -4,7 +4,7 @@ import type pg from 'pg';
 import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,confirmOrderBill,getOrderBillPreviewOptions,saveDraft,getDraft,deleteDraft,postBill,voidBill } from '@/modules/purchases';
 import { changeMemberRole } from '@/modules/companies';
 import { owner } from './helpers';
-import { W,seedWorld,appClient,inContext,asOwnerA,asOwnerB,sqlstate } from './world';
+import { W,seedWorld,appClient,inContext,asOwnerA,asOwnerB,setContext,sqlstate } from './world';
 let db:pg.Client,app:pg.Client;const actor={companyId:W.companyA,userId:W.userOwnerA},data={contactId:W.supplier,date:'2026-03-01',expectedDate:'2026-03-05',reference:'TEST',memo:'Fictional purchase order',lines:[{itemId:'',description:'Material example',unit:'KG',quantity:'12,375',unitPrice:'10',taxCodeId:W.taxCodeStandard}]};
 const untouched=async()=>(await db.query('SELECT (SELECT jsonb_agg(x ORDER BY id) FROM journal_entry x) AS entries,(SELECT jsonb_agg(x ORDER BY id) FROM journal_line x) AS lines,(SELECT jsonb_agg(x ORDER BY id) FROM stock_movement x) AS stock,(SELECT jsonb_agg(x ORDER BY id) FROM purchase_document x) AS bills')).rows;
 beforeAll(async()=>{db=await owner();await seedWorld(db);app=await appClient();});afterAll(async()=>{await app?.end();await db?.end();});
@@ -184,4 +184,53 @@ it('requires a fresh review after another reservation changes the same line', as
   await expect(confirmOrderBill(actor, id, earlier.token, true)).rejects.toMatchObject({ key: 'purchaseOrders.changed' });
   await deleteDraft(actor, bill, (await getDraft(actor, bill))!.revision);
   await expect(confirmOrderBill(actor, id, earlier.token, true)).rejects.toMatchObject({ key: 'purchaseOrders.changed' });
+});
+
+it('rejects overbooking by a direct SQL transaction with an older repeatable-read snapshot', async () => {
+  const orderId = randomUUID();
+  await savePurchaseOrder(actor, orderId, 0, data);
+  await confirmPurchaseOrder(actor, orderId, (await preparePurchaseOrder(actor, orderId)).token, true);
+  const template = await saveDraft(actor, {
+    contactId: W.supplier, documentDate: '2026-06-01', dueDate: '2026-06-01',
+    lines: [{ ...data.lines[0], quantity: '7', accountId: W.expenses }],
+  });
+  const first = await appClient();
+  const second = await appClient();
+  const firstId = randomUUID(), secondId = randomUUID();
+  const reserve = async (connection: pg.Client, id: string) => {
+    await connection.query(`INSERT INTO purchase_document
+      (id,company_id,kind,contact_id,document_date,posting_date,due_date,tax_rounding,subtotal_cents,tax_total_cents,total_cents,created_by_id,updated_at)
+      SELECT $2,company_id,kind,contact_id,document_date,posting_date,due_date,tax_rounding,subtotal_cents,tax_total_cents,total_cents,created_by_id,now()
+      FROM purchase_document WHERE id=$1`, [template, id]);
+    await connection.query(`INSERT INTO purchase_document_line
+      (id,company_id,document_id,position,item_id,description,quantity,unit_price,amount_cents,account_id,tax_code_id)
+      SELECT gen_random_uuid(),company_id,$2,position,item_id,description,quantity,unit_price,amount_cents,account_id,tax_code_id
+      FROM purchase_document_line WHERE document_id=$1`, [template, id]);
+    await connection.query(`INSERT INTO purchase_document_tax
+      (id,company_id,document_id,tax_id,rate,base_cents,amount_cents,recoverable_cents)
+      SELECT gen_random_uuid(),company_id,$2,tax_id,rate,base_cents,amount_cents,recoverable_cents
+      FROM purchase_document_tax WHERE document_id=$1`, [template, id]);
+    await connection.query(`INSERT INTO order_bill_draft
+      (id,company_id,order_id,document_id,original_document_id,order_revision,sources,created_by_id)
+      VALUES(gen_random_uuid(),$1,$2,$3,$3,2,$4,$5)`,
+      [W.companyA, orderId, id, JSON.stringify([{ index: 0, unit: 'KG', milli: '7000' }]), W.userOwnerA]);
+  };
+  try {
+    for (const connection of [first, second]) {
+      await connection.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+      await setContext(connection, asOwnerA);
+      await connection.query('SELECT id FROM purchase_order WHERE id=$1', [orderId]);
+    }
+    await reserve(first, firstId);
+    await first.query('COMMIT');
+    await expect(reserve(second, secondId)).rejects.toMatchObject({ code: '40001' });
+    await second.query('ROLLBACK');
+    expect(await getDraft(actor, secondId)).toBeNull();
+    expect((await getOrderBillPreviewOptions(actor, orderId)).lines[0]?.remaining).toBe('5.375');
+    await deleteDraft(actor, firstId, (await getDraft(actor, firstId))!.revision);
+  } finally {
+    await first.end();
+    await second.end();
+    await deleteDraft(actor, template, (await getDraft(actor, template))!.revision);
+  }
 });
