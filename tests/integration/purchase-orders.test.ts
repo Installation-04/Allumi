@@ -1,7 +1,7 @@
 import { beforeAll,afterAll,it,expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
-import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,confirmOrderBill,getOrderBillPreviewOptions,saveDraft,getDraft,deleteDraft,postBill,voidBill } from '@/modules/purchases';
+import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,confirmOrderBill,getOrderBillPreviewOptions,getOrderBillingLedger,saveDraft,getDraft,deleteDraft,postBill,voidBill } from '@/modules/purchases';
 import { changeMemberRole } from '@/modules/companies';
 import { owner } from './helpers';
 import { W,seedWorld,appClient,inContext,asOwnerA,asOwnerB,setContext,sqlstate } from './world';
@@ -127,6 +127,23 @@ it('reserves quantities atomically, rejects a competing bill, and releases only 
     supplierReference: input.supplierReference, totalCents: BigInt(a.totalCents) });
   expect((await untouched()).map(({ bills: _bills, ...rest }) => rest)).toEqual(before.map(({ bills: _bills, ...rest }) => rest));
   expect((await getOrderBillPreviewOptions(actor, id)).lines[0]?.remaining).toBe('5.375');
+  expect(await getOrderBillingLedger(actor, id)).toMatchObject({
+    lines: [{ index: 0, unit: 'KG', ordered: '12375', received: '0', reserved: '7000', remaining: '5375' }],
+    entries: [{ documentId: billId, state: 'DRAFT', reference: input.supplierReference }],
+  });
+  await expect(getOrderBillingLedger({ companyId: W.companyB, userId: W.userOwnerB }, id)).rejects.toMatchObject({ key: 'purchaseOrders.notFound' });
+  const reader = { ...actor, userId: W.userReader };
+  try {
+    for (const accounting of ['none', 'read']) {
+      await db.query('UPDATE membership SET module_access=$3::jsonb WHERE company_id=$1 AND user_id=$2',
+        [W.companyA, W.userReader, JSON.stringify({ purchases: 'read', accounting })]);
+      if (accounting === 'none') await expect(getOrderBillingLedger(reader, id)).rejects.toMatchObject({ key: 'forbidden' });
+      else expect((await getOrderBillingLedger(reader, id)).entries[0]).toMatchObject({ documentId: billId, state: 'DRAFT' });
+    }
+  } finally {
+    await db.query("UPDATE membership SET module_access='{}' WHERE company_id=$1 AND user_id=$2", [W.companyA,W.userReader]);
+  }
+
   await expect(previewOrderBill(actor, id, input)).rejects.toMatchObject({ key: 'purchases.orderBillQuantity' });
   await expect(saveDraft(actor, { ...bill, memo: 'Attempted change' }, billId)).rejects.toMatchObject({ key: 'purchases.linkedDraft' });
   expect(await sqlstate(() => inContext(app, asOwnerA, () => app.query(
@@ -169,9 +186,17 @@ it('reserves quantities atomically, rejects a competing bill, and releases only 
   await db.query("INSERT INTO number_sequence(company_id,key,next_value,prefix,padding) VALUES ($1,'JOURNAL_ENTRY',1,'J-',5),($1,'PURCHASE_DOCUMENT',1,'A-',5) ON CONFLICT DO NOTHING", [W.companyA]);
   const replacement = await confirmOrderBill(actor, id, (await previewOrderBill(actor, id, input)).token, true);
   await postBill(actor, replacement, (await getDraft(actor, replacement))!.revision, input.documentDate);
+  expect((await getOrderBillingLedger(actor, id)).entries.map(entry => entry.state)).toEqual(['POSTED', 'RELEASED']);
+
   await voidBill(actor, replacement, '2026-06-02', 'Fictional invoice reversal');
   expect((await getOrderBillPreviewOptions(actor, id)).lines[0]?.remaining).toBe('5.375');
   expect((await db.query('SELECT status FROM purchase_document WHERE id=$1', [replacement])).rows[0].status).toBe('VOID');
+  await closePurchaseOrder(actor, id, 2, 'Fictional order closure', true);
+  expect(await getOrderBillingLedger(actor, id)).toMatchObject({
+    status: 'CANCELLED', lines: [{ reserved: '7000', remaining: '5375' }],
+    entries: [{ documentId: replacement, state: 'VOID' }, { documentId: null, state: 'RELEASED' }],
+  });
+
 });
 
 it('requires a fresh review after another reservation changes the same line', async () => {
@@ -233,4 +258,24 @@ it('rejects overbooking by a direct SQL transaction with an older repeatable-rea
     await second.end();
     await deleteDraft(actor, template, (await getDraft(actor, template))!.revision);
   }
+});
+
+it('keeps all line totals while paging linked drafts newest first', async () => {
+  const id = randomUUID();
+  await savePurchaseOrder(actor, id, 0, data);
+  await expect(getOrderBillingLedger(actor, id)).rejects.toMatchObject({ key: 'purchaseOrders.notFound' });
+  await confirmPurchaseOrder(actor, id, (await preparePurchaseOrder(actor, id)).token, true);
+  const input = { revision: 2, documentDate: '2026-06-01', lines: [{ index: 0, quantity: '0.125', accountId: W.expenses }] };
+  const bills = [];
+  for (let i = 0; i < 26; i++) {
+    const review = await previewOrderBill(actor, id, input);
+    bills.push(await confirmOrderBill(actor, id, review.token, true));
+  }
+  const first = await getOrderBillingLedger(actor, id);
+  const second = await getOrderBillingLedger(actor, id, 2);
+  expect(first).toMatchObject({ page: 1, pages: 2, lines: [{ reserved: '3250', remaining: '9125' }] });
+  expect(first.entries.map(entry => entry.documentId)).toEqual(bills.slice(1).reverse());
+  expect(second).toMatchObject({ page: 2, pages: 2, lines: first.lines, entries: [{ documentId: bills[0] }] });
+  expect(await getOrderBillingLedger(actor, id, 999)).toEqual(second);
+  await expect(getOrderBillingLedger(actor, id, 0)).rejects.toMatchObject({ key: 'purchaseOrders.notFound' });
 });

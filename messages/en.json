@@ -4530,6 +4530,26 @@
     "print": "Print order",
     "export": "Export order CSV"
   },
+  "orderBillingLedger": {
+    "title": "Billing history",
+    "navigation": "Order navigation",
+    "back": "Back to order",
+    "preview": "Supplier bill preview",
+    "scope": "Net receipts include stock corrections. Drafts, posted bills and voided bills all count against the remaining quantity to bill.",
+    "ordered": "Ordered",
+    "received": "Net received",
+    "reserved": "Reserved for billing",
+    "remaining": "Remaining to bill",
+    "history": "Linked document history",
+    "empty": "No documents are linked to this order.",
+    "DRAFT": "Draft",
+    "POSTED": "Posted bill",
+    "VOID": "Voided bill",
+    "RELEASED": "Deleted draft",
+    "openDraft": "Open draft",
+    "linkedOn": "Linked on",
+    "releasedDate": "Quantities released on {date}"
+  },
   "orderBillPreview": {
     "title": "Supplier bill preview",
     "scope": "Select lines, enter the bill date and choose expense accounts. Confirmation reserves quantities and creates a draft. Post the bill separately from the draft page.",

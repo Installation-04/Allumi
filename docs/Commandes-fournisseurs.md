@@ -90,3 +90,9 @@ Depuis une commande confirmée, ouvrez **Aperçu de facture fournisseur**. Séle
 Le droit d’enregistrer des factures fournisseurs et l’accès en lecture à la commande donnent accès à l’aperçu. La confirmation exige aussi le droit de gérer les commandes. Après vérification, cochez la confirmation et choisissez **Créer le brouillon lié**. Cette opération réserve les quantités. Validez ensuite la facture dans le module Achats pour créer son écriture comptable.
 
 Les lignes et les données de facturation du brouillon lié sont figées. Pour les corriger, supprimez le brouillon et repartez de la commande avec le solde libéré. La validation ou l’annulation d’une facture conserve sa réservation et sa provenance. Les réceptions physiques se gèrent séparément.
+
+### Suivre les réceptions et les factures liées
+
+Ouvrez **Suivi de la facturation** depuis une commande confirmée ou annulée. Pour chaque ligne, l’écran affiche la quantité commandée, le reçu net après corrections, le total réservé à la facturation et le solde à facturer. L’historique paginé contient les brouillons, les factures validées ou annulées et les anciens brouillons dont la suppression a libéré les quantités. Les pièces encore présentes s’ouvrent dans Achats.
+
+Cette consultation exige la lecture de la commande et de la comptabilité. Le reçu net se calcule à partir du registre des réceptions. Une facture annulée conserve sa réservation et sa provenance.
