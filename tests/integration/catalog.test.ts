@@ -542,3 +542,10 @@ it('enforces atomic tenant receipt links, immutable guards and restricted commer
  expect((await q("SELECT has_table_privilege('allumi_app','order_receipt','UPDATE') AS upd,has_table_privilege('allumi_app','order_receipt','DELETE') AS del,has_table_privilege('allumi_app','order_receipt','TRUNCATE') AS trunc"))[0]).toEqual({upd:false,del:false,trunc:false});
  expect((await q("SELECT qual FROM pg_policies WHERE tablename='audit_log' AND policyname='order_receipt_audit_scope'"))[0]?.qual).toContain('purchases');
 });
+
+it("forces tenant policies and protects source bills, history and the write fence", async () => {
+  expect(await q("SELECT relname FROM pg_class WHERE relname IN ('order_bill_draft','order_bill_fence') AND relrowsecurity AND relforcerowsecurity")).toHaveLength(2);
+  expect(await q("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('order_bill_draft_guard','order_bill_draft_audit','order_bill_fence_guard','order_bill_document_guard','zz_order_bill_line_guard','zz_order_bill_tax_guard')")).toHaveLength(6);
+  expect(await q("SELECT conname FROM pg_constraint WHERE conname IN ('order_bill_draft_order_fkey','order_bill_draft_document_fkey','order_bill_draft_release_check','order_bill_fence_order_fkey') AND convalidated")).toHaveLength(4);
+  expect((await q("SELECT has_table_privilege('allumi_app','order_bill_draft','DELETE') AS del,has_table_privilege('allumi_app','order_bill_fence','TRUNCATE') AS trunc"))[0]).toEqual({ del: false, trunc: false });
+});
