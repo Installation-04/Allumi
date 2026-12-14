@@ -5221,6 +5221,13 @@ test('linked order receipts track partial quantities, reject stale confirmations
   await expect(page).toHaveURL(/\/achats\/[0-9a-f-]{36}$/);
   const linkedDraftUrl = page.url();
   await page.getByRole('link', { name: 'Voir la commande d’origine' }).click();
+  await page.getByRole('link', { name: 'Suivi de la facturation', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Suivi de la facturation/ })).toBeVisible();
+  await expect(page.locator('dl > div').filter({ hasText: 'Réservé à la facturation' })).toContainText('3,125');
+  await expect(page.locator('dl > div').filter({ hasText: 'Reste à facturer' })).toContainText('9,25');
+  await expect(page.getByRole('link', { name: 'Ouvrir le brouillon' })).toHaveAttribute('href', new URL(linkedDraftUrl).pathname);
+  await expectNoPageOverflow(page);
+
   await page.getByRole('link', { name: 'Aperçu de facture fournisseur', exact: true }).click();
   await expect(page.getByText(/Disponible à facturer : 9,25/)).toBeVisible();
   expect((await financial()).map(({ bills: _bills, ...entries }) => entries)).toEqual(before.map(({ bills: _bills, ...entries }) => entries));
@@ -5232,10 +5239,17 @@ test('linked order receipts track partial quantities, reject stale confirmations
   await expect(page).toHaveURL(/\/achats$/);
   await page.goto(order + '/apercu-facture');
   await expect(page.getByText(/Disponible à facturer : 12,375/)).toBeVisible();
+  await page.goto(order + '/facturation');
+  await expect(page.getByRole('heading', { name: 'Brouillon supprimé', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ouvrir le brouillon' })).toHaveCount(0);
+
 
   const permissions=async(role:string,levels:Record<string,string>)=>{await page.goto(company+'/utilisateurs');const member=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Réception exemple',exact:true})}),form=member.locator('form').filter({has:page.locator('select[name="role"]')});await form.locator('select[name="role"]').selectOption(role);await form.getByText('Permissions par module',{exact:true}).click();for(const [key,value]of Object.entries(levels))await form.locator(`select[name="${key}"]`).selectOption(value);await form.getByRole('button',{name:'Enregistrer les accès',exact:true}).click();await expect(form.getByRole('status')).toBeVisible();};
   await permissions('USER',{purchases:'write',catalog:'read',contacts:'read',taxes:'read',accounting:'none',sales:'none',audit:'none'});
-  guestContext=watchCsp(await browser.newContext({...devices[process.env.E2E_MOBILE==='1'?'Pixel 7':'Desktop Chrome'],locale:'fr-CA'}));const guest=await guestContext.newPage();await guest.goto('/connexion');await guest.getByLabel('Courriel',{exact:true}).fill('buyer-receipt129@example.test');await guest.getByLabel('Mot de passe',{exact:true}).fill(PASSWORD);await guest.getByRole('button',{name:'Se connecter',exact:true}).click();await expect(guest).not.toHaveURL(/\/connexion/);await guest.goto(order);await expect(guest.getByRole('link',{name:'Aperçu de facture fournisseur',exact:true})).toHaveCount(0);expect((await guest.request.get(order+'/apercu-facture')).status()).toBe(404);await guest.getByRole('link',{name:'Réceptions de commande',exact:true}).click();await expect(guest).toHaveURL(new RegExp('/receptions$'));await expect(guest.locator('details')).toHaveCount(0);
+  guestContext=watchCsp(await browser.newContext({...devices[process.env.E2E_MOBILE==='1'?'Pixel 7':'Desktop Chrome'],locale:'fr-CA'}));const guest=await guestContext.newPage();await guest.goto('/connexion');await guest.getByLabel('Courriel',{exact:true}).fill('buyer-receipt129@example.test');await guest.getByLabel('Mot de passe',{exact:true}).fill(PASSWORD);await guest.getByRole('button',{name:'Se connecter',exact:true}).click();await expect(guest).not.toHaveURL(/\/connexion/);await guest.goto(order);await expect(guest.getByRole('link',{name:'Aperçu de facture fournisseur',exact:true})).toHaveCount(0);expect((await guest.request.get(order+'/apercu-facture')).status()).toBe(404);
+  await expect(guest.getByRole('link', { name: 'Suivi de la facturation' })).toHaveCount(0);
+  expect((await guest.request.get(order + '/facturation')).status()).toBe(404);
+  await guest.getByRole('link',{name:'Réceptions de commande',exact:true}).click();await expect(guest).toHaveURL(new RegExp('/receptions$'));await expect(guest.locator('details')).toHaveCount(0);
   await permissions('USER',{purchases:'write',catalog:'write',contacts:'read',taxes:'read',accounting:'none',sales:'none',audit:'none'});await guest.reload();expect((await guest.request.get(company+'/journal')).status()).toBe(404);
   const line=(p:Page)=>p.getByRole('article').filter({has:p.getByRole('heading',{name:'1. Matière de réception exemple',exact:true})});
   const prepare=async(p:Page,amount:string,reason:string)=>{const d=line(p).locator('details');await d.locator('summary').click();await d.getByLabel('Quantité à recevoir',{exact:true}).fill(amount);await d.getByLabel('Date du mouvement',{exact:true}).fill('2026-03-01');await d.getByLabel('Motif privé de réception ou correction',{exact:true}).fill(reason);await d.getByRole('button',{name:'Préparer l’aperçu de réception',exact:true}).click();await expect(d.getByRole('heading',{name:'Vérifier le mouvement physique',exact:true})).toBeVisible();return d;};
@@ -5250,6 +5264,10 @@ test('linked order receipts track partial quantities, reject stale confirmations
   await permissions('USER',{purchases:'none',catalog:'write',contacts:'none',taxes:'none',accounting:'none',sales:'none',audit:'none'});expect((await guest.request.get(path)).status()).toBe(404);await guest.goto(company+'/stocks/'+fixture.item);await expect(guest.locator('main')).not.toContainText('Motif privé');await expect(guest.locator('main')).not.toContainText('Correction privée');await expect(guest.locator('main')).toContainText('Mouvement lié à une commande');await expect(guest.locator('summary').filter({hasText:'Annuler par mouvement inverse'})).toHaveCount(0);
   await permissions('USER',{purchases:'write',catalog:'write',contacts:'read',taxes:'read',accounting:'none',sales:'none',audit:'none'});await guest.goto(order);const cancel=guest.locator('details').filter({has:guest.locator('summary',{hasText:'Annuler la commande'})});await cancel.locator('summary').click();await cancel.getByLabel('Motif d’annulation ou d’abandon',{exact:true}).fill('Annulation commerciale fictive');await cancel.getByRole('checkbox').check();await cancel.getByRole('button',{name:'Annuler la commande',exact:true}).click();await expect(guest.getByRole('article')).toContainText('Commande annulée');await guest.goto(path);await expect(line(guest)).toContainText('Reçu net: 9,25');await expect(line(guest).locator('details')).toHaveCount(0);
   await permissions('READ_ONLY',{purchases:'write',catalog:'write'});await guest.reload();await expect(guest.locator('details')).toHaveCount(0);expect((await guest.request.get(path+'/rapport')).status()).toBe(200);expect((await guest.request.get('/c/00000000-0000-7000-8000-999999999999/commandes/'+fixture.order+'/receptions')).status()).toBe(404);
+  await page.goto(order + '/facturation');
+  await expect(page.locator('dl > div').filter({ hasText: 'Reçu net' })).toContainText('9,25');
+  await expect(page.locator('dl > div').filter({ hasText: 'Reste à facturer' })).toContainText('12,375');
+  await expect(page.getByRole('link', { name: 'Aperçu de facture fournisseur' })).toHaveCount(0);
   expect((await db.query('SELECT payload,snapshot FROM purchase_order WHERE id=$1',[fixture.order])).rows[0]).toEqual(frozen);expect(await financial()).toEqual(before);expect(cspViolations).toEqual([]);
  }finally{await guestContext?.close();if(buyer){await db.query('DELETE FROM membership WHERE company_id=$1 AND user_id=$2',[companyId,buyer]);await db.query('UPDATE app_user SET disabled_at=now() WHERE id=$1',[buyer]);}await db.end();}
 });
