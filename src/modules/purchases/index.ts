@@ -27,4 +27,4 @@ export * from './domain/orders';
 
 export { getReceiptLedger,prepareReceipt,confirmReceipt } from './service/receipts';
 export * from './domain/receipts';
-export { getOrderBillPreviewOptions, previewOrderBill } from "./service/order-bill-preview";
+export { getOrderBillPreviewOptions, previewOrderBill, confirmOrderBill } from "./service/order-bill-preview";

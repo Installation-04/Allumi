@@ -424,6 +424,8 @@
       "exportLimit": "Plus de 10 000 paiements correspondent à ces filtres. Réduisez la période ou précisez la recherche avant d’exporter."
     },
     "purchases": {
+      "linkedDraft": "Supprimez le brouillon lié pour libérer ses quantités et recommencer.",
+      "orderBillQuantity": "La quantité dépasse le solde à facturer. Vérifiez les autres brouillons et factures.",
       "paymentAccount": "Choisissez une banque, une encaisse ou une carte de crédit active de cette entreprise.",
       "invalidCredit": "Saisissez un motif et un montant positif sur au moins une ligne, sans dépasser le montant original ni deux décimales.",
       "creditSource": "Choisissez une facture validée et une date au moins égale à sa date comptable.",
@@ -4530,10 +4532,15 @@
   },
   "orderBillPreview": {
     "title": "Aperçu de facture fournisseur",
-    "scope": "Sélectionnez les lignes à comparer et choisissez les comptes de charge. Les taxes sont calculées à la date de facture. Cet aperçu ne crée ni brouillon ni réservation.",
+    "scope": "Sélectionnez les lignes, saisissez la date de facture et choisissez les comptes de charge. La confirmation réserve les quantités et crée un brouillon. La validation comptable se fait dans la fiche du brouillon.",
     "ordered": "Commande : {quantity} {unit} × {price} CAD",
     "calculate": "Calculer l’aperçu",
-    "loading": "Calcul en cours…"
+    "loading": "Calcul en cours…",
+    "remaining": "Disponible à facturer : {quantity} {unit}",
+    "create": "Créer le brouillon lié",
+    "confirm": "Je confirme la création du brouillon et la réservation des quantités.",
+    "linkedDraft": "Les lignes du brouillon lié sont figées. Supprimez le brouillon pour libérer ses quantités.",
+    "sourceOrder": "Voir la commande d’origine"
   },
   "orderReceipts": {
     "title": "Réceptions de commande",

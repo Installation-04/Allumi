@@ -4954,3 +4954,9 @@ Migration `20261209010000_order_receipts` : `order_receipt` contient entreprise/
 `order_receipt_guard` verrouille commande puis article suivi, vérifie état confirmé (ou annulé pour inverse), index/unité, article actif, reçu/restant, solde, précision et dates, puis crée le mouvement avec un motif générique sans données commerciales privées. UPDATE/DELETE et inverse d’inverse refusés. Une contrainte tardive sur la réception annule aussi stock et audits. Aucun journal ou document fournisseur n’est modifié.
 
 Le service lie l’aperçu HMAC à membre/entreprise/commande/ligne, révision, compte d’événements de commande et de stock, solde et quantité reçue, avec une clé idempotente et expiration de trente minutes. Les comptes rendent périmé un ancien aperçu même après retour aux mêmes soldes. Relecture sous verrous avant insertion; idempotence exacte et droits revérifiés avant toute reprise. Rapport complet limité à 5 000 événements, historique par 50, sans copie partielle.
+
+## Brouillons fournisseurs liés à une commande
+
+`order_bill_draft` garde la provenance d’une facture fournisseur, son identifiant d’origine et les lignes de commande réservées. Chaque source contient l’index de la ligne, l’unité figée de la commande et une quantité entière en milli-unités. Les clés étrangères incluent l’entreprise. La pièce et la réservation sont créées dans la même transaction.
+
+`order_bill_fence` sérialise les confirmations d’une commande, y compris sous un niveau d’isolation à instantané. Les gardes SQL vérifient les correspondances, plafonnent le total des réservations et protègent les lignes et taxes liées. Une suppression de brouillon libère la réservation et conserve sa provenance dans l’historique audité. La validation et l’annulation comptables conservent la réservation. Les deux tables utilisent une isolation RLS forcée.

@@ -4,6 +4,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/); versi
 
 ## [Non publié]
 
+- Confirmation d’un brouillon fournisseur lié à une commande avec réservation atomique des quantités et libération à la suppression du brouillon.
 - Aperçu de facture fournisseur depuis une commande confirmée, avec sélection des lignes, quantités partielles et taxes à la date de facture.
 
 ## [0.4.0-alpha.129] - 2026-12-09

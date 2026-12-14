@@ -42,10 +42,10 @@ export async function getDraft(actor: CompanyContext, id: string, kind: "BILL" |
     for (let attempt = 0; attempt < 3; attempt++) {
     const revision = await lock(tx, actor, id, false, kind);
     if (!revision) return null;
-    const row = await tx.purchaseDocument.findFirst({ where: { companyId: actor.companyId, id }, include: { paymentAccount: { select: { code: true, nameFr: true, nameEn: true } }, contact: { select: { displayName: true } }, lines: { orderBy: { position: "asc" } }, taxes: { include: { tax: { select: { code: true } } }, orderBy: { taxId: "asc" } } } });
+    const row = await tx.purchaseDocument.findFirst({ where: { companyId: actor.companyId, id }, include: { orderBillOrigin: { select: { orderId: true } }, paymentAccount: { select: { code: true, nameFr: true, nameEn: true } }, contact: { select: { displayName: true } }, lines: { orderBy: { position: "asc" } }, taxes: { include: { tax: { select: { code: true } } }, orderBy: { taxId: "asc" } } } });
     if (!row || !row.contact || !row.contactId) return null;
     if (await lock(tx, actor, id, false, kind) !== revision) continue;
-    return { id: row.id, revision, paymentAccount: row.paymentAccount, paymentAccountId: row.paymentAccountId ?? "", paymentMethod: row.paymentMethod ?? "EFT", supplier: row.contact.displayName, contactId: row.contactId, documentDate: iso(row.documentDate), dueDate: row.dueDate ? iso(row.dueDate) : "", supplierReference: row.supplierReference ?? "", memo: row.memo ?? "", taxRounding: row.taxRounding, subtotalCents: row.subtotalCents, taxTotalCents: row.taxTotalCents, totalCents: row.totalCents, lines: row.lines.map(l => ({ itemId: l.itemId ?? "", description: l.description, quantity: l.quantity.toString(), unitPrice: l.unitPrice.toString(), accountId: l.accountId, taxCodeId: l.taxCodeId ?? "", amountCents: l.amountCents })), taxes: row.taxes.map(t => ({ code: t.tax.code, amountCents: t.amountCents, recoverableCents: t.recoverableCents })) };
+    return { id: row.id, revision, orderId: row.orderBillOrigin?.orderId ?? null, paymentAccount: row.paymentAccount, paymentAccountId: row.paymentAccountId ?? "", paymentMethod: row.paymentMethod ?? "EFT", supplier: row.contact.displayName, contactId: row.contactId, documentDate: iso(row.documentDate), dueDate: row.dueDate ? iso(row.dueDate) : "", supplierReference: row.supplierReference ?? "", memo: row.memo ?? "", taxRounding: row.taxRounding, subtotalCents: row.subtotalCents, taxTotalCents: row.taxTotalCents, totalCents: row.totalCents, lines: row.lines.map(l => ({ itemId: l.itemId ?? "", description: l.description, quantity: l.quantity.toString(), unitPrice: l.unitPrice.toString(), accountId: l.accountId, taxCodeId: l.taxCodeId ?? "", amountCents: l.amountCents })), taxes: row.taxes.map(t => ({ code: t.tax.code, amountCents: t.amountCents, recoverableCents: t.recoverableCents })) };
     }
     throw new AppError("purchases.stale");
   });
@@ -80,6 +80,9 @@ export async function saveDraft(actor: CompanyContext, input: unknown, id?: stri
   const data = parsed.data;
   return run(actor, true, async tx => {
     if (id && await lock(tx, actor, id, true, kind) !== data.revision) throw new AppError("purchases.stale");
+    if (id && kind === "BILL" && await tx.orderBillDraft.findUnique({ where: { companyId_documentId: { companyId: actor.companyId, documentId: id } } })) {
+      throw new AppError("purchases.linkedDraft");
+    }
     const company = await tx.company.findFirstOrThrow({ where: { id: actor.companyId } });
     const previous = id ? await tx.purchaseDocument.findFirstOrThrow({ where: { companyId: actor.companyId, id } }) : null;
     const rounding = previous?.taxRounding ?? company.taxRounding;
@@ -88,18 +91,28 @@ export async function saveDraft(actor: CompanyContext, input: unknown, id?: stri
       const account = await tx.account.findFirst({ where: { companyId: actor.companyId, id: expense.data.paymentAccountId } });
       if (!account || !acceptsDisbursements(account)) throw new AppError("purchases.paymentAccount");
     }
-    const values = { ...(expense?.success ? { paymentAccountId: expense.data.paymentAccountId, paymentMethod: expense.data.paymentMethod } : {}), contactId: data.contactId, documentDate: new Date(`${data.documentDate}T00:00:00Z`), postingDate: new Date(`${data.documentDate}T00:00:00Z`), dueDate: kind === "EXPENSE" ? null : new Date(`${data.dueDate}T00:00:00Z`), supplierReference: data.supplierReference || null, memo: data.memo || null, subtotalCents: total.subtotalCents, taxTotalCents: total.taxCents, totalCents: total.totalCents };
-    const row = previous
-      ? await tx.purchaseDocument.update({ where: { id: previous.id, companyId: actor.companyId }, data: { ...values, updatedAt: new Date(Math.max(Date.now(), previous.updatedAt.getTime() + 1)) } })
-      : await tx.purchaseDocument.create({ data: { ...values, companyId: actor.companyId, kind, taxRounding: rounding, createdById: actor.userId } });
-    if (previous) {
-      await tx.purchaseDocumentLine.deleteMany({ where: { companyId: actor.companyId, documentId: row.id } });
-      await tx.purchaseDocumentTax.deleteMany({ where: { companyId: actor.companyId, documentId: row.id } });
-    }
-    await tx.purchaseDocumentLine.createMany({ data: data.lines.map((l, i) => ({ ...l, itemId: l.itemId || null, companyId: actor.companyId, documentId: row.id, position: i + 1, amountCents: amounts[i]! })) });
-    if (total.taxes.length) await tx.purchaseDocumentTax.createMany({ data: total.taxes.map(t => ({ companyId: actor.companyId, documentId: row.id, taxId: t.id, rate: t.rate, baseCents: t.baseCents, amountCents: t.amountCents, recoverableCents: t.amountCents })) });
-    return row.id;
+    return persistDraft(tx, actor, data, rounding, { amounts, total }, kind, previous,
+      expense?.success ? { paymentAccountId: expense.data.paymentAccountId, paymentMethod: expense.data.paymentMethod } : {});
   });
+}
+export async function persistDraft(
+  tx: Tx, actor: CompanyContext, data: DraftInput, rounding: "PER_LINE" | "PER_DOCUMENT",
+  { amounts, total }: Awaited<ReturnType<typeof calculateDraft>>,
+  kind: "BILL" | "EXPENSE" = "BILL",
+  previous: { id: string; updatedAt: Date } | null = null,
+  payment: { paymentAccountId?: string; paymentMethod?: NonNullable<ReturnType<typeof expenseSchema.parse>["paymentMethod"]> } = {},
+) {
+  const values = { ...payment, contactId: data.contactId, documentDate: new Date(`${data.documentDate}T00:00:00Z`), postingDate: new Date(`${data.documentDate}T00:00:00Z`), dueDate: kind === "EXPENSE" ? null : new Date(`${data.dueDate}T00:00:00Z`), supplierReference: data.supplierReference || null, memo: data.memo || null, subtotalCents: total.subtotalCents, taxTotalCents: total.taxCents, totalCents: total.totalCents };
+  const row = previous
+    ? await tx.purchaseDocument.update({ where: { id: previous.id, companyId: actor.companyId }, data: { ...values, updatedAt: new Date(Math.max(Date.now(), previous.updatedAt.getTime() + 1)) } })
+    : await tx.purchaseDocument.create({ data: { ...values, companyId: actor.companyId, kind, taxRounding: rounding, createdById: actor.userId } });
+  if (previous) {
+    await tx.purchaseDocumentLine.deleteMany({ where: { companyId: actor.companyId, documentId: row.id } });
+    await tx.purchaseDocumentTax.deleteMany({ where: { companyId: actor.companyId, documentId: row.id } });
+  }
+  await tx.purchaseDocumentLine.createMany({ data: data.lines.map((l, i) => ({ ...l, itemId: l.itemId || null, companyId: actor.companyId, documentId: row.id, position: i + 1, amountCents: amounts[i]! })) });
+  if (total.taxes.length) await tx.purchaseDocumentTax.createMany({ data: total.taxes.map(t => ({ companyId: actor.companyId, documentId: row.id, taxId: t.id, rate: t.rate, baseCents: t.baseCents, amountCents: t.amountCents, recoverableCents: t.amountCents })) });
+  return row.id;
 }
 export async function deleteDraft(actor: CompanyContext, id: string, revision: string, kind: "BILL" | "EXPENSE" = "BILL") {
   return run(actor, true, async tx => {

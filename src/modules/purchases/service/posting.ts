@@ -63,7 +63,7 @@ export async function listBills(actor: CompanyContext) {
 export async function getBill(actor: CompanyContext, id: string) {
   return withCompany(actor, async tx => {
     await requireRole(tx, "ledger.read");
-    const row = await tx.purchaseDocument.findFirst({ where: { companyId: actor.companyId, id, kind: "BILL", status: { in: ["POSTED", "VOID"] } }, include: { voidEntry: { select: { entryDate: true } }, lines: { orderBy: { position: "asc" } }, taxes: true } });
+    const row = await tx.purchaseDocument.findFirst({ where: { companyId: actor.companyId, id, kind: "BILL", status: { in: ["POSTED", "VOID"] } }, include: { orderBillOrigin: { select: { orderId: true } }, voidEntry: { select: { entryDate: true } }, lines: { orderBy: { position: "asc" } }, taxes: true } });
     return row ? { ...row, taxes: await purchaseTaxLabels(tx, actor.companyId, row.taxes) } : null;
   });
 }
