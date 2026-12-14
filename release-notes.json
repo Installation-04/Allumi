@@ -2916,5 +2916,67 @@
         }
       ]
     }
+  },
+  "0.4.0-alpha.130": {
+    "fr-CA": {
+      "title": "Rapprochement des commandes et factures fournisseurs",
+      "added": [
+        {
+          "text": "Depuis une commande confirmée, sélectionnez les lignes et les quantités à facturer. L’aperçu calcule les taxes à la date de la facture fournisseur.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "Confirmez l’aperçu pour créer le brouillon lié et réserver ses quantités dans une même transaction. Validez ensuite la facture dans Achats.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "Consultez le reçu net, le solde à facturer et l’historique paginé des pièces liées depuis une commande confirmée ou annulée.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "La suppression d’un brouillon libère ses quantités et conserve une trace. La validation ou l’annulation d’une facture conserve sa réservation.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Sauvegardez la base et appliquez la mise à jour serveur habituelle. Deux migrations ajoutent le registre des réservations et ses contrôles d’accès. Aucune nouvelle variable de configuration.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    },
+    "en": {
+      "title": "Reconcile supplier orders and bills",
+      "added": [
+        {
+          "text": "From a confirmed order, choose the lines and quantities to bill. The preview calculates taxes as of the supplier’s bill date.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "Confirm the preview to create a linked draft and reserve its quantities in one transaction. Post the bill separately in Purchases.",
+          "guide": "Commandes-fournisseurs"
+        },
+        {
+          "text": "See net receipts, remaining quantities to bill and paginated document history from a confirmed or cancelled order.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "improved": [
+        {
+          "text": "Deleting a draft releases its quantities and leaves a history entry. Posting or voiding a bill keeps its reservation.",
+          "guide": "Commandes-fournisseurs"
+        }
+      ],
+      "fixed": [],
+      "installation": [
+        {
+          "text": "Back up the database and apply the usual server update. Two migrations add the reservation register and its access controls. No new configuration variables are required.",
+          "guide": "Mise-a-jour"
+        }
+      ]
+    }
   }
 }
