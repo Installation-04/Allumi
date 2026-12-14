@@ -6,3 +6,4 @@ const decimal = (places: number, positive: boolean) => z.string().trim().transfo
 export const draftLineSchema = z.object({ itemId: z.union([z.uuid(), z.literal("")]).default(""), description: z.string().trim().min(1).max(500), quantity: decimal(4, true), unitPrice: decimal(6, false), accountId: z.uuid(), taxCodeId: z.uuid() });
 export const draftSchema = z.object({ contactId: z.uuid(), documentDate: date, dueDate: date, supplierReference: z.string().trim().max(100).default(""), memo: z.string().trim().max(2000).default(""), revision: z.string().max(100).default(""), lines: z.array(draftLineSchema).min(1).max(50) }).refine(v => v.dueDate >= v.documentDate);
 export type DraftLineInput = z.input<typeof draftLineSchema>;
+export type DraftInput = z.output<typeof draftSchema>;

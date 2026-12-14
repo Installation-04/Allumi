@@ -82,3 +82,9 @@ Le modèle ajustable Acheteur remplit Commandes écriture et Contacts/Catalogue/
 ## Réception physique explicite
 
 Ouvrir Réceptions de commande pour recevoir une ligne suivie, après aperçu et confirmation, avec Commandes et Catalogue écriture. Annuler commercialement ne corrige pas le stock; les inverses sont liés et explicites. Voir [[Receptions-de-commandes-fournisseurs]].
+
+## Comparer une commande à une facture fournisseur
+
+Depuis une commande confirmée, ouvrez **Aperçu de facture fournisseur**. Sélectionnez les lignes à comparer, renseignez la date de facture et choisissez un compte de charge actif pour chaque ligne. La quantité peut être partielle, dans la limite de la quantité commandée. L’aperçu reprend le prix et le code fiscal de la commande et calcule les taxes à la date de facture avec les règles de la facturation fournisseur.
+
+L’accès exige la lecture de la commande et le droit de préparer une facture fournisseur. L’aperçu ne crée aucune facture, réservation, écriture ou mouvement de stock.

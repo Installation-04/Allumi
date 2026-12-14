@@ -4528,6 +4528,13 @@
     "print": "Imprimer la commande",
     "export": "Exporter la commande CSV"
   },
+  "orderBillPreview": {
+    "title": "Aperçu de facture fournisseur",
+    "scope": "Sélectionnez les lignes à comparer et choisissez les comptes de charge. Les taxes sont calculées à la date de facture. Cet aperçu ne crée ni brouillon ni réservation.",
+    "ordered": "Commande : {quantity} {unit} × {price} CAD",
+    "calculate": "Calculer l’aperçu",
+    "loading": "Calcul en cours…"
+  },
   "orderReceipts": {
     "title": "Réceptions de commande",
     "scope": "Registre physique uniquement : aucune facture, valorisation, taxe à déclarer ou écriture comptable créée.",

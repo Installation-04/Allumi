@@ -1,7 +1,7 @@
 import { beforeAll,afterAll,it,expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
-import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders } from '@/modules/purchases';
+import { savePurchaseOrder,getPurchaseOrder,preparePurchaseOrder,confirmPurchaseOrder,closePurchaseOrder,listPurchaseOrders,previewOrderBill,saveDraft,getDraft } from '@/modules/purchases';
 import { changeMemberRole } from '@/modules/companies';
 import { owner } from './helpers';
 import { W,seedWorld,appClient,inContext,asOwnerA,asOwnerB,sqlstate } from './world';
@@ -70,4 +70,35 @@ it('matches text guards on raw writes while allowing multiline commercial notes'
  const {canonicalOrder}=await import('@/modules/purchases'),canonical=canonicalOrder(data);
  for(const payload of [{...canonical,memo:'bad\u0001note'},{...canonical,reference:'bad\u2028reference'},{...canonical,lines:[{...canonical.lines[0]!,description:'bad\u2029line'}]}])expect(await sqlstate(()=>inContext(app,asOwnerA,()=>app.query('INSERT INTO purchase_order(id,company_id,contact_id,payload,created_by_id,updated_at) VALUES(gen_random_uuid(),$1,$2,$3,$4,now())',[W.companyA,W.supplier,JSON.stringify(payload),W.userOwnerA])))).toBe('AL004');
  const id=randomUUID();await savePurchaseOrder(actor,id,0,{...data,memo:'Line one\nLine two\ttext'});const r=await preparePurchaseOrder(actor,id);await confirmPurchaseOrder(actor,id,r.token,true);expect((await getPurchaseOrder(actor,id)).snapshot?.memo).toBe('Line one\nLine two\ttext');
+});
+
+it('previews a partial bill with the same dated taxes as an ordinary draft, without mutating the order, stock or ledger', async () => {
+  const id = randomUUID();
+  await savePurchaseOrder(actor, id, 0, data);
+  const input = {
+    revision: 2, documentDate: '2026-03-04',
+    lines: [{ index: 0, quantity: '3,125', accountId: W.expenses }],
+  };
+  await expect(previewOrderBill(actor, id, input)).rejects.toMatchObject({ key: 'purchaseOrders.closed' });
+  await confirmPurchaseOrder(actor, id, (await preparePurchaseOrder(actor, id)).token, true);
+  const order = await getPurchaseOrder(actor, id);
+  const before = await untouched();
+  const preview = await previewOrderBill(actor, id, input);
+  expect(preview).toMatchObject({ subtotalCents: '3125', lines: [{ quantity: '3,125', unit: 'KG' }] });
+  await expect(previewOrderBill(actor, id, { ...input, revision: 1 })).rejects.toMatchObject({ key: 'purchaseOrders.stale' });
+  await expect(previewOrderBill(actor, id, { ...input, lines: [{ ...input.lines[0], quantity: '12.376' }] })).rejects.toMatchObject({ key: 'purchases.invalid' });
+  await expect(previewOrderBill(actor, id, { ...input, lines: [...input.lines, ...input.lines] })).rejects.toMatchObject({ key: 'purchases.invalid' });
+  await expect(previewOrderBill({ companyId: W.companyB, userId: W.userOwnerB }, id, input)).rejects.toMatchObject({ key: 'purchaseOrders.notFound' });
+  expect(await getPurchaseOrder(actor, id)).toEqual(order);
+  expect(await untouched()).toEqual(before);
+
+  const draftId = await saveDraft(actor, {
+    contactId: W.supplier, documentDate: input.documentDate, dueDate: input.documentDate,
+    lines: [{ ...data.lines[0], quantity: input.lines[0]!.quantity, accountId: W.expenses }],
+  });
+  const draft = await getDraft(actor, draftId);
+  expect(preview.totalCents).toBe(String(draft?.totalCents));
+  expect(preview.taxes).toEqual(draft?.taxes.map(tax => ({ code: tax.code, amountCents: String(tax.amountCents) })));
+  await closePurchaseOrder(actor, id, 2, 'Preview test complete', true);
+  await expect(previewOrderBill(actor, id, input)).rejects.toMatchObject({ key: 'purchaseOrders.closed' });
 });
